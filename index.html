@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kingdom Fit — Your Ministry Compass | Eternal Word Ministry</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2c5282;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #0f766e;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #102a43 100%);
+      color: #fff;
+      padding: 20px 16px 28px;
+      text-align: center;
+      position: relative;
+    }
+    .top-bar {
+      max-width: 720px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-tag {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      font-weight: 600;
+    }
+    .lang-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #fff;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    header p {
+      max-width: 580px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+      opacity: 0.92;
+    }
+    .container {
+      max-width: 720px;
+      margin: -18px auto 0;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .hidden { display: none !important; }
+    .input-group { margin-bottom: 16px; }
+    .input-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.96rem;
+    }
+    .input-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--primary-light); }
+    .btn-accent { background: var(--accent); }
+    .btn-accent:hover { background: #b45309; }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .q-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #dbeafe;
+      font-weight: 600;
+    }
+    .nav-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .pillar-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+    .pillar-header h2 {
+      font-size: 1.55rem;
+      color: var(--primary);
+    }
+    .anchor-text {
+      font-size: 0.9rem;
+      color: var(--success);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .section-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 14px;
+    }
+    .section-box.shadow-box {
+      border-left-color: var(--accent);
+      background: #fffbeb;
+    }
+    .section-box h3 {
+      font-size: 0.96rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .section-box.shadow-box h3 { color: #92400e; }
+    ul.clean-list {
+      padding-left: 18px;
+      font-size: 0.93rem;
+    }
+    ul.clean-list li { margin-bottom: 6px; }
+    .week-item {
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.93rem;
+    }
+    .week-item:last-child { border-bottom: none; }
+    .guardrail-note {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #115e59;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      margin: 16px 0;
+    }
+    .workshop-card {
+      background: linear-gradient(135deg, #1e3a5f 0%, #172554 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-top: 20px;
+    }
+    .workshop-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .workshop-card p { font-size: 0.92rem; opacity: 0.92; margin-bottom: 14px; }
+    .score-bars { margin: 14px 0; }
+    .score-row { margin-bottom: 8px; font-size: 0.85rem; }
+    .score-label { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 3px; }
+    .score-track { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .score-fill { height: 100%; background: var(--primary); }
+    #google_translate_element { margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <span class="brand-tag">Eternal Word Ministry</span>
+    <div class="lang-controls">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="btn-ne" onclick="setLang('ne')">नेपाली</button>
+      <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+    </div>
+  </div>
+  <h1 id="ui-title">Kingdom Fit</h1>
+  <p id="ui-subtitle">Discover how God wired you, uncover your leadership blind spots, and find where your local church needs you most.</p>
+  <div id="google_translate_element"></div>
+</header>
+
+<div class="container">
+  <!-- INTRO CARD -->
+  <div class="card" id="screen-intro">
+    <span class="badge" id="ui-badge">4-Minute Ministry & Leadership Compass</span>
+    <h2 id="ui-intro-heading" style="color:var(--primary); margin-bottom:10px;">Right People. Right Places.</h2>
+    <p id="ui-intro-desc" style="font-size:0.95rem; color:var(--muted); margin-bottom:18px;">
+      Every believer is gifted to strengthen the Body of Christ. Answer 12 real church-life scenarios to discover your primary ministry lane, your hidden stress reflex, and a 30-day leadership growth path.
+    </p>
+    <div class="input-group">
+      <label for="user-name" id="lbl-name">Your Name</label>
+      <input type="text" id="user-name" placeholder="e.g., Aarav Sharma" />
+    </div>
+    <div class="input-group">
+      <label for="church-name" id="lbl-church">Local Church / Pastor Name (Optional — for your summary card)</label>
+      <input type="text" id="church-name" placeholder="e.g., Grace Nepali Church / Pastor David" />
+    </div>
+    <button class="btn btn-accent" id="btn-start" onclick="startQuiz()">Begin My Discovery →</button>
+  </div>
+
+  <!-- QUIZ CARD -->
+  <div class="card hidden" id="screen-quiz">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progress-text">Question 1 of 12</span>
+        <span id="progress-pct">8%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+    <div class="q-title" id="question-text"></div>
+    <div id="options-container"></div>
+    <div class="nav-row">
+      <button class="btn btn-outline" id="btn-prev" onclick="prevQuestion()">← Back</button>
+      <button class="btn" id="btn-next" onclick="nextQuestion()">Next →</button>
+    </div>
+  </div>
+
+  <!-- RESULT CARD -->
+  <div class="card hidden" id="screen-result">
+    <div class="pillar-header">
+      <span class="badge" id="res-prepared-for">Your Kingdom Fit Blueprint</span>
+      <h2 id="res-pillar-title">The Builder</h2>
+      <div class="anchor-text" id="res-anchor">Biblical Anchor: Nehemiah & Bezalel</div>
+      <div id="res-secondary" style="font-size:0.9rem; color:var(--muted); margin-top:4px;"></div>
+    </div>
+
+    <p id="res-identity" style="margin-bottom:16px; font-size:0.96rem;"></p>
+
+    <div class="score-bars" id="score-bars"></div>
+
+    <div class="section-box">
+      <h3 id="lbl-burden">Core Burden (What Keeps You Awake)</h3>
+      <p id="res-burden" style="font-size:0.93rem;"></p>
+    </div>
+
+    <div class="section-box">
+      <h3 id="lbl-lanes">Natural Ministry Lanes</h3>
+      <ul class="clean-list" id="res-lanes"></ul>
+    </div>
+
+    <div class="section-box shadow-box">
+      <h3 id="lbl-fear">Hidden Fear & Stress Shadow</h3>
+      <p id="res-fear" style="font-size:0.93rem; margin-bottom:8px;"></p>
+      <p id="res-shadow" style="font-size:0.93rem;"></p>
+    </div>
+
+    <div class="section-box">
+      <h3 id="lbl-maturity">The Leadership Maturity Shift</h3>
+      <p id="res-maturity" style="font-size:0.93rem;"></p>
+    </div>
+
+    <div class="section-box">
+      <h3 id="lbl-30day">Your 30-Day Leader Development Path</h3>
+      <div id="res-weeks"></div>
+    </div>
+
+    <div class="guardrail-note" id="res-guardrail">
+      <strong>360° Pastoral Confirmation Step:</strong> Your Blueprint is a starting point for growth, not an automatic title. Share this summary with your pastor or two mature believers who know you well and ask: <em>"Do you see this grace in me, and where does our church need it right now?"</em>
+    </div>
+
+    <div style="display:grid; gap:10px; margin-top:16px;">
+      <button class="btn btn-accent" id="btn-whatsapp" onclick="shareWhatsApp()">Share Blueprint with My Pastor (WhatsApp)</button>
+      <button class="btn btn-outline" id="btn-copy" onclick="copySummary()">Copy Summary Text</button>
+      <button class="btn btn-outline" id="btn-retake" onclick="retakeQuiz()">Retake Assessment</button>
+    </div>
+
+    <div class="workshop-card">
+      <h3 id="ws-title">Want to Align Your Entire Church Team?</h3>
+      <p id="ws-desc">
+        Seeing how individuals are wired is Step 1. Aligning your whole congregation is Step 2. Dr. Santosh Sharma partners with local churches for half-day <strong>"Right People, Right Places" Ministry Alignment Workshops</strong> (available in English, Nepali, and Hindi), plus weekly discipleship via <em>Monday Mindset</em>.
+      </p>
+      <a href="https://eternalwordministry.com" target="_blank" class="btn btn-accent" id="ws-cta">Request a Church Workshop / Explore Resources →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentLang = 'en';
+let currentIdx = 0;
+let answers = new Array(12).fill(null);
+
+const UI = {
+  en: {
+    title: "Kingdom Fit",
+    subtitle: "Discover how God wired you, uncover your leadership blind spots, and find where your local church needs you most.",
+    badge: "4-Minute Ministry & Leadership Compass",
+    introHeading: "Right People. Right Places.",
+    introDesc: "Every believer is gifted to strengthen the Body of Christ. Answer 12 real church-life scenarios to discover your primary ministry lane, your hidden stress reflex, and a 30-day leadership growth path.",
+    lblName: "Your Name",
+    lblChurch: "Local Church / Pastor Name (Optional — for your summary card)",
+    btnStart: "Begin My Discovery →",
+    btnPrev: "← Back",
+    btnNext: "Next →",
+    btnFinish: "See My Blueprint →",
+    lblBurden: "Core Burden (What Keeps You Awake)",
+    lblLanes: "Natural Ministry Lanes",
+    lblFear: "Hidden Fear & Stress Shadow",
+    lblMaturity: "The Leadership Maturity Shift",
+    lbl30day: "Your 30-Day Leader Development Path",
+    btnWhatsapp: "Share Blueprint with My Pastor (WhatsApp)",
+    btnCopy: "Copy Summary Text",
+    btnRetake: "Retake Assessment",
+    wsTitle: "Want to Align Your Entire Church Team?",
+    wsDesc: "Seeing how individuals are wired is Step 1. Aligning your whole congregation is Step 2. Dr. Santosh Sharma partners with local churches for half-day "Right People, Right Places" Ministry Alignment Workshops (English, Nepali & Hindi).",
+    wsCta: "Request a Church Workshop →"
+  },
+  ne: {
+    title: "किङ्गडम फिट (Kingdom Fit)",
+    subtitle: "परमेश्वरले तपाईंलाई कसरी बनाउनुभएको छ चिन्नुहोस्, आफ्ना कमजोरीहरू बुझ्नुहोस्, र मण्डलीमा आफ्नो सही स्थान पत्ता लगाउनुहोस्।",
+    badge: "४-मिनेटको सेवकाइ र नेतृत्व दिशासूचक",
+    introHeading: "सही व्यक्ति, सही स्थान।",
+    introDesc: "ख्रीष्टको शरीरलाई बलियो बनाउन प्रत्येक विश्वासीलाई वरदान दिइएको छ। आफ्नो मुख्य सेवकाइ क्षेत्र, दबाबमा देखिने स्वभाव, र ३०-दिने नेतृत्व विकास योजना पत्ता लगाउन १२ व्यावहारिक प्रश्नहरूको उत्तर दिनुहोस्।",
+    lblName: "तपाईंको नाम",
+    lblChurch: "स्थानीय मण्डली / पास्टरको नाम (ऐच्छिक)",
+    btnStart: "मेरो खोज सुरु गर्नुहोस् →",
+    btnPrev: "← पछाडि",
+    btnNext: "अगाडि →",
+    btnFinish: "मेरो नतिजा हेर्नुहोस् →",
+    lblBurden: "मुख्य बोझ (तपाईंलाई के कुराले बेचैन बनाउँछ)",
+    lblLanes: "स्वाभाविक सेवकाइ क्षेत्रहरू",
+    lblFear: "लुकेको डर र दबाबको छाया",
+    lblMaturity: "नेतृत्व परिपक्वताको यात्रा",
+    lbl30day: "तपाईंको ३०-दिने नेतृत्व विकास योजना",
+    btnWhatsapp: "मेरो पास्टरलाई पठाउनुहोस् (WhatsApp)",
+    btnCopy: "सारांश कपी गर्नुहोस्",
+    btnRetake: "फेरि सुरु गर्नुहोस्",
+    wsTitle: "के तपाईं आफ्नो सम्पूर्ण मण्डली टोलीलाई एकताबद्ध गर्न चाहनुहुन्छ?",
+    wsDesc: "डा. सन्तोष शर्माले स्थानीय मण्डलीहरूका लागि 'सही व्यक्ति, सही स्थान' नेतृत्व कार्यशाला (अङ्ग्रेजी, नेपाली र हिन्दीमा) सञ्चालन गर्नुहुन्छ।",
+    wsCta: "मण्डली कार्यशालाको लागि अनुरोध गर्नुहोस् →"
+  },
+  hi: {
+    title: "किंगडम फिट (Kingdom Fit)",
+    subtitle: "जानें कि परमेश्वर ने आपको कैसे रचा है, अपने नेतृत्व के अंधे पहलुओं को पहचानें, और कलीसिया में अपना सही स्थान पाएं।",
+    badge: "4-मिनट का सेवकाई और नेतृत्व दिशासूचक",
+    introHeading: "सही लोग, सही स्थान।",
+    introDesc: "मसीह की देह को मजबूत करने के लिए हर विश्वासी को वरदान दिया गया है। अपनी मुख्य सेवकाई, दबाव में आपकी प्रतिक्रिया, और 30-दिवसीय नेतृत्व विकास मार्ग जानने के लिए 12 प्रश्नों के उत्तर दें।",
+    lblName: "आपका नाम",
+    lblChurch: "स्थानीय कलीसिया / पास्टर का नाम (वैकल्पिक)",
+    btnStart: "अपनी खोज शुरू करें →",
+    btnPrev: "← पीछे",
+    btnNext: "आगे →",
+    btnFinish: "मेरा परिणाम देखें →",
+    lblBurden: "मुख्य बोझ (आपको क्या बेचैन करता है)",
+    lblLanes: "स्वाभाविक सेवकाई क्षेत्र",
+    lblFear: "छिपा हुआ डर और दबाव की छाया",
+    lblMaturity: "नेतृत्व परिपक्वता की ओर कदम",
+    lbl30day: "आपका 30-दिवसीय नेतृत्व विकास मार्ग",
+    btnWhatsapp: "अपने पास्टर को भेजें (WhatsApp)",
+    btnCopy: "सारांश कॉपी करें",
+    btnRetake: "फिर से शुरू करें",
+    wsTitle: "क्या आप अपनी पूरी कलीसिया टीम को एक दिशा में लाना चाहते हैं?",
+    wsDesc: "डॉ. संतोष शर्मा स्थानीय कलीसियाओं के लिए 'सही लोग, सही स्थान' नेतृत्व कार्यशालाएं (अंग्रेजी, नेपाली और हिंदी में) आयोजित करते हैं।",
+    wsCta: "कलीसिया कार्यशाला के लिए अनुरोध करें →"
+  }
+};
+
+const QUESTIONS = [
+  {
+    q: {
+      en: "1. When a major church event or conference is coming up, what do you naturally notice first?",
+      ne: "१. मण्डलीमा ठूलो कार्यक्रम आउँदै गर्दा तपाईंको ध्यान स्वाभाविक रूपमा पहिले केमा जान्छ?",
+      hi: "1. जब कलीसिया में कोई बड़ा कार्यक्रम आने वाला होता है, तो आपका ध्यान सबसे पहले किस बात पर जाता है?"
+    },
+    opts: [
+      { pillar: "Builder", en: "Whether the sound, seating, schedule, and supplies are properly organized.", ne: "साउन्ड, सिट, समयतालिका र सामानहरू ठीकसँग मिलाइएको छ कि छैन।", hi: "क्या साउंड, बैठने की व्यवस्था, समय-सारणी और सामग्री ठीक से व्यवस्थित हैं।" },
+      { pillar: "Shepherd", en: "Whether newcomers and quiet families will feel welcomed and cared for.", ne: "नयाँ पाहुना र एक्लो महसुस गर्ने परिवारहरूले न्यानो स्वागत पाउँछन् कि पाउँदैनन्।", hi: "क्या नए मेहमान और शांत परिवार स्वागत और अपनापन महसूस करेंगे।" },
+      { pillar: "Mobilizer", en: "How we can rally more members to invite neighbors and step into action.", ne: "छिमेकीहरूलाई निम्तो दिन र सेवामा जुट्न सदस्यहरूलाई कसरी उत्साहित गर्ने।", hi: "हम पड़ोसियों को आमंत्रित करने और सेवा में जुटने के लिए सदस्यों को कैसे प्रेरित करें।" },
+      { pillar: "Communicator", en: "Whether the message and teaching will be clear, biblical, and life-changing.", ne: "सन्देश र शिक्षा स्पष्ट, बाइबलीय र जीवन परिवर्तन गर्ने खालको छ कि छैन।", hi: "क्या संदेश और शिक्षा स्पष्ट, बाइबल आधारित और जीवन बदलने वाली होगी।" }
+    ]
+  },
+  {
+    q: {
+      en: "2. After a Sunday worship service ends, what gives you the deepest sense of joy?",
+      ne: "२. आइतबारको आराधना सेवा सकिएपछि कुन कुराले तपाईंलाई सबैभन्दा गहिरो आनन्द दिन्छ?",
+      hi: "2. रविवार की आराधना सेवा समाप्त होने के बाद किस बात से आपको सबसे गहरा आनंद मिलता है?"
+    },
+    opts: [
+      { pillar: "Shepherd", en: "Having a deep, encouraging conversation with someone who looked discouraged.", ne: "निराश देखिएको व्यक्तिसँग बसेर उत्साहजनक कुराकानी गर्न पाउँदा।", hi: "किसी निराश व्यक्ति के साथ बैठकर उत्साहजनक बातचीत करने से।" },
+      { pillar: "Builder", en: "Knowing everything ran smoothly behind the scenes without distractions.", ne: "पर्दा पछाडिका सबै काम बिना कुनै बाधा सुचारु रूपमा सम्पन्न भएको देख्दा।", hi: "यह जानकर कि पर्दे के पीछे सब कुछ बिना किसी रुकावट के सुचारु रूप से चला।" },
+      { pillar: "Communicator", en: "Seeing someone grasp a Scripture truth and say, 'Now I understand how to live this.'", ne: "कसैले वचनको सत्यता बुझेर 'अब मैले कसरी जिउने भनेर बुझें' भनेको सुन्दा।", hi: "किसी को वचन की सच्चाई समझते हुए देखकर कि 'अब मैं समझ गया कि इसे कैसे जीना है।'" },
+      { pillar: "Mobilizer", en: "Seeing hesitant believers step forward to join a new outreach or ministry team.", ne: "हिचकिचाइरहेका विश्वासीहरू नयाँ सेवा वा सुसमाचार टोलीमा अघि सरेको देख्दा।", hi: "हिचकिचाने वाले विश्वासियों को नई सेवकाई या आउटरीच टीम में आगे बढ़ते देखकर।" }
+    ]
+  },
+  {
+    q: {
+      en: "3. When pressure rises and church plans suddenly break down, what is your honest stress reflex?",
+      ne: "३. दबाब बढ्दा र मण्डलीका योजनाहरू अचानक बिग्रँदा तपाईंको भित्री प्रतिक्रिया कस्तो हुन्छ?",
+      hi: "3. जब दबाव बढ़ता है और योजनाएं अचानक बिगड़ जाती हैं, तो आपकी स्वाभाविक प्रतिक्रिया क्या होती है?"
+    },
+    opts: [
+      { pillar: "Builder", en: "I grip control and try to fix every detail myself so things don't collapse.", ne: "सबै कुरा नबिग्रियोस् भनेर म आफैँ नियन्त्रण लिएर हर सानो काम सुधार्न खोज्छु।", hi: "मैं नियंत्रण अपने हाथ में ले लेता हूँ और हर छोटी चीज़ खुद ठीक करने की कोशिश करता हूँ।" },
+      { pillar: "Shepherd", en: "I worry about people's feelings and overextend myself trying to keep everyone happy.", ne: "म मानिसहरूको भावनाको चिन्ता गर्छु र सबैलाई खुसी पार्न आफैँलाई थकाउँछु।", hi: "मैं लोगों की भावनाओं की चिंता करता हूँ और सबको खुश रखने में खुद को थका लेता हूँ।" },
+      { pillar: "Mobilizer", en: "I get impatient with slow progress and push people hard to move forward.", ne: "ढिलो प्रगति देखेर म अधैर्य हुन्छु र मानिसहरूलाई छिटो अघि बढ्न दबाब दिन्छु।", hi: "धीमी प्रगति देखकर मैं अधीर हो जाता हूँ और लोगों को आगे बढ़ने के लिए जोर देता हूँ।" },
+      { pillar: "Communicator", en: "I step back into my head, analyzing what went wrong instead of staying emotionally present.", ne: "म भावनात्मक रूपमा सँगै रहनुको सट्टा के गल्ती भयो भनेर विश्लेषण गर्न थाल्छु।", hi: "मैं भावनात्मक रूप से जुड़ने के बजाय यह विश्लेषण करने लगता हूँ कि गलती कहाँ हुई।" }
+    ]
+  },
+  {
+    q: {
+      en: "4. Which problem in a local church bothers your heart the most?",
+      ne: "४. स्थानीय मण्डलीको कुन समस्याले तपाईंको हृदयलाई सबैभन्दा बढी दुख्छ?",
+      hi: "4. स्थानीय कलीसिया की कौन-सी समस्या आपके हृदय को सबसे अधिक दुखी करती है?"
+    },
+    opts: [
+      { pillar: "Communicator", en: "Believers remaining spiritually shallow because God's Word isn't taught clearly.", ne: "परमेश्वरको वचन स्पष्ट नसिखाइएको कारण विश्वासीहरू आत्मिक रूपमा कमजोर रहनु।", hi: "परमेश्वर का वचन स्पष्ट न सिखाए जाने के कारण विश्वासियों का आत्मिक रूप से कमजोर रहना।" },
+      { pillar: "Mobilizer", en: "Gifted believers sitting passively while our city and youth drift without Christ.", ne: "वरदान पाएका विश्वासीहरू निष्क्रिय बस्नु र युवा तथा समुदाय ख्रीष्टबिना हराउनु।", hi: "वरदान पाए विश्वासियों का निष्क्रिय बैठे रहना जबकि युवा और समाज मसीह से दूर जा रहे हैं।" },
+      { pillar: "Shepherd", en: "Newcomers or hurting members slipping out the back door unnoticed and unvisited.", ne: "नयाँ आएका वा पीडामा परेका सदस्यहरू कसैको वास्ता बिना मण्डलीबाट हराउनु।", hi: "नए लोग या दुखी सदस्य बिना किसी की परवाह के कलीसिया से दूर चले जाना।" },
+      { pillar: "Builder", en: "Disorganization, wasted resources, and broken promises that hurt our witness.", ne: "अव्यवस्थित काम, स्रोतको दुरुपयोग, र पूरा नभएका वाचाहरूले गवाही कमजोर बनाउनु।", hi: "अव्यवस्था, संसाधनों की बर्बादी और अधूरे वादे जो हमारी गवाही को कमजोर करते हैं।" }
+    ]
+  },
+  {
+    q: {
+      en: "5. If your pastor handed you a blank Saturday to strengthen the church, how would you spend it?",
+      ne: "५. यदि पास्टरले मण्डलीलाई बलियो बनाउन तपाईंलाई एक शनिबार दिनुभयो भने कसरी बिताउनुहुन्छ?",
+      hi: "5. यदि आपके पास्टर कलीसिया को मजबूत करने के लिए आपको एक शनिवार दें, तो आप उसे कैसे बिताएंगे?"
+    },
+    opts: [
+      { pillar: "Builder", en: "Organizing the church storage, sound cables, budgets, or volunteer schedules.", ne: "मण्डलीको सामान, साउन्ड प्रणाली, हिसाबकिताब वा स्वयंसेवक तालिका व्यवस्थित गरेर।", hi: "कलीसिया के सामान, साउंड सिस्टम, हिसाब-किताब या स्वयंसेवक सूची को व्यवस्थित करके।" },
+      { pillar: "Shepherd", en: "Visiting elderly members, sick families, or sharing tea with someone new.", ne: "वृद्ध सदस्यहरू, बिरामी परिवारहरूलाई भेटेर वा नयाँ व्यक्तिसँग चिया पिउँदै कुरा गरेर।", hi: "बुजुर्ग सदस्यों, बीमार परिवारों से मिलकर या किसी नए व्यक्ति के साथ चाय पर बात करके।" },
+      { pillar: "Mobilizer", en: "Gathering young leaders to plan a community service day or evangelism outreach.", ne: "समुदायमा सेवा वा सुसमाचार कार्यक्रमको योजना बनाउन युवा अगुवाहरूलाई भेला पारेर।", hi: "सामुदायिक सेवा या सुसमाचार कार्यक्रम की योजना बनाने के लिए युवा अगुवों को इकट्ठा करके।" },
+      { pillar: "Communicator", en: "Preparing a practical Bible study guide or mentoring a new believer in Scripture.", ne: "व्यावहारिक बाइबल अध्ययन सामग्री तयार पारेर वा नयाँ विश्वासीलाई वचन सिकाएर।", hi: "व्यावहारिक बाइबल अध्ययन मार्गदर्शिका तैयार करके या किसी नए विश्वासी को वचन सिखाकर।" }
+    ]
+  },
+  {
+    q: {
+      en: "6. In a small group or leadership meeting, what role do you naturally play?",
+      ne: "६. सानो समूह वा अगुवाहरूको बैठकमा तपाईं स्वाभाविक रूपमा कस्तो भूमिका खेल्नुहुन्छ?",
+      hi: "6. छोटे समूह या अगुवों की बैठक में आप स्वाभाविक रूप से क्या भूमिका निभाते हैं?"
+    },
+    opts: [
+      { pillar: "Mobilizer", en: "The catalyst who challenges the group to stop talking and take a bold step of faith.", ne: "कुरा मात्र नगरी विश्वासको साहसी कदम चाल्न समूहलाई प्रेरित गर्ने व्यक्ति।", hi: "बातें बंद करके विश्वास का साहसी कदम उठाने के लिए समूह को प्रेरित करने वाला व्यक्ति।" },
+      { pillar: "Communicator", en: "The clarifier who summarizes the discussion and connects it to biblical truth.", ne: "छलफलको सार निकालेर त्यसलाई बाइबलको सत्यतासँग जोड्ने व्यक्ति।", hi: "चर्चा का सार निकालकर उसे बाइबल की सच्चाई से जोड़ने वाला व्यक्ति।" },
+      { pillar: "Builder", en: "The planner who writes down action steps, owners, and deadlines so it gets done.", ne: "काम सम्पन्न होस् भनेर कार्ययोजना, जिम्मेवारी र समयसीमा लेख्ने व्यक्ति।", hi: "काम पूरा हो सके इसके लिए कार्ययोजना, जिम्मेदारी और समय-सीमा लिखने वाला व्यक्ति।" },
+      { pillar: "Shepherd", en: "The connector who notices who hasn't spoken and checks how everyone is doing.", ne: "कसले बोलेको छैन भनी ध्यान दिने र सबैको हालखबर बुझ्ने व्यक्ति।", hi: "यह ध्यान देने वाला कि किसने बात नहीं की है और सबका हालचाल पूछने वाला व्यक्ति।" }
+    ]
+  },
+  {
+    q: {
+      en: "7. Which biblical figure resonates most deeply with how you want to serve God?",
+      ne: "७. परमेश्वरको सेवा गर्ने तपाईंको चाहनासँग कुन बाइबलीय पात्रको जीवन सबैभन्दा नजिक लाग्छ?",
+      hi: "7. परमेश्वर की सेवा करने की आपकी इच्छा किस बाइबलीय पात्र से सबसे अधिक मेल खाती है?"
+    },
+    opts: [
+      { pillar: "Builder", en: "Nehemiah — rebuilding broken walls through prayer, planning, and steady work.", ne: "नहेम्याह — प्रार्थना, योजना र निरन्तर परिश्रमद्वारा भत्किएका पर्खालहरू पुनर्निर्माण गर्ने।", hi: "नहेमायाह — प्रार्थना, योजना और निरंतर परिश्रम से टूटी दीवारों का पुनर्निर्माण करने वाला।" },
+      { pillar: "Shepherd", en: "Barnabas — standing beside overlooked or failing believers until they thrive.", ne: "बर्णाबास — बेवास्ता गरिएका वा लडेका विश्वासीहरू फेरि नउठुन्जेल साथ दिने।", hi: "बरनबास — उपेक्षित या गिरे हुए विश्वासियों के साथ तब तक खड़े रहने वाला जब तक वे संभल न जाएं।" },
+      { pillar: "Mobilizer", en: "Deborah — rising up with courage to rally God's people when everyone hesitated.", ne: "दबोरा — सबैजना हिचकिचाएको बेला साहसका साथ उठेर परमेश्वरका जनहरूलाई एकताबद्ध गर्ने।", hi: "दबोरा — जब सब हिचकिचा रहे थे तब साहस के साथ उठकर परमेश्वर के लोगों को एकजुट करने वाली।" },
+      { pillar: "Communicator", en: "Priscilla & Aquila — gently explaining God's Word more accurately to equip leaders.", ne: "प्रिस्किल्ला र अक्विला — अगुवाहरूलाई तयार पार्न परमेश्वरको वचन स्पष्टसँग बुझाउने।", hi: "प्रिस्किल्ला और अक्विला — अगुवों को तैयार करने के लिए परमेश्वर के वचन को स्पष्ट रूप से समझाने वाले।" }
+    ]
+  },
+  {
+    q: {
+      en: "8. What kind of feedback from teammates encourages you the most?",
+      ne: "८. सहकर्मीहरूको कस्तो प्रतिक्रियाले तपाईंलाई सबैभन्दा बढी उत्साह दिन्छ?",
+      hi: "8. साथियों की किस तरह की प्रतिक्रिया आपको सबसे अधिक प्रोत्साहित करती है?"
+    },
+    opts: [
+      { pillar: "Builder", en: "'Because of your faithful preparation, everything went smoothly today.'", ne: "'तपाईंको विश्वासयोग्य तयारीले गर्दा आज सबै काम राम्रोसँग सम्पन्न भयो।'", hi: "'आपकी विश्वासयोग्य तैयारी के कारण आज सब कुछ सुचारु रूप से पूरा हुआ।'" },
+      { pillar: "Shepherd", en: "'You made me feel truly seen, prayed for, and safe when I was struggling.'", ne: "'म कठिन अवस्थामा हुँदा तपाईंले मलाई साँच्चै बुझ्नुभयो र सुरक्षित महसुस गराउनुभयो।'", hi: "'जब मैं कठिन दौर में था, तब आपने मुझे समझा, प्रार्थना की और अपनापन महसूस कराया।'" },
+      { pillar: "Mobilizer", en: "'Your courage pushed me to step out of my comfort zone and serve.'", ne: "'तपाईंको साहसले मलाई मेरो सहज क्षेत्रबाट बाहिर निस्केर सेवा गर्न प्रेरित गर्‍यो।'", hi: "'आपके साहस ने मुझे अपने आरामदायक दायरे से बाहर निकलकर सेवा करने के लिए प्रेरित किया।'" },
+      { pillar: "Communicator", en: "'The way you explained that passage finally made God's truth click for me.'", ne: "'तपाईंले त्यो खण्ड बुझाउनुभएको तरिकाले मलाई परमेश्वरको सत्यता स्पष्ट भयो।'", hi: "'जिस तरह आपने उस वचन को समझाया, उससे परमेश्वर की सच्चाई मुझे स्पष्ट हो गई।'" }
+    ]
+  },
+  {
+    q: {
+      en: "9. Where do you sense God stretching your character right now as a leader?",
+      ne: "९. अहिले एक अगुवाको रूपमा परमेश्वरले तपाईंको चरित्रलाई कुन क्षेत्रमा विकास गर्दै हुनुहुन्छ?",
+      hi: "9. अभी एक अगुवे के रूप में परमेश्वर आपके चरित्र को किस क्षेत्र में निखार रहे हैं?"
+    },
+    opts: [
+      { pillar: "Builder", en: "Learning to trust others with tasks even when they don't do them my exact way.", ne: "अरूले मेरो तरिकाले नगरे पनि उनीहरूलाई जिम्मेवारी सुम्पिन र भरोसा गर्न सिक्दैछु।", hi: "दूसरों पर भरोसा करके उन्हें काम सौंपना सीख रहा हूँ, भले ही वे मेरे तरीके से न करें।" },
+      { pillar: "Shepherd", en: "Learning to say healthy 'no's and speak loving truth instead of avoiding conflict.", ne: "द्वन्द्वबाट भाग्नुको सट्टा स्वस्थ 'हुँदैन' भन्न र प्रेममा सत्य बोल्न सिक्दैछु।", hi: "टकराव से बचने के बजाय स्वस्थ 'ना' कहना और प्रेम से सच्चाई बोलना सीख रहा हूँ।" },
+      { pillar: "Mobilizer", en: "Slowing down to listen to quieter voices instead of rushing ahead alone.", ne: "एक्लै हतारिनुको सट्टा शान्त आवाजहरू सुन्न र सबैलाई सँगै लैजान सिक्दैछु।", hi: "अकेले आगे भागने के बजाय धीमे होकर शांत लोगों की बात सुनना सीख रहा हूँ।" },
+      { pillar: "Communicator", en: "Letting Scripture search my own heart before I try to teach or advise others.", ne: "अरूलाई सिकाउनु वा सल्लाह दिनुअघि वचनले मेरो आफ्नै हृदय जाँच्न दिँदैछु।", hi: "दूसरों को सिखाने या सलाह देने से पहले वचन को अपने खुद के हृदय को जांचने दे रहा हूँ।" }
+    ]
+  },
+  {
+    q: {
+      en: "10. When a new believer joins your church, what is your natural instinct to help them grow?",
+      ne: "१०. नयाँ विश्वासी मण्डलीमा आउँदा उनीहरूलाई हुर्कन मद्दत गर्ने तपाईंको स्वाभाविक तरिका के हुन्छ?",
+      hi: "10. जब कोई नया विश्वासी आपकी कलीसिया में आता है, तो उसे बढ़ने में मदद करने की आपकी स्वाभाविक प्रवृत्ति क्या होती है?"
+    },
+    opts: [
+      { pillar: "Shepherd", en: "Invite them for a meal or tea so they build genuine friendships right away.", ne: "तुरुन्तै आत्मीय मित्रता बनोस् भनेर खाना वा चियाको लागि निम्तो दिने।", hi: "उन्हें तुरंत भोजन या चाय पर आमंत्रित करना ताकि सच्ची मित्रता बन सके।" },
+      { pillar: "Communicator", en: "Walk them through foundational Bible passages so their faith has strong roots.", ne: "विश्वासको जग बलियो होस् भनेर आधारभूत बाइबल खण्डहरू सँगै बसेर सिकाउने।", hi: "उन्हें बाइबल के बुनियादी वचन समझाना ताकि उनके विश्वास की जड़ें मजबूत हों।" },
+      { pillar: "Builder", en: "Help them get connected to church communications, schedules, and practical resources.", ne: "मण्डलीको सूचना, समयतालिका र व्यावहारिक स्रोतहरूसँग जोडिन मद्दत गर्ने।", hi: "उन्हें कलीसिया की सूचनाओं, समय-सारणी और व्यावहारिक संसाधनों से जोड़ने में मदद करना।" },
+      { pillar: "Mobilizer", en: "Invite them to serve alongside me on a team so they feel part of the mission early.", ne: "सुरुदेखि नै मिसनको हिस्सा महसुस गरून् भनेर आफूसँगै सेवामा सहभागी गराउने।", hi: "उन्हें शुरुआत से ही मिशन का हिस्सा महसूस कराने के लिए अपने साथ सेवा टीम में शामिल करना।" }
+    ]
+  },
+  {
+    q: {
+      en: "11. What secretly drains your spiritual energy faster than anything else?",
+      ne: "११. कुन कुराले तपाईंको आत्मिक ऊर्जालाई अरू कुराभन्दा छिटो घटाउँछ?",
+      hi: "11. कौन-सी बात आपकी आत्मिक ऊर्जा को किसी भी अन्य चीज़ की तुलना में सबसे तेज़ी से कम करती है?"
+    },
+    opts: [
+      { pillar: "Builder", en: "Last-minute chaos, unclear expectations, and repeated carelessness.", ne: "अन्तिम समयको भद्रगोल, अस्पष्ट योजना, र बारम्बारको लापरवाही।", hi: "अंतिम समय की अव्यवस्था, अस्पष्ट अपेक्षाएं और बार-बार की लापरवाही।" },
+      { pillar: "Shepherd", en: "Cold, transactional environments where tasks matter more than hurting people.", ne: "पीडामा परेका मानिसभन्दा कामलाई मात्र महत्त्व दिइने रूखो वातावरण।", hi: "कठोर वातावरण जहाँ दुखी लोगों से अधिक केवल काम को महत्व दिया जाता है।" },
+      { pillar: "Mobilizer", en: "Endless meetings that talk in circles without ever launching into action.", ne: "काम सुरु नगरी खाली कुरा मात्र घुमाइरहने अन्त्यहीन बैठकहरू।", hi: "अंतहीन बैठकें जिनमें बिना किसी ठोस कदम के केवल बातें घूमती रहती हैं।" },
+      { pillar: "Communicator", en: "Shallow conversations where Scripture is ignored or misunderstood.", ne: "परमेश्वरको वचनलाई बेवास्ता गरिने वा गलत अर्थ लगाइने सतही कुराकानी।", hi: "सतही बातचीत जहाँ पवित्रशास्त्र की उपेक्षा की जाती है या गलत अर्थ निकाला जाता है।" }
+    ]
+  },
+  {
+    q: {
+      en: "12. Ten years from now, what legacy in the church would make you thank God most?",
+      ne: "१२. आजको १० वर्षपछि मण्डलीमा कस्तो प्रभाव देख्दा तपाईंले परमेश्वरलाई सबैभन्दा बढी धन्यवाद दिनुहुनेछ?",
+      hi: "12. आज से दस साल बाद कलीसिया में कौन-सी विरासत देखकर आप परमेश्वर को सबसे अधिक धन्यवाद देंगे?"
+    },
+    opts: [
+      { pillar: "Builder", en: "Healthy, faithful systems and trained teams that keep the church strong for decades.", ne: "दशकौंसम्म मण्डलीलाई बलियो राख्ने स्वस्थ प्रणाली र तयार पारिएका टोलीहरू।", hi: "स्वस्थ, विश्वासयोग्य व्यवस्थाएं और प्रशिक्षित टीमें जो दशकों तक कलीसिया को मजबूत रखें।" },
+      { pillar: "Shepherd", en: "A church known as a healing family where no lonely or broken soul was ever forgotten.", ne: "एक्लो वा टुटेको कोही पनि नबिर्सिने, चङ्गाइ दिने परिवारको रूपमा चिनिएको मण्डली।", hi: "एक ऐसी कलीसिया जो चंगाई देने वाले परिवार के रूप में जानी जाए जहाँ कोई भी अकेला या टूटा हुआ व्यक्ति भुलाया न गया हो।" },
+      { pillar: "Mobilizer", en: "Dozens of ordinary believers awakened into bold leaders reaching new communities.", ne: "नयाँ समुदायहरूमा पुग्ने साहसी अगुवाको रूपमा जागेका दर्जनौं साधारण विश्वासीहरू।", hi: "दर्जनों साधारण विश्वासी जो नए समुदायों तक पहुँचने वाले साहसी अगुवों के रूप में जागृत हुए हों।" },
+      { pillar: "Communicator", en: "Generations grounded in God's Word who live and pass on sound biblical truth.", ne: "परमेश्वरको वचनमा दृढ भएका पुस्ताहरू जसले सत्यता जिउँछन् र अरूलाई सिकाउँछन्।", hi: "परमेश्वर के वचन में दृढ़ पीढ़ियाँ जो सच्चाई को जीती हैं और दूसरों को सिखाती हैं।" }
+    ]
+  }
+];
+
+const PROFILES = {
+  Builder: {
+    name: { en: "The Builder", ne: "निर्माणकर्ता (The Builder)", hi: "निर्माता (The Builder)" },
+    anchor: { en: "Biblical Anchor: Nehemiah & Bezalel (Neh. 2:17–18; Ex. 31:1–5)", ne: "बाइबलीय आधार: नहेम्याह र बसलेल (नहेम्याह २:१७–१८; प्रस्थान ३१:१–५)", hi: "बाइबलीय आधार: नहेमायाह और बसलेल (नहे. 2:17–18; निर्ग. 31:1–5)" },
+    identity: {
+      en: "You bring stewardship, stability, and follow-through. God wired you to turn fragile vision into dependable reality so His people can worship and grow without distraction.",
+      ne: "तपाईंले मण्डलीमा स्थिरता, व्यवस्था र विश्वासयोग्यता ल्याउनुहुन्छ। परमेश्वरका जनहरूले बिना बाधा आराधना गर्न सकून् भनेर दर्शनलाई वास्तविकतामा बदल्न परमेश्वरले तपाईंलाई बनाउनुभएको छ।",
+      hi: "आप कलीसिया में स्थिरता, व्यवस्था और विश्वसनीयता लाते हैं। परमेश्वर ने आपको दर्शन को वास्तविकता में बदलने के लिए रचा है ताकि लोग बिना किसी रुकावट के आराधना कर सकें।"
+    },
+    burden: {
+      en: "You feel a holy restlessness when God's house is chaotic or unfaithful in small things, because you believe excellence honors Christ.",
+      ne: "परमेश्वरको भवन अव्यवस्थित हुँदा तपाईंको मन बेचैन हुन्छ, किनकि उत्कृष्टताले ख्रीष्टको सम्मान गर्छ भनी तपाईं विश्वास गर्नुहुन्छ।",
+      hi: "जब परमेश्वर के भवन में अव्यवस्था होती है तो आपका मन बेचैन हो जाता है, क्योंकि आप मानते हैं कि उत्कृष्टता मसीह का सम्मान करती है।"
+    },
+    lanes: {
+      en: ["Sunday logistics, hospitality setup & facility care", "Sound, livestreaming, slides & technical production", "Church finance, administration & volunteer scheduling", "Resource preparation & curriculum coordination"],
+      ne: ["आइतबारको व्यवस्थापन, स्वागत तयारी र भवन हेरचाह", "साउन्ड, लाइभस्ट्रिम, स्लाइड र प्राविधिक सेवा", "मण्डलीको आर्थिक व्यवस्थापन, प्रशासन र स्वयंसेवक तालिका", "अध्ययन सामग्री तयारी र समन्वय"],
+      hi: ["रविवार की व्यवस्था, आतिथ्य तैयारी और भवन देखभाल", "साउंड, लाइवस्ट्रीमिंग, स्लाइड्स और तकनीकी सेवा", "कलीसिया का वित्त, प्रशासन और स्वयंसेवक समय-सारणी", "संसाधन तैयारी और पाठ्यक्रम समन्वय"]
+    },
+    fear: {
+      en: "Hidden Fear: Quietly worrying that if you don't hold everything together, things will collapse and people will be let down.",
+      ne: "लुकेको डर: मैले सबै कुरा सम्हालिनँ भने सबथोक भत्किनेछ र मानिसहरू निराश हुनेछन् भन्ने भित्री चिन्ता।",
+      hi: "छिपा हुआ डर: यह चिंता कि यदि मैंने सब कुछ नहीं संभाला, तो सब बिखर जाएगा और लोग निराश होंगे।"
+    },
+    shadow: {
+      en: "Stress Shadow (Rigidity): Under pressure, you can value systems over souls—becoming impatient with slower teammates or doing everything yourself.",
+      ne: "दबाबको छाया (कठोरता): दबाबमा पर्दा मानिसको हृदयभन्दा नियम र कामलाई बढी महत्त्व दिने वा सबै काम आफैँ मात्र गर्न खोज्ने बानी।",
+      hi: "दबाव की छाया (कठोरता): दबाव में लोगों की भावनाओं से अधिक व्यवस्था को महत्व देना या सारा काम खुद ही करने की प्रवृत्ति।"
+    },
+    maturity: {
+      en: "From Reactive Worker ('It's faster if I do it myself') → To Multiplying Leader (Building simple systems that empower ordinary people to succeed).",
+      ne: "प्रतिक्रियाशील कार्यकर्ता ('आफैँ गर्दा छिटो हुन्छ') बाट → अगुवा उत्पादन गर्ने नेता (साधारण मानिसहरूलाई सफल बनाउने सरल प्रणाली निर्माण गर्ने)।",
+      hi: "प्रतिक्रियाशील कार्यकर्ता ('खुद करने से जल्दी होता है') से → अगुवों को तैयार करने वाले नेता (सरल व्यवस्थाएं बनाना जो दूसरों को सफल बनाएं)।"
+    },
+    weeks: {
+      en: [
+        "Week 1 (Mirror Check): Catch one moment of frustration over a messy detail. Pause 10 seconds and ask: 'Am I protecting excellence or my need for control?'",
+        "Week 2 (Souls Over Systems): Before touching a checklist or sound board on Sunday, spend 5 unhurried minutes asking a teammate how their soul is doing.",
+        "Week 3 (Release & Equip): Hand off one small recurring task to a newer volunteer and celebrate their effort without hovering.",
+        "Week 4 (Kingdom Rep): Ask a ministry leader: 'What is one recurring logistical burden I can organize and train two others to run?'"
+      ],
+      ne: [
+        "हप्ता १ (आत्म-निरीक्षण): सानो गल्तीमा रिस उठ्दा १० सेकेन्ड रोकिएर सोध्नुहोस्: 'म उत्कृष्टता जोगाउँदैछु कि मेरो नियन्त्रण?'",
+        "हप्ता २ (कामभन्दा पहिले व्यक्ति): आइतबार काम सुरु गर्नुअघि ५ मिनेट एक सहकर्मीको परिवार र आत्मिक हालखबर सोध्नुहोस्।",
+        "हप्ता ३ (जिम्मेवारी हस्तान्तरण): एउटा सानो नियमित काम नयाँ स्वयंसेवकलाई सुम्पिनुहोस् र हस्तक्षेप नगरी प्रोत्साहन दिनुहोस्।",
+        "हप्ता ४ (सेवकाइ अभ्यास): अगुवालाई सोध्नुहोस्: 'कुन व्यवस्थापकीय काम मैले मिलाएर अरू दुई जनालाई सिकाउन सक्छु?'"
+      ],
+      hi: [
+        "सप्ताह 1 (आत्म-निरीक्षण): अव्यवस्था पर गुस्सा आने पर 10 सेकंड रुकें और पूछें: 'क्या मैं उत्कृष्टता बचा रहा हूँ या अपना नियंत्रण?'",
+        "सप्ताह 2 (व्यवस्था से पहले आत्मा): रविवार को काम शुरू करने से पहले 5 मिनट किसी साथी का हालचाल और आत्मिक स्थिति पूछें।",
+        "सप्ताह 3 (ज़िम्मेदारी सौंपना): एक छोटा नियमित काम किसी नए स्वयंसेवक को सौंपें और बिना दखल दिए उनका उत्साह बढ़ाएं।",
+        "सप्ताह 4 (सेवकाई कदम): अगुवे से पूछें: 'कौन-सा व्यवस्था का काम मैं व्यवस्थित करके दो अन्य लोगों को सिखा सकता हूँ?'"
+      ]
+    }
+  },
+  Shepherd: {
+    name: { en: "The Shepherd", ne: "गोठालो (The Shepherd)", hi: "चरवाहा (The Shepherd)" },
+    anchor: { en: "Biblical Anchor: Barnabas & Phoebe (Acts 4:36–37; Rom. 16:1–2)", ne: "बाइबलीय आधार: बर्णाबास र फिबी (प्रेरित ४:३६–३७; रोमी १६:१–२)", hi: "बाइबलीय आधार: बरनबास और फीबे (प्रेरितों 4:36–37; रोम. 16:1–2)" },
+    identity: {
+      en: "You carry the relational heartbeat of the church. God wired you to notice the overlooked, guard emotional safety, and turn a crowd into a true spiritual family.",
+      ne: "तपाईंले मण्डलीको आत्मीय धड्कन बोक्नुहुन्छ। बेवास्ता गरिएकाहरूलाई देख्न, सुरक्षित वातावरण बनाउन र भीडलाई आत्मिक परिवारमा बदल्न परमेश्वरले तपाईंलाई बनाउनुभएको छ।",
+      hi: "आप कलीसिया की आत्मीय धड़कन हैं। परमेश्वर ने आपको उपेक्षित लोगों को देखने, सुरक्षित माहौल बनाने और भीड़ को आत्मिक परिवार में बदलने के लिए रचा है।"
+    },
+    burden: {
+      en: "Your heart breaks when people feel invisible, isolated, or wounded inside the church while everyone else is busy with programs.",
+      ne: "सबैजना कार्यक्रममा व्यस्त हुँदा कोही व्यक्ति मण्डलीभित्र एक्लो वा अदृश्य महसुस गरेको देख्दा तपाईंको हृदय दुख्छ।",
+      hi: "जब सब कार्यक्रमों में व्यस्त हों और कोई व्यक्ति कलीसिया के भीतर अकेला या अनदेखा महसूस करे, तो आपका हृदय दुखता है।"
+    },
+    lanes: {
+      en: ["First-time guest welcome, hospitality & meal care", "Hospital/home visitation, elder care & prayer ministry", "Small group hosting & new-believer assimilation", "Children's care, nursery & family encouragement"],
+      ne: ["नयाँ पाहुना स्वागत, सत्कार र भोजन सेवा", "अस्पताल/घर भेटघाट, वृद्ध हेरचाह र प्रार्थना सेवकाइ", "सानो समूह आतिथ्य र नयाँ विश्वासी हेरचाह", "बाल सेवकाइ र परिवार प्रोत्साहन"],
+      hi: ["नए मेहमानों का स्वागत, आतिथ्य और भोजन सेवा", "अस्पताल/घर भेंट, बुजुर्गों की देखभाल और प्रार्थना सेवकाई", "छोटे समूह की मेजबानी और नए विश्वासियों की देखभाल", "बाल सेवकाई और परिवार प्रोत्साहन"]
+    },
+    fear: {
+      en: "Hidden Fear: Quietly fearing rejection or relational rupture—worrying that setting boundaries or speaking hard truth will hurt someone.",
+      ne: "लुकेको डर: सम्बन्ध बिग्रिने वा अस्वीकृत हुने डर—सीमा तोक्दा वा सत्य बोल्दा कसैको चित्त दुख्छ कि भन्ने चिन्ता।",
+      hi: "छिपा हुआ डर: अस्वीकृति या रिश्ता टूटने का डर—यह चिंता कि सीमा तय करने या कठिन सच बोलने से किसी को ठेस पहुंचेगी।"
+    },
+    shadow: {
+      en: "Stress Shadow (Over-Functioning): Saying 'yes' out of guilt until you burn out, or smoothing over issues instead of having courageous conversations.",
+      ne: "दबाबको छाया (अति-बोझ): गिल्टी महसुस गरेर सबैलाई 'हुन्छ' भन्दै थाक्ने, वा साहसी कुराकानी गर्नुको सट्टा समस्या लुकाउने बानी।",
+      hi: "दबाव की छाया (अति-बोझ): अपराधबोध के कारण सबको 'हाँ' कहते हुए थक जाना, या साहसी बातचीत करने के बजाय समस्या को टाल देना।"
+    },
+    maturity: {
+      en: "From Reactive Rescuer (Carrying everyone's emotional weight) → To Mature Shepherd (Walking in deep grace paired with healthy boundaries).",
+      ne: "प्रतिक्रियाशील उद्धारकर्ता (सबैको भावनात्मक बोझ आफैँ बोक्ने) बाट → परिपक्व गोठालो (गहिरो अनुग्रह र स्वस्थ सीमासहित ख्रीष्टतर्फ डोर्‍याउने)।",
+      hi: "प्रतिक्रियाशील रक्षक (सबका भावनात्मक बोझ खुद उठाने वाला) से → परिपक्व चरवाहा (गहरे अनुग्रह और स्वस्थ सीमाओं के साथ मसीह की ओर ले जाने वाला)।"
+    },
+    weeks: {
+      en: [
+        "Week 1 (Mirror Check): Name one commitment you are carrying out of guilt rather than calling, and surrender it to God in prayer.",
+        "Week 2 (Graceful Boundaries): Practice saying a warm, clear 'I care about you, and I can't take that on right now' at least once.",
+        "Week 3 (Courageous Love): Initiate one gentle, honest conversation to clear up a mild tension instead of avoiding it.",
+        "Week 4 (Kingdom Rep): This Sunday, welcome one newcomer or quiet member, learn their story, and follow up by Wednesday."
+      ],
+      ne: [
+        "हप्ता १ (आत्म-निरीक्षण): बोलावटले होइन तर गिल्टीले बोकेको एउटा जिम्मेवारी पहिचान गरी प्रार्थनामा परमेश्वरलाई सुम्पिनुहोस्।",
+        "हप्ता २ (स्वस्थ सीमा): प्रेमपूर्वक तर स्पष्टसँग 'म तपाईंको वास्ता गर्छु, तर अहिले यो जिम्मेवारी लिन सक्दिनँ' भन्न अभ्यास गर्नुहोस्।",
+        "हप्ता ३ (साहसी प्रेम): तनाव पन्छाउनुको सट्टा एक साथीसँग नम्र र इमानदार कुराकानी सुरु गर्नुहोस्।",
+        "हप्ता ४ (सेवकाइ अभ्यास): यो आइतबार एक नयाँ वा शान्त सदस्यलाई स्वागत गर्नुहोस् र बुधबारसम्ममा सन्देश पठाउनुहोस्।"
+      ],
+      hi: [
+        "सप्ताह 1 (आत्म-निरीक्षण): किसी एक जिम्मेदारी को पहचानें जो आप बुलाहट से नहीं बल्कि अपराधबोध से उठा रहे हैं, और प्रार्थना में उसे परमेश्वर को सौंपें।",
+        "सप्ताह 2 (स्वस्थ सीमाएं): प्रेमपूर्वक लेकिन स्पष्ट रूप से 'मैं आपकी परवाह करता हूँ, पर अभी यह नहीं कर पाऊँगा' कहने का अभ्यास करें।",
+        "सप्ताह 3 (साहसी प्रेम): तनाव से बचने के बजाय किसी साथी के साथ विनम्र और ईमानदार बातचीत शुरू करें।",
+        "सप्ताह 4 (सेवकाई कदम): इस रविवार किसी नए या शांत सदस्य का स्वागत करें और बुधवार तक उनका हालचाल पूछें।"
+      ]
+    }
+  },
+  Mobilizer: {
+    name: { en: "The Mobilizer", ne: "उत्प्रेरक (The Mobilizer)", hi: "प्रेरक (The Mobilizer)" },
+    anchor: { en: "Biblical Anchor: Deborah & Paul (Judg. 4:4–9; Rom. 15:20)", ne: "बाइबलीय आधार: दबोरा र पावल (न्यायकर्ता ४:४–९; रोमी १५:२०)", hi: "बाइबलीय आधार: दबोरा और पौलुस (न्यायियों 4:4–9; रोम. 15:20)" },
+    identity: {
+      en: "You bring courage, vision, and forward momentum. God wired you to break inertia, call hesitant believers out of passivity, and pioneer new ground.",
+      ne: "तपाईंले साहस, दर्शन र गतिशीलता ल्याउनुहुन्छ। निष्क्रियता तोड्न, हिचकिचाएका विश्वासीहरूलाई जगाउन र नयाँ क्षेत्रमा अघि बढ्न परमेश्वरले तपाईंलाई बनाउनुभएको छ।",
+      hi: "आप साहस, दर्शन और गति लाते हैं। परमेश्वर ने आपको निष्क्रियता तोड़ने, हिचकिचाने वाले विश्वासियों को जगाने और नए क्षेत्रों में आगे बढ़ने के लिए रचा है।"
+    },
+    burden: {
+      en: "You feel a deep dissatisfaction watching gifted believers sit on the sidelines while lost neighbors and youth drift unreached.",
+      ne: "वरदान पाएका विश्वासीहरू किनारामा बसिरहँदा छिमेकी र युवाहरू हराइरहेको देख्दा तपाईंलाई गहिरो छटपटी हुन्छ।",
+      hi: "जब वरदान पाए विश्वासी किनारे बैठे रहते हैं और पड़ोसी व युवा मसीह से दूर रहते हैं, तो आपको गहरी बेचैनी होती है।"
+    },
+    lanes: {
+      en: ["Ministry team leadership & volunteer recruitment", "Community outreach, evangelism & local service", "Youth & young-adult leadership multiplication", "New initiatives, special events & mission projects"],
+      ne: ["सेवकाइ टोली नेतृत्व र स्वयंसेवक परिचालन", "समुदाय सेवा, सुसमाचार र स्थानीय पहुँच", "युवा तथा किशोर अगुवा विकास", "नयाँ पहल, विशेष कार्यक्रम र मिसन परियोजना"],
+      hi: ["सेवकाई टीम नेतृत्व और स्वयंसेवक भर्ती", "सामुदायिक सेवा, सुसमाचार और स्थानीय आउटरीच", "युवा नेतृत्व विकास", "नई पहल, विशेष कार्यक्रम और मिशन परियोजनाएं"]
+    },
+    fear: {
+      en: "Hidden Fear: Quietly fearing irrelevance or wasted life—worrying that if things slow down, you are failing God.",
+      ne: "लुकेको डर: जीवन खेर जाने वा प्रभावहीन हुने डर—गति कम भयो भने परमेश्वरको काममा असफल भइन्छ कि भन्ने चिन्ता।",
+      hi: "छिपा हुआ डर: जीवन व्यर्थ जाने या प्रभावहीन होने का डर—यह चिंता कि यदि गति धीमी हुई तो आप परमेश्वर के काम में विफल हो रहे हैं।"
+    },
+    shadow: {
+      en: "Stress Shadow (Steamrolling): Moving faster than your team, overlooking quieter voices, or treating people like tools to finish a project.",
+      ne: "दबाबको छाया (हतारमा पेल्ने): टोलीभन्दा छिटो दौडिने, शान्त आवाजहरूलाई बेवास्ता गर्ने, वा मानिसलाई लक्ष्य पूरा गर्ने साधन मात्र ठान्ने बानी।",
+      hi: "दबाव की छाया (तेज़ी से आगे बढ़ना): अपनी टीम से तेज़ भागना, शांत लोगों की अनदेखी करना या लोगों को केवल काम पूरा करने का साधन समझना।"
+    },
+    maturity: {
+      en: "From Reactive Driver (Pushing hard from the front alone) → To Mature Mobilizer (Listening deeply and building shared team ownership).",
+      ne: "प्रतिक्रियाशील चालक (अगाडिबाट एक्लै धकेल्ने) बाट → परिपक्व उत्प्रेरक (गहिरोसँग सुन्ने र सामूहिक स्वामित्व निर्माण गर्ने)।",
+      hi: "प्रतिक्रियाशील चालक (आगे से अकेले धकेलने वाला) से → परिपक्व प्रेरक (गहराई से सुनने और टीम में साझा स्वामित्व बनाने वाला)।"
+    },
+    weeks: {
+      en: [
+        "Week 1 (Mirror Check): In your next meeting, wait until at least three other people speak before sharing your solution.",
+        "Week 2 (Honoring Quiet Voices): Ask a behind-the-scenes member: 'What do you see in our church that leaders might be missing?'",
+        "Week 3 (Shared Ownership): Invite one person with untapped potential to co-lead a small outreach or project beside you.",
+        "Week 4 (Kingdom Rep): Ask your pastor: 'Where is a gap in our church or community where you need someone to rally a small team?'"
+      ],
+      ne: [
+        "हप्ता १ (आत्म-निरीक्षण): अर्को बैठकमा आफ्नो विचार राख्नुअघि कम्तीमा तीन जनाको कुरा पूरा सुन्नुहोस्।",
+        "हप्ता २ (शान्त आवाजको सम्मान): पर्दा पछाडि सेवा गर्ने सदस्यलाई सोध्नुहोस्: 'हाम्रो मण्डलीमा अगुवाहरूले नदेखेको के कुरा तपाईं देख्नुहुन्छ?'",
+        "हप्ता ३ (साझा नेतृत्व): सम्भावना भएको एक व्यक्तिलाई सानो परियोजनामा सह-नेतृत्व गर्न निम्तो दिनुहोस्।",
+        "हप्ता ४ (सेवकाइ अभ्यास): पास्टरलाई सोध्नुहोस्: 'मण्डली वा समुदायको कुन खाँचोमा सानो टोली जुटाउन मद्दत चाहिन्छ?'"
+      ],
+      hi: [
+        "सप्ताह 1 (आत्म-निरीक्षण): अगली बैठक में अपना सुझाव देने से पहले कम से कम तीन अन्य लोगों की बात पूरी सुनें।",
+        "सप्ताह 2 (शांत आवाज़ों का सम्मान): पर्दे के पीछे सेवा करने वाले सदस्य से पूछें: 'आप कलीसिया में ऐसा क्या देखते हैं जो शायद अगुवों से छूट रहा है?'",
+        "सप्ताह 3 (साझा स्वामित्व): किसी संभावित व्यक्ति को अपने साथ एक छोटे प्रोजेक्ट का सह-नेतृत्व करने के लिए आमंत्रित करें।",
+        "सप्ताह 4 (सेवकाई कदम): पास्टर से पूछें: 'कलीसिया या समाज में कहाँ एक छोटी टीम तैयार करने की आवश्यकता है?'"
+      ]
+    }
+  },
+  Communicator: {
+    name: { en: "The Communicator", ne: "सत्य-वाहक (The Communicator)", hi: "सत्य-वाहक (The Communicator)" },
+    anchor: { en: "Biblical Anchor: Priscilla, Aquila & Timothy (Acts 18:24–26; 2 Tim. 2:2)", ne: "बाइबलीय आधार: प्रिस्किल्ला, अक्विला र तिमोथी (प्रेरित १८:२४–२६; २ तिमोथी २:२)", hi: "बाइबलीय आधार: प्रिस्किल्ला, अक्विला और तीमुथियुस (प्रेरितों 18:24–26; 2 तीमु. 2:2)" },
+    identity: {
+      en: "You bring clarity, biblical depth, and spiritual direction. God wired you to connect Scripture to Monday morning and equip believers to walk wisely with Christ.",
+      ne: "तपाईंले स्पष्टता, बाइबलीय गहिराइ र आत्मिक दिशा ल्याउनुहुन्छ। पवित्रशास्त्रलाई दैनिक जीवनसँग जोड्न र विश्वासीहरूलाई ख्रीष्टमा परिपक्व बनाउन परमेश्वरले तपाईंलाई बनाउनुभएको छ।",
+      hi: "आप स्पष्टता, बाइबलीय गहराई और आत्मिक दिशा लाते हैं। परमेश्वर ने आपको पवित्रशास्त्र को रोज़मर्रा के जीवन से जोड़ने और विश्वासियों को तैयार करने के लिए रचा है।"
+    },
+    burden: {
+      en: "You grieve when believers remain spiritually shallow or tossed around by culture because they don't know how to apply God's Word.",
+      ne: "परमेश्वरको वचन लागू गर्न नजानेर विश्वासीहरू आत्मिक रूपमा कमजोर रहँदा तपाईंको हृदय दुख्छ।",
+      hi: "जब विश्वासी परमेश्वर के वचन को लागू करना न जानने के कारण आत्मिक रूप से कमजोर रहते हैं, तो आपका हृदय दुखता है।"
+    },
+    lanes: {
+      en: ["Teaching, preaching & Bible study facilitation", "One-on-one discipleship & new-member foundations", "Worship leading, creative storytelling & communications", "Translation, devotional writing & curriculum development"],
+      ne: ["शिक्षण, प्रचार र बाइबल अध्ययन सञ्चालन", "व्यक्तिगत चेलापन र नयाँ सदस्य आधारभूत कक्षा", "आराधना नेतृत्व, सिर्जनात्मक कथावाचन र सञ्चार", "अनुवाद, भक्ति लेखन र पाठ्यक्रम विकास"],
+      hi: ["शिक्षण, प्रचार और बाइबल अध्ययन संचालन", "व्यक्तिगत शिष्यत्व और नए सदस्यों की नींव", "आराधना नेतृत्व, रचनात्मक प्रस्तुति और संचार", "अनुवाद, भक्ति लेखन और पाठ्यक्रम विकास"]
+    },
+    fear: {
+      en: "Hidden Fear: Quietly fearing being exposed as inadequate—relying on preparation and articulate words so people don't see your unfinished areas.",
+      ne: "लुकेको डर: अपूर्ण देखिने डर—आफ्ना कमजोरी नदेखियून् भनेर तयारी र राम्रा शब्दहरूको आड लिने भित्री प्रवृत्ति।",
+      hi: "छिपा हुआ डर: अपर्याप्त दिखने का डर—अपनी कमजोरियों को छिपाने के लिए तैयारी और प्रभावशाली शब्दों पर निर्भर रहने की प्रवृत्ति।"
+    },
+    shadow: {
+      en: "Stress Shadow (Detachment): Offering quick theological answers when someone needs quiet empathy, or teaching truths you haven't practiced privately.",
+      ne: "दबाबको छाया (भावनात्मक दूरी): कसैलाई सहानुभूति चाहिएको बेला तुरुन्तै सैद्धान्तिक उत्तर दिने, वा व्यक्तिगत जीवनमा अभ्यास नगरेको कुरा सिकाउने बानी।",
+      hi: "दबाव की छाया (भावनात्मक दूरी): जब किसी को सहानुभूति की ज़रूरत हो तब तुरंत सैद्धांतिक उत्तर देना, या उन सच्चाइयों को सिखाना जिनका आपने निजी जीवन में अभ्यास नहीं किया।"
+    },
+    maturity: {
+      en: "From Reactive Teacher (Delivering impressive insight) → To Mature Equipper (Speaking from a humble, examined life and listening first).",
+      ne: "प्रतिक्रियाशील शिक्षक (प्रभावशाली ज्ञान दिने) बाट → परिपक्व प्रशिक्षक (नम्र र जाँचिएको जीवनबाट बोल्ने र पहिले सुन्ने)।",
+      hi: "प्रतिक्रियाशील शिक्षक (प्रभावशाली ज्ञान देने वाला) से → परिपक्व प्रशिक्षक (विनम्र और परखे हुए जीवन से बोलने वाला और पहले सुनने वाला)।"
+    },
+    weeks: {
+      en: [
+        "Week 1 (Mirror Check): Spend 15 minutes in Scripture each morning strictly for your own soul—no sermon notes, posts, or lesson prep.",
+        "Week 2 (Presence Before Answers): When someone shares a struggle this week, listen all the way through and pray before offering any advice.",
+        "Week 3 (Multiplying Truth): Share one honest lesson God is teaching you right now with a younger believer.",
+        "Week 4 (Kingdom Rep): Ask your pastor or small-group leader if you can facilitate a 10-minute Scripture reflection."
+      ],
+      ne: [
+        "हप्ता १ (आत्म-निरीक्षण): प्रचार वा पोस्टको तयारी नगरी केवल आफ्नै आत्माको लागि हरेक बिहान १५ मिनेट वचन मनन गर्नुहोस्।",
+        "हप्ता २ (उत्तरभन्दा पहिले साथ): कसैले पीडा सुनाउँदा सल्लाह दिनुअघि पूरा सुन्नुहोस् र सँगै प्रार्थना गर्नुहोस्।",
+        "हप्ता ३ (सत्यताको बाँडफाँड): परमेश्वरले तपाईंलाई अहिले सिकाइरहनुभएको एउटा इमानदार पाठ नयाँ विश्वासीसँग बाँड्नुहोस्।",
+        "हप्ता ४ (सेवकाइ अभ्यास): पास्टर वा समूह अगुवासँग १० मिनेटको वचन मनन सञ्चालन गर्ने अनुमति माग्नुहोस्।"
+      ],
+      hi: [
+        "सप्ताह 1 (आत्म-निरीक्षण): प्रचार या पोस्ट की तैयारी के बिना केवल अपनी आत्मा के लिए हर सुबह 15 मिनट वचन पढ़ें।",
+        "सप्ताह 2 (उत्तर से पहले उपस्थिति): जब कोई अपना संघर्ष साझा करे, तो कोई सलाह देने से पहले पूरी बात सुनें और प्रार्थना करें।",
+        "सप्ताह 3 (सत्य का गुणन): परमेश्वर अभी आपको जो एक ईमानदार सबक सिखा रहे हैं, उसे किसी युवा विश्वासी के साथ साझा करें।",
+        "सप्ताह 4 (सेवकाई कदम): अपने पास्टर या समूह अगुवे से 10 मिनट के वचन मनन का संचालन करने के लिए पूछें।"
+      ]
+    }
+  }
+};
+
+function setLang(lang) {
+  currentLang = lang;
+  ['en', 'ne', 'hi'].forEach(l => {
+    document.getElementById('btn-' + l).classList.toggle('active', l === lang);
+  });
+  const t = UI[lang];
+  document.getElementById('ui-title').textContent = t.title;
+  document.getElementById('ui-subtitle').textContent = t.subtitle;
+  document.getElementById('ui-badge').textContent = t.badge;
+  document.getElementById('ui-intro-heading').textContent = t.introHeading;
+  document.getElementById('ui-intro-desc').textContent = t.introDesc;
+  document.getElementById('lbl-name').textContent = t.lblName;
+  document.getElementById('lbl-church').textContent = t.lblChurch;
+  document.getElementById('btn-start').textContent = t.btnStart;
+  document.getElementById('btn-prev').textContent = t.btnPrev;
+  document.getElementById('ws-title').textContent = t.wsTitle;
+  document.getElementById('ws-desc').textContent = t.wsDesc;
+  document.getElementById('ws-cta').textContent = t.wsCta;
+
+  if (!document.getElementById('screen-quiz').classList.contains('hidden')) renderQuestion();
+  if (!document.getElementById('screen-result').classList.contains('hidden')) renderResult();
+}
+
+function startQuiz() {
+  document.getElementById('screen-intro').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  currentIdx = 0;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = QUESTIONS[currentIdx];
+  const pct = Math.round(((currentIdx + 1) / QUESTIONS.length) * 100);
+  document.getElementById('progress-text').textContent = `Question ${currentIdx + 1} of ${QUESTIONS.length}`;
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('question-text').textContent = item.q[currentLang];
+
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  item.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn' + (answers[currentIdx] === i ? ' selected' : '');
+    btn.textContent = opt[currentLang];
+    btn.onclick = () => {
+      answers[currentIdx] = i;
+      renderQuestion();
+      setTimeout(() => {
+        if (currentIdx < QUESTIONS.length - 1) {
+          currentIdx++;
+          renderQuestion();
+        }
+      }, 220);
+    };
+    container.appendChild(btn);
+  });
+
+  document.getElementById('btn-prev').style.visibility = currentIdx === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').textContent = currentIdx === QUESTIONS.length - 1 ? UI[currentLang].btnFinish : UI[currentLang].btnNext;
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (answers[currentIdx] === null) {
+    alert("Please select an option before continuing.");
+    return;
+  }
+  if (currentIdx < QUESTIONS.length - 1) {
+    currentIdx++;
+    renderQuestion();
+  } else {
+    document.getElementById('screen-quiz').classList.add('hidden');
+    document.getElementById('screen-result').classList.remove('hidden');
+    renderResult();
+  }
+}
+
+function calculateScores() {
+  const scores = { Builder: 0, Shepherd: 0, Mobilizer: 0, Communicator: 0 };
+  answers.forEach((ansIdx, qIdx) => {
+    if (ansIdx !== null) {
+      const p = QUESTIONS[qIdx].opts[ansIdx].pillar;
+      scores[p]++;
+    }
+  });
+  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  return { scores, primary: sorted[0][0], secondary: sorted[1][0] };
+}
+
+function renderResult() {
+  const { scores, primary, secondary } = calculateScores();
+  const p = PROFILES[primary];
+  const s = PROFILES[secondary];
+  const t = UI[currentLang];
+  const userName = document.getElementById('user-name').value.trim();
+  const churchName = document.getElementById('church-name').value.trim();
+
+  let headerTag = "Your Kingdom Fit Blueprint";
+  if (userName && churchName) headerTag = `Prepared for ${userName} • Serving at ${churchName}`;
+  else if (userName) headerTag = `Prepared for ${userName}`;
+  else if (churchName) headerTag = `Serving at ${churchName}`;
+
+  document.getElementById('res-prepared-for').textContent = headerTag;
+  document.getElementById('res-pillar-title').textContent = p.name[currentLang];
+  document.getElementById('res-anchor').textContent = p.anchor[currentLang];
+  document.getElementById('res-secondary').textContent = `Secondary Strength: ${s.name[currentLang]}`;
+  document.getElementById('res-identity').textContent = p.identity[currentLang];
+
+  const bars = document.getElementById('score-bars');
+  bars.innerHTML = '';
+  Object.entries(scores).forEach(([k, val]) => {
+    const pct = Math.round((val / QUESTIONS.length) * 100);
+    bars.innerHTML += `
+      <div class="score-row">
+        <div class="score-label"><span>${PROFILES[k].name[currentLang]}</span><span>${val}/${QUESTIONS.length} (${pct}%)</span></div>
+        <div class="score-track"><div class="score-fill" style="width:${pct}%"></div></div>
+      </div>`;
+  });
+
+  document.getElementById('lbl-burden').textContent = t.lblBurden;
+  document.getElementById('res-burden').textContent = p.burden[currentLang];
+  document.getElementById('lbl-lanes').textContent = t.lblLanes;
+  document.getElementById('res-lanes').innerHTML = p.lanes[currentLang].map(l => `<li>${l}</li>`).join('');
+  document.getElementById('lbl-fear').textContent = t.lblFear;
+  document.getElementById('res-fear').textContent = p.fear[currentLang];
+  document.getElementById('res-shadow').textContent = p.shadow[currentLang];
+  document.getElementById('lbl-maturity').textContent = t.lblMaturity;
+  document.getElementById('res-maturity').textContent = p.maturity[currentLang];
+  document.getElementById('lbl-30day').textContent = t.lbl30day;
+  document.getElementById('res-weeks').innerHTML = p.weeks[currentLang].map(w => `<div class="week-item">${w}</div>`).join('');
+
+  document.getElementById('btn-whatsapp').textContent = t.btnWhatsapp;
+  document.getElementById('btn-copy').textContent = t.btnCopy;
+  document.getElementById('btn-retake').textContent = t.btnRetake;
+}
+
+function buildShareText() {
+  const { primary, secondary } = calculateScores();
+  const p = PROFILES[primary];
+  const s = PROFILES[secondary];
+  const userName = document.getElementById('user-name').value.trim() || "A Church Member";
+  const churchName = document.getElementById('church-name').value.trim();
+  const churchLine = churchName ? `Church: ${churchName}
+` : "";
+  return `*Kingdom Fit — Ministry & Leadership Blueprint*
+Name: ${userName}
+${churchLine}Primary Pillar: ${p.name.en}
+Secondary Pillar: ${s.name.en}
+Top Ministry Lanes:
+- ${p.lanes.en.join('
+- ')}
+
+30-Day Focus: ${p.weeks.en[0]}
+(Discover yours at eternalwordministry.com/kingdom-fit)`;
+}
+
+function shareWhatsApp() {
+  const text = encodeURIComponent(buildShareText());
+  window.open(`https://wa.me/?text=${text}`, '_blank');
+}
+
+function copySummary() {
+  navigator.clipboard.writeText(buildShareText()).then(() => {
+    alert("Blueprint summary copied! You can paste and send it to your pastor.");
+  });
+}
+
+function retakeQuiz() {
+  answers = new Array(12).fill(null);
+  currentIdx = 0;
+  document.getElementById('screen-result').classList.add('hidden');
+  document.getElementById('screen-intro').classList.remove('hidden');
+}
+
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({ pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

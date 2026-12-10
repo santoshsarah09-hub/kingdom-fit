@@ -1035,7 +1035,7 @@ function retakeQuiz() {
     // Measure the real content (header + main card area), not the body box,
     // because Google Translate can stretch the body to fill the frame.
     var box = document.querySelector('.container') || document.body;
-    var h = Math.ceil(box.getBoundingClientRect().bottom + window.scrollY) + 56;
+    var h = Math.ceil(box.getBoundingClientRect().bottom + window.scrollY) + 100;
     if (Math.abs(h - last) < 2) return;
     last = h;
     window.parent.postMessage({ type: 'kingdomfit-height', height: h }, '*');

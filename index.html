@@ -543,6 +543,26 @@
       line-height: 1.45;
     }
 
+    /* GO DEEPER (results funnel) */
+    .go-deeper { margin-top: 24px; border-top: 3px solid var(--accent, #d97706); padding-top: 18px; }
+    .go-deeper > h3 { color: var(--primary); font-size: 1.25rem; margin-bottom: 4px; }
+    .go-deeper > .gd-intro { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+    .gd-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .gd-card.gd-pdf { background: #fffbeb; border-color: #fde68a; }
+    .gd-card h4 { color: var(--primary); font-size: 1rem; margin-bottom: 6px; }
+    .gd-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
+    .gd-card .btn { text-decoration: none; display: block; text-align: center; }
+    .gd-links { list-style: none; padding: 0; margin: 10px 0 0; font-size: 0.88rem; }
+    .gd-links li { padding: 5px 0; border-top: 1px dashed var(--border); }
+    .gd-links a { color: var(--primary); font-weight: 600; }
+    .gd-book { display: flex; gap: 12px; align-items: flex-start; }
+    .gd-book-badge { flex-shrink: 0; width: 54px; height: 72px; border-radius: 6px; background: linear-gradient(160deg, #1e3a5f, #172554); color: #fde68a; font-size: 0.6rem; font-weight: 700; display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px; line-height: 1.2; }
+    .gd-check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; line-height: 1.45; margin: 8px 0; cursor: pointer; color: var(--text); }
+    .gd-check input { width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: var(--primary); }
+    .gd-card textarea { width: 100%; min-height: 70px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.92rem; font-family: inherit; margin: 6px 0 10px; resize: vertical; }
+    .gd-thanks { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 10px; padding: 12px; font-size: 0.92rem; font-weight: 600; }
+    .gd-wa { display: block; text-align: center; margin-top: 10px; font-size: 0.88rem; color: #15803d; font-weight: 700; }
+
     /* FUNNEL & MINISTRY FOOTER */
     .funnel-section {
       margin-top: 22px;
@@ -598,6 +618,7 @@
     .score-track { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .score-fill { height: 100%; background: var(--primary); }
     .print-footer { display: none; }
+    .print-next { display: none; }
 
     @media print {
       @page {
@@ -637,6 +658,15 @@
       .section-box { padding: 8px 12px; margin-bottom: 8px; break-inside: avoid; }
       .week-item { padding: 4px 0; }
       .guardrail-note { padding: 10px 12px; margin: 8px 0 0 0; break-inside: avoid; }
+      .print-next {
+        display: flex; gap: 12px; align-items: flex-start;
+        margin-top: 10px; padding: 10px 12px;
+        border: 1.5px solid #d97706; border-radius: 10px; background: #fffbeb !important;
+        font-size: 9.5pt; line-height: 1.45; break-inside: avoid;
+      }
+      .print-next img { width: 56px; height: 56px; flex-shrink: 0; }
+      .print-next h4 { color: #1e3a5f; font-size: 11pt; margin: 0 0 3px; }
+      .print-next p { margin: 0 0 2px; color: #1e293b; }
       .print-footer {
         display: block;
         margin-top: 10px;
@@ -846,6 +876,9 @@
       <button class="btn btn-outline span-2" id="btn-retake" onclick="retakeQuiz()">Retake Assessment</button>
     </div>
 
+    <!-- GO DEEPER: next steps based on the result (built by renderGoDeeper) -->
+    <div class="go-deeper no-print" id="go-deeper"></div>
+
     <!-- FUNNEL & NEXT STEPS -->
     <div class="funnel-section no-print">
       <div class="funnel-box">
@@ -875,6 +908,8 @@
       <a href="tel:+16053235933">(605) 323-5933</a>
     </div>
 
+    <div class="print-next" id="print-next"></div>
+
     <div class="print-footer" id="print-footer">
       Kingdom Fit Ministry & Leadership Blueprint • Eternal Word Ministry • eternalwordministry.com/kingdom-fit • SantoshSarah09@gmail.com • (605) 323-5933
     </div>
@@ -901,6 +936,33 @@ let currentLang = 'en';
 let currentIdx = 0;
 let answers = new Array(12).fill(null);
 let submissionLogged = false;
+let submissionId = '';
+let gdSent = false;
+let gdState = null;
+
+const GUIDE_PDF = {
+  Builder: 'guides/Kingdom-Fit-Builder-Guide.pdf',
+  Shepherd: 'guides/Kingdom-Fit-Shepherd-Guide.pdf',
+  Mobilizer: 'guides/Kingdom-Fit-Mobilizer-Guide.pdf',
+  Communicator: 'guides/Kingdom-Fit-Communicator-Guide.pdf',
+  journal: 'guides/Kingdom-Fit-30-Day-Growth-Journal.pdf',
+  pastor: 'guides/Kingdom-Fit-Talking-With-Your-Pastor.pdf',
+  next: 'guides/Kingdom-Fit-Next-Steps-and-Resources.pdf'
+};
+const BOOK_FOR = {
+  Builder: { title: 'Spiritual Fitness', url: 'https://a.co/d/0bbRFmQF' },
+  Shepherd: { title: 'Your New Address', url: 'https://a.co/d/00OJo70e' },
+  Mobilizer: { title: 'Spiritual Fitness', url: 'https://a.co/d/0bbRFmQF' },
+  Communicator: { title: 'Sermon Series Impact', url: 'https://a.co/d/07ToyWQL' }
+};
+const GD_OPTIONS = [
+  ['emails', 'gdOptEmails', '30-day emails'],
+  ['coaching', 'gdOptCoaching', 'Coaching call'],
+  ['workshop', 'gdOptWorkshop', 'Church workshop'],
+  ['speak', 'gdOptSpeak', 'Speaking invitation'],
+  ['serve', 'gdOptServe', 'Serve / partner'],
+  ['books', 'gdOptBooks', 'Books']
+];
 
 // Eternal Word Ministry logo (same folder as this page) for the PNG Pocket Card.
 const EWM_LOGO_SRC = 'ewm-logo.png';
@@ -987,6 +1049,42 @@ const UI = {
     funnel2Title: "Pastoral & Church Alignment",
     funnel2Desc: "Want to map your whole team or congregation using the 4 Pillars and eliminate volunteer burnout?",
     funnel2Cta: "Connect with Dr. Santosh Sharma →",
+    gdTitle: "Go Deeper With Your Results",
+    gdIntro: (p) => `Because your result is ${p}, here are the next steps that fit you best.`,
+    pnTitle: "Your Next Steps With Eternal Word Ministry",
+    pnGuide: "Full guide (PDF):",
+    pnBook: "Recommended book:",
+    pnServices: "Coaching calls • Church workshops • Invitations to preach, teach or train",
+    pnMnl: "Monday Night Leadership: live every Monday night on Facebook, YouTube and TikTok",
+    pnContact: "Contact:",
+    gdPdfTitle: "Download your full guide (PDF)",
+    gdPdfDesc: "An 8-page guide for your pillar from Eternal Word Ministry: Bible study, strengths, blind spots, how you work with others, and a detailed 30-day plan. (English)",
+    gdPdfBtn: (p) => `Download the ${p.replace(/^The /, '')} Guide (PDF)`,
+    gdMore: "More free downloads",
+    gdSecondary: (p) => `${p.replace(/^The /, '')} Guide (your second strength)`,
+    gdJournal: "30-Day Growth Journal (printable)",
+    gdPastor: "Talking With Your Pastor",
+    gdNext: "Next Steps & Resources",
+    gdBookTitle: "Recommended book for you",
+    gdBookBy: "by Dr. Santosh Sharma",
+    gdBookEnglish: "",
+    gdBookBtn: "Get it on Amazon →",
+    gdFormTitle: "Get more information",
+    gdFormDesc: "Tell us what would help you most. Dr. Santosh Sharma or his team will get back to you.",
+    gdOptEmails: "Send me the free 30-day email guide",
+    gdOptCoaching: "I'd like a coaching call with Dr. Santosh Sharma",
+    gdOptWorkshop: "I'd like a \"Right People, Right Places\" workshop for my church",
+    gdOptSpeak: "I'd like to invite Dr. Sharma to preach, teach or train at our church or event",
+    gdOptServe: "I'd like to serve or partner with Eternal Word Ministry",
+    gdOptBooks: "Tell me about Dr. Sharma's books",
+    gdMsgPh: "Anything you'd like to add? (Optional)",
+    gdSubmit: "Send My Request",
+    gdNeedContact: "Please add your email or WhatsApp number so we can reach you.",
+    gdNeedOption: "Please choose at least one option.",
+    gdThanks: "Thank you! Your request was sent. We will be in touch soon. God bless you.",
+    gdWhatsApp: "Or message Dr. Sharma on WhatsApp →",
+    gdWaText: (p) => `Hi Dr. Sharma, I just finished Kingdom Fit. My result is ${p}. I'd like to learn more about my next steps.`,
+    gdBookWhy: { Builder: "to keep your soul healthy while your hands stay busy.", Shepherd: "to rest in who you are in Christ, not in how much you carry for others.", Mobilizer: "to build the inner strength a leader needs to bring others along.", Communicator: "to plan teaching that moves people from hearing to doing." },
     wsTitle: "Want to Align Your Entire Church Team?",
     wsDescHtml: 'Seeing how individuals are wired is Step 1. Aligning your whole congregation is Step 2. Dr. Santosh Sharma partners with local churches for half-day <strong>"Right People, Right Places" Ministry Alignment Workshops</strong> (available in English, Nepali, and Hindi), plus weekly leadership training through <em>Monday Night Leadership</em>, live on Facebook, YouTube, and TikTok.',
     wsCta: "Request a Church Workshop →",
@@ -1069,6 +1167,42 @@ const UI = {
     funnel2Title: "पास्तरीय र मण्डली समन्वय",
     funnel2Desc: "के तपाईं आफ्नो सम्पूर्ण मण्डली वा अगुवा टोलीलाई ४ स्तम्भ अनुसार व्यवस्थित गर्न चाहनुहुन्छ?",
     funnel2Cta: "डा. सन्तोष शर्मासँग सम्पर्क गर्नुहोस् →",
+    gdTitle: "आफ्नो नतिजामा अझ गहिरो जानुहोस्",
+    gdIntro: (p) => `तपाईंको नतिजा ${p} भएकोले, तपाईंलाई सबैभन्दा मिल्ने अबका कदमहरू यहाँ छन्।`,
+    pnTitle: "Eternal Word Ministry सँग तपाईंका अबका कदमहरू",
+    pnGuide: "पूरा मार्गदर्शन (PDF):",
+    pnBook: "सिफारिस गरिएको पुस्तक:",
+    pnServices: "कोचिङ कल • मण्डली कार्यशाला • प्रचार, शिक्षा वा तालिमका लागि निम्तो",
+    pnMnl: "Monday Night Leadership: हरेक सोमबार राति Facebook, YouTube र TikTok मा प्रत्यक्ष",
+    pnContact: "सम्पर्क:",
+    gdPdfTitle: "आफ्नो पूरा मार्गदर्शन डाउनलोड गर्नुहोस् (PDF)",
+    gdPdfDesc: "Eternal Word Ministry बाट तपाईंको स्तम्भका लागि ८ पानाको मार्गदर्शन: बाइबल अध्ययन, बलियो पक्षहरू, नदेखिने कमजोरीहरू, अरूसँग मिलेर काम गर्ने तरिका, र विस्तृत ३० दिने योजना। (अङ्ग्रेजीमा)",
+    gdPdfBtn: (p) => `${p} मार्गदर्शन डाउनलोड गर्नुहोस् (PDF)`,
+    gdMore: "थप निःशुल्क डाउनलोडहरू",
+    gdSecondary: (p) => `${p} मार्गदर्शन (तपाईंको दोस्रो बल)`,
+    gdJournal: "३० दिने वृद्धि डायरी (प्रिन्ट गर्न मिल्ने)",
+    gdPastor: "आफ्नो पास्टरसँग कुरा गर्ने तरिका",
+    gdNext: "अबका कदम र स्रोतहरू",
+    gdBookTitle: "तपाईंका लागि सिफारिस गरिएको पुस्तक",
+    gdBookBy: "डा. सन्तोष शर्माद्वारा लिखित",
+    gdBookEnglish: " (अङ्ग्रेजीमा)",
+    gdBookBtn: "Amazon मा हेर्नुहोस् →",
+    gdFormTitle: "थप जानकारी पाउनुहोस्",
+    gdFormDesc: "तपाईंलाई केले सबैभन्दा बढी मद्दत गर्छ, हामीलाई बताउनुहोस्। डा. सन्तोष शर्मा वा उहाँको टोलीले तपाईंलाई सम्पर्क गर्नेछ।",
+    gdOptEmails: "मलाई निःशुल्क ३० दिने इमेल मार्गदर्शन पठाउनुहोस्",
+    gdOptCoaching: "म डा. सन्तोष शर्मासँग कोचिङ कल गर्न चाहन्छु",
+    gdOptWorkshop: "म मेरो मण्डलीका लागि \"Right People, Right Places\" कार्यशाला चाहन्छु",
+    gdOptSpeak: "म डा. शर्मालाई हाम्रो मण्डली वा कार्यक्रममा प्रचार, शिक्षा वा तालिम दिन निम्तो दिन चाहन्छु",
+    gdOptServe: "म Eternal Word Ministry सँग सेवा वा साझेदारी गर्न चाहन्छु",
+    gdOptBooks: "डा. शर्माका पुस्तकहरूबारे मलाई जानकारी दिनुहोस्",
+    gdMsgPh: "अरू केही भन्न चाहनुहुन्छ? (ऐच्छिक)",
+    gdSubmit: "मेरो अनुरोध पठाउनुहोस्",
+    gdNeedContact: "हामीले तपाईंलाई सम्पर्क गर्न सकौँ भनेर कृपया इमेल वा WhatsApp नम्बर लेख्नुहोस्।",
+    gdNeedOption: "कृपया कम्तीमा एउटा विकल्प छान्नुहोस्।",
+    gdThanks: "धन्यवाद! तपाईंको अनुरोध पठाइयो। हामी चाँडै सम्पर्क गर्नेछौँ। परमेश्वरले तपाईंलाई आशिष् दिनुहोस्।",
+    gdWhatsApp: "वा डा. शर्मालाई WhatsApp मा सन्देश पठाउनुहोस् →",
+    gdWaText: (p) => `नमस्ते डा. शर्मा, मैले भर्खरै Kingdom Fit पूरा गरेँ। मेरो नतिजा ${p} हो। म मेरा अबका कदमहरूबारे थप जान्न चाहन्छु।`,
+    gdBookWhy: { Builder: "हात व्यस्त हुँदा पनि आफ्नो आत्मालाई स्वस्थ राख्न।", Shepherd: "अरूका लागि कति बोक्नुहुन्छ भन्नेमा होइन, ख्रीष्टमा तपाईं को हुनुहुन्छ भन्नेमा विश्राम पाउन।", Mobilizer: "अरूलाई साथमा लिएर अघि बढ्न अगुवालाई चाहिने भित्री बल निर्माण गर्न।", Communicator: "मानिसहरूलाई सुन्नेबाट गर्नेसम्म पुर्‍याउने शिक्षाको योजना बनाउन।" },
     wsTitle: "के तपाईं आफ्नो सम्पूर्ण मण्डली टोलीलाई एकताबद्ध गर्न चाहनुहुन्छ?",
     wsDescHtml: 'व्यक्तिहरू कसरी बनाइएका छन् भनी देख्नु पहिलो चरण हो। सम्पूर्ण मण्डलीलाई एक दिशामा ल्याउनु दोस्रो चरण हो। डा. सन्तोष शर्माले स्थानीय मण्डलीहरूका लागि आधा-दिने <strong>"सही व्यक्ति, सही स्थान" नेतृत्व कार्यशाला</strong> (अङ्ग्रेजी, नेपाली र हिन्दीमा) सञ्चालन गर्नुहुन्छ। साथै हरेक सोमबार राति Facebook, YouTube र TikTok मा प्रत्यक्ष <em>Monday Night Leadership</em> मार्फत अगुवाइ प्रशिक्षण पनि दिनुहुन्छ।',
     wsCta: "मण्डली कार्यशालाको लागि अनुरोध गर्नुहोस् →",
@@ -1151,6 +1285,42 @@ const UI = {
     funnel2Title: "पास्तरीय और कलीसिया समन्वय",
     funnel2Desc: "क्या आप अपनी पूरी टीम या कलीसिया को 4 स्तंभों के अनुसार संरेखित करना चाहते हैं?",
     funnel2Cta: "डॉ. संतोष शर्मा से जुड़ें →",
+    gdTitle: "अपने परिणाम में और गहराई से जाएँ",
+    gdIntro: (p) => `क्योंकि आपका परिणाम ${p} है, इसलिए यहाँ आपके लिए सबसे उपयुक्त अगले कदम दिए गए हैं।`,
+    pnTitle: "Eternal Word Ministry के साथ आपके अगले कदम",
+    pnGuide: "पूरी मार्गदर्शिका (PDF):",
+    pnBook: "सुझाई गई पुस्तक:",
+    pnServices: "कोचिंग कॉल • कलीसिया कार्यशाला • प्रचार, शिक्षा या प्रशिक्षण के लिए निमंत्रण",
+    pnMnl: "Monday Night Leadership: हर सोमवार रात Facebook, YouTube और TikTok पर लाइव",
+    pnContact: "संपर्क:",
+    gdPdfTitle: "अपनी पूरी मार्गदर्शिका डाउनलोड करें (PDF)",
+    gdPdfDesc: "Eternal Word Ministry की ओर से आपके स्तंभ के लिए 8 पन्नों की मार्गदर्शिका: बाइबल अध्ययन, आपकी ताकतें, छिपी कमज़ोरियाँ, दूसरों के साथ काम करने का तरीका, और विस्तृत 30-दिवसीय योजना। (अंग्रेज़ी में)",
+    gdPdfBtn: (p) => `${p} मार्गदर्शिका डाउनलोड करें (PDF)`,
+    gdMore: "और मुफ़्त डाउनलोड",
+    gdSecondary: (p) => `${p} मार्गदर्शिका (आपकी दूसरी ताकत)`,
+    gdJournal: "30-दिवसीय विकास डायरी (प्रिंट करने योग्य)",
+    gdPastor: "अपने पास्टर से बात करने का तरीका",
+    gdNext: "अगले कदम और संसाधन",
+    gdBookTitle: "आपके लिए सुझाई गई पुस्तक",
+    gdBookBy: "लेखक: डॉ. संतोष शर्मा",
+    gdBookEnglish: " (अंग्रेज़ी में)",
+    gdBookBtn: "Amazon पर देखें →",
+    gdFormTitle: "और जानकारी पाएँ",
+    gdFormDesc: "हमें बताएँ कि आपको सबसे ज़्यादा किस बात से मदद मिलेगी। डॉ. संतोष शर्मा या उनकी टीम आपसे संपर्क करेगी।",
+    gdOptEmails: "मुझे मुफ़्त 30-दिवसीय ईमेल मार्गदर्शिका भेजें",
+    gdOptCoaching: "मैं डॉ. संतोष शर्मा के साथ कोचिंग कॉल करना चाहता/चाहती हूँ",
+    gdOptWorkshop: "मैं अपनी कलीसिया के लिए \"Right People, Right Places\" कार्यशाला चाहता/चाहती हूँ",
+    gdOptSpeak: "मैं डॉ. शर्मा को हमारी कलीसिया या कार्यक्रम में प्रचार, शिक्षा या प्रशिक्षण के लिए आमंत्रित करना चाहता/चाहती हूँ",
+    gdOptServe: "मैं Eternal Word Ministry के साथ सेवा या साझेदारी करना चाहता/चाहती हूँ",
+    gdOptBooks: "मुझे डॉ. शर्मा की पुस्तकों के बारे में बताएँ",
+    gdMsgPh: "कुछ और कहना चाहते हैं? (वैकल्पिक)",
+    gdSubmit: "मेरा अनुरोध भेजें",
+    gdNeedContact: "कृपया अपना ईमेल या WhatsApp नंबर लिखें ताकि हम आपसे संपर्क कर सकें।",
+    gdNeedOption: "कृपया कम से कम एक विकल्प चुनें।",
+    gdThanks: "धन्यवाद! आपका अनुरोध भेज दिया गया है। हम जल्द ही संपर्क करेंगे। परमेश्वर आपको आशीष दे।",
+    gdWhatsApp: "या डॉ. शर्मा को WhatsApp पर संदेश भेजें →",
+    gdWaText: (p) => `नमस्ते डॉ. शर्मा, मैंने अभी Kingdom Fit पूरा किया है। मेरा परिणाम ${p} है। मैं अपने अगले कदमों के बारे में और जानना चाहता/चाहती हूँ।`,
+    gdBookWhy: { Builder: "ताकि आपके हाथ व्यस्त रहते हुए भी आपकी आत्मा स्वस्थ रहे।", Shepherd: "ताकि आप इस बात में विश्राम पाएँ कि मसीह में आप कौन हैं, न कि इसमें कि आप दूसरों के लिए कितना बोझ उठाते हैं।", Mobilizer: "ताकि आप वह भीतरी ताकत बना सकें जिसकी एक अगुवे को दूसरों को साथ लेकर चलने के लिए ज़रूरत होती है।", Communicator: "ताकि आप ऐसी शिक्षा की योजना बना सकें जो लोगों को सुनने से करने तक ले जाए।" },
     wsTitle: "क्या आप अपनी पूरी कलीसिया टीम को एक दिशा में लाना चाहते हैं?",
     wsDescHtml: 'व्यक्तियों की बनावट को समझना पहला कदम है। पूरी कलीसिया को एक दिशा में लाना दूसरा कदम है। डॉ. संतोष शर्मा स्थानीय कलीसियाओं के लिए आधे दिन की <strong>"सही लोग, सही स्थान" नेतृत्व कार्यशालाएं</strong> (अंग्रेजी, नेपाली और हिंदी में) आयोजित करते हैं। साथ ही हर सोमवार रात Facebook, YouTube और TikTok पर लाइव <em>Monday Night Leadership</em> के माध्यम से नेतृत्व प्रशिक्षण भी देते हैं।',
     wsCta: "कलीसिया कार्यशाला के लिए अनुरोध करें →",
@@ -1732,7 +1902,9 @@ function logCompletionToSheet() {
   const contact = getContactDetails();
   const scoreSummary = `Builder: ${scores.Builder}, Shepherd: ${scores.Shepherd}, Mobilizer: ${scores.Mobilizer}, Communicator: ${scores.Communicator}`;
 
+  if (!submissionId) submissionId = newSubmissionId();
   const payload = {
+    id: submissionId,
     name: userName,
     church: churchName,
     goal: goalText,
@@ -2012,6 +2184,145 @@ function renderResult() {
   document.getElementById('btn-retake').textContent = t.btnRetake;
 
   renderPocketCard();
+  renderGoDeeper();
+  notifyParentHeight();
+}
+
+function newSubmissionId() {
+  try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+  return 'kf-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+}
+
+function saveGdState() {
+  const box = document.getElementById('go-deeper');
+  if (!box || !document.getElementById('gd-email')) return;
+  gdState = {
+    email: document.getElementById('gd-email').value,
+    phone: document.getElementById('gd-phone').value,
+    msg: document.getElementById('gd-msg').value,
+    opts: GD_OPTIONS.filter(o => document.getElementById('gd-opt-' + o[0]).checked).map(o => o[0])
+  };
+}
+
+// "Go Deeper" section under the results: PDF guide, book, and a request form.
+function renderGoDeeper() {
+  const box = document.getElementById('go-deeper');
+  if (!box) return;
+  saveGdState();
+  const { primary, secondary } = calculateScores();
+  const t = UI[currentLang];
+  const pName = PROFILES[primary].name[currentLang];
+  const sName = PROFILES[secondary].name[currentLang];
+  const book = BOOK_FOR[primary];
+  const start = getContactDetails();
+  const st = gdState || { email: start.email, phone: start.phone, msg: '', opts: start.consent && start.email ? ['emails'] : [] };
+  const waUrl = 'https://wa.me/16053235933?text=' + encodeURIComponent(t.gdWaText(pName));
+  renderPrintNext(primary);
+
+  const opts = GD_OPTIONS.map(o =>
+    `<label class="gd-check" for="gd-opt-${o[0]}"><input type="checkbox" id="gd-opt-${o[0]}" ${st.opts.indexOf(o[0]) >= 0 ? 'checked' : ''} /><span>${escHtml(t[o[1]])}</span></label>`
+  ).join('');
+
+  const form = gdSent
+    ? `<div class="gd-thanks">${escHtml(t.gdThanks)}</div>`
+    : `<div class="input-group"><label for="gd-email">${escHtml(t.lblEmail)}</label><input type="email" id="gd-email" inputmode="email" autocomplete="email" placeholder="${escHtml(t.phEmail)}" value="${escHtml(st.email)}" /></div>
+       <div class="input-group"><label for="gd-phone">${escHtml(t.lblPhone)}</label><input type="tel" id="gd-phone" inputmode="tel" autocomplete="tel" placeholder="${escHtml(t.phPhone)}" value="${escHtml(st.phone)}" /></div>
+       ${opts}
+       <textarea id="gd-msg" maxlength="600" placeholder="${escHtml(t.gdMsgPh)}">${escHtml(st.msg)}</textarea>
+       <button class="btn btn-accent" id="gd-submit" onclick="submitGoDeeper()">${escHtml(t.gdSubmit)}</button>`;
+
+  box.innerHTML = `
+    <h3>${escHtml(t.gdTitle)}</h3>
+    <p class="gd-intro">${escHtml(t.gdIntro(pName))}</p>
+    <div class="gd-card gd-pdf">
+      <h4>${escHtml(t.gdPdfTitle)}</h4>
+      <p>${escHtml(t.gdPdfDesc)}</p>
+      <a class="btn btn-accent" id="gd-pdf-btn" href="${GUIDE_PDF[primary]}" target="_blank" rel="noopener" download>${escHtml(t.gdPdfBtn(pName))}</a>
+      <ul class="gd-links">
+        <li><strong>${escHtml(t.gdMore)}:</strong></li>
+        <li><a href="${GUIDE_PDF[secondary]}" target="_blank" rel="noopener" download>${escHtml(t.gdSecondary(sName))}</a></li>
+        <li><a href="${GUIDE_PDF.journal}" target="_blank" rel="noopener" download>${escHtml(t.gdJournal)}</a></li>
+        <li><a href="${GUIDE_PDF.pastor}" target="_blank" rel="noopener" download>${escHtml(t.gdPastor)}</a></li>
+        <li><a href="${GUIDE_PDF.next}" target="_blank" rel="noopener" download>${escHtml(t.gdNext)}</a></li>
+      </ul>
+    </div>
+    <div class="gd-card">
+      <h4>${escHtml(t.gdBookTitle)}</h4>
+      <div class="gd-book">
+        <div class="gd-book-badge">${escHtml(book.title)}</div>
+        <div>
+          <p style="margin-bottom:4px;"><strong style="color:var(--primary);"><em>${escHtml(book.title)}</em></strong>${escHtml(t.gdBookEnglish)}<br>${escHtml(t.gdBookBy)}</p>
+          <p>${escHtml(t.gdBookWhy[primary])}</p>
+        </div>
+      </div>
+      <a class="btn btn-outline" id="gd-book-btn" href="${book.url}" target="_blank" rel="noopener">${escHtml(t.gdBookBtn)}</a>
+    </div>
+    <div class="gd-card" id="gd-form-card">
+      <h4>${escHtml(t.gdFormTitle)}</h4>
+      <p>${escHtml(t.gdFormDesc)}</p>
+      ${form}
+      <a class="gd-wa" href="${waUrl}" target="_blank" rel="noopener">${escHtml(t.gdWhatsApp)}</a>
+    </div>`;
+}
+
+function renderPrintNext(primary) {
+  const el = document.getElementById('print-next');
+  if (!el) return;
+  const t = UI[currentLang];
+  const book = BOOK_FOR[primary];
+  const guideUrl = 'santoshsarah09-hub.github.io/kingdom-fit/' + GUIDE_PDF[primary];
+  el.innerHTML = `<img src="${EWM_LOGO_SRC}" alt="Eternal Word Ministry" />
+    <div>
+      <h4>${escHtml(t.pnTitle)}</h4>
+      <p><strong>${escHtml(t.pnGuide)}</strong> ${escHtml(guideUrl)}</p>
+      <p><strong>${escHtml(t.pnBook)}</strong> <em>${escHtml(book.title)}</em>${escHtml(t.gdBookEnglish)}, ${escHtml(t.gdBookBy)} • ${escHtml(book.url)}</p>
+      <p>${escHtml(t.pnServices)}</p>
+      <p>${escHtml(t.pnMnl)}</p>
+      <p><strong>${escHtml(t.pnContact)}</strong> SantoshSarah09@gmail.com • WhatsApp (605) 323-5933 • eternalwordministry.com</p>
+    </div>`;
+}
+
+function submitGoDeeper() {
+  const t = UI[currentLang];
+  const emailEl = document.getElementById('gd-email');
+  const email = (emailEl.value || '').trim().slice(0, 120);
+  const phone = (document.getElementById('gd-phone').value || '').replace(/[^0-9+\-\s()]/g, '').trim().slice(0, 30);
+  const msg = (document.getElementById('gd-msg').value || '').trim().slice(0, 600);
+  const chosen = GD_OPTIONS.filter(o => document.getElementById('gd-opt-' + o[0]).checked);
+  emailEl.classList.remove('input-error');
+  if (!email && !phone) { showToast(t.gdNeedContact); emailEl.focus(); return; }
+  if (email && !isValidEmail(email)) { emailEl.classList.add('input-error'); emailEl.focus(); showToast(t.emailInvalid); return; }
+  if (!chosen.length) { showToast(t.gdNeedOption); return; }
+
+  const { primary, secondary } = calculateScores();
+  if (!submissionId) submissionId = newSubmissionId();
+  const payload = {
+    type: 'interest',
+    id: submissionId,
+    name: document.getElementById('user-name').value.trim() || 'Anonymous',
+    church: document.getElementById('church-name').value.trim(),
+    lang: currentLang,
+    primary: primary,
+    secondary: secondary,
+    email: email,
+    phone: phone,
+    consent: chosen.some(o => o[0] === 'emails') ? 'Yes' : 'No',
+    interests: chosen.map(o => o[2]).join(', '),
+    message: msg
+  };
+  if (TRACKING_WEBHOOK_URL && TRACKING_WEBHOOK_URL.indexOf('https://script.google.com/') === 0) {
+    try {
+      fetch(TRACKING_WEBHOOK_URL, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    } catch (err) {}
+  }
+  gdSent = true;
+  gdState = null;
+  renderGoDeeper();
+  showToast(t.gdThanks);
   notifyParentHeight();
 }
 
@@ -2199,6 +2510,9 @@ function retakeQuiz() {
   answers = new Array(12).fill(null);
   currentIdx = 0;
   submissionLogged = false;
+  submissionId = '';
+  gdSent = false;
+  gdState = null;
   document.getElementById('png-preview-wrap').classList.add('hidden');
   document.getElementById('png-preview-img').removeAttribute('src');
   document.getElementById('screen-result').classList.add('hidden');

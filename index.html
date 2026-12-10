@@ -416,7 +416,7 @@ const UI = {
     btnCopy: "Copy Summary Text",
     btnRetake: "Retake Assessment",
     wsTitle: "Want to Align Your Entire Church Team?",
-    wsDesc: "Seeing how individuals are wired is Step 1. Aligning your whole congregation is Step 2. Dr. Santosh Sharma partners with local churches for half-day "Right People, Right Places" Ministry Alignment Workshops (English, Nepali & Hindi).",
+    wsDesc: "Seeing how individuals are wired is Step 1. Aligning your whole congregation is Step 2. Dr. Santosh Sharma partners with local churches for half-day “Right People, Right Places” Ministry Alignment Workshops (English, Nepali & Hindi).",
     wsCta: "Request a Church Workshop →"
   },
   ne: {
@@ -1002,8 +1002,7 @@ Name: ${userName}
 ${churchLine}Primary Pillar: ${p.name.en}
 Secondary Pillar: ${s.name.en}
 Top Ministry Lanes:
-- ${p.lanes.en.join('
-- ')}
+- ${p.lanes.en.join('\n- ')}
 
 30-Day Focus: ${p.weeks.en[0]}
 (Discover yours at eternalwordministry.com/kingdom-fit)`;
@@ -1033,7 +1032,10 @@ function retakeQuiz() {
   if (window.parent === window) return;
   var last = 0;
   function sendHeight() {
-    var h = Math.ceil(document.body.getBoundingClientRect().height) + 8;
+    // Measure the real content (header + main card area), not the body box,
+    // because Google Translate can stretch the body to fill the frame.
+    var box = document.querySelector('.container') || document.body;
+    var h = Math.ceil(box.getBoundingClientRect().bottom + window.scrollY) + 56;
     if (Math.abs(h - last) < 2) return;
     last = h;
     window.parent.postMessage({ type: 'kingdomfit-height', height: h }, '*');

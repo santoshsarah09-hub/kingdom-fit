@@ -8,6 +8,9 @@
   <meta property="og:title" content="Kingdom Fit — Your Ministry & Leadership Compass" />
   <meta property="og:description" content="A free 4-minute self-discovery and leadership formation tool by Dr. Santosh Sharma | Eternal Word Ministry." />
   <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --primary: #1e3a5f;
@@ -120,6 +123,39 @@
       margin-bottom: 20px;
     }
     .hidden { display: none !important; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    img, canvas { max-width: 100%; }
+    .kf-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(20px);
+      max-width: calc(100% - 32px);
+      width: max-content;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 9999;
+    }
+    .kf-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .png-preview-wrap { margin-top: 12px; text-align: center; }
+    .png-preview-wrap img {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      -webkit-touch-callout: default;
+    }
+    .png-preview-wrap p { font-size: 0.84rem; color: var(--muted); margin-top: 8px; }
+    @media print { .kf-toast, .png-preview-wrap { display: none !important; } }
     .input-group { margin-bottom: 16px; }
     .input-group label {
       display: block;
@@ -673,6 +709,10 @@
 
       <button class="btn btn-accent" id="btn-download-card" onclick="downloadPocketCardPNG()">Download Pocket Card (PNG)</button>
       <canvas id="pocket-canvas" width="900" height="1260" class="hidden"></canvas>
+      <div class="png-preview-wrap hidden" id="png-preview-wrap">
+        <img id="png-preview-img" alt="Kingdom Fit Pocket Card" />
+        <p id="png-preview-tip">If the download did not start, press and hold the card above and choose "Save Image".</p>
+      </div>
     </div>
 
     <!-- SHARE & EXPORT BUTTONS -->
@@ -720,9 +760,18 @@
   </div>
 </div>
 
+<div class="kf-toast" id="kf-toast" role="status" aria-live="polite"></div>
+
 <script>
-// Paste your deployed Google Apps Script Web App URL inside the quotes below:
-const TRACKING_WEBHOOK_URL = "";
+// ===================================================================
+// COMPLETION TRACKING — Google Apps Script Web App URL (doPost)
+// Logs each finished assessment to the "Kingdom Fit - Completed
+// Assessments" Google Sheet ("Completions" tab) and emails
+// SantoshSarah09@gmail.com. Separate from the Pastor Input Survey.
+// If you redeploy the script as a NEW deployment, paste the new
+// /exec URL inside the quotes below.
+// ===================================================================
+const TRACKING_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzpy2z9oLP1GQunSUWQJMoxOlpJRSCleO4Y5viUR50BDoL-wzawnNDZtQrhKg0eHr9q/exec";
 
 let currentLang = 'en';
 let currentIdx = 0;
@@ -778,6 +827,7 @@ const UI = {
     btnSms: "Share via Text / SMS",
     btnPrint: "Print / Save as PDF",
     btnCopy: "Copy Summary Text",
+    pngTip: "If the download did not start, press and hold the card above and choose \"Save Image\".",
     copyAlert: "Blueprint summary copied! You can paste and send it to your pastor.",
     btnRetake: "Retake Assessment",
     funnel1Title: "Weekly Leadership & Discipleship",
@@ -847,6 +897,7 @@ const UI = {
     btnSms: "SMS / सन्देशमार्फत पठाउनुहोस्",
     btnPrint: "प्रिन्ट / PDF सेभ गर्नुहोस्",
     btnCopy: "सारांश कपी गर्नुहोस्",
+    pngTip: "डाउनलोड सुरु भएन भने माथिको कार्डमा थिचिराख्नुहोस् र \"Save Image\" छान्नुहोस्।",
     copyAlert: "तपाईंको सारांश कपी भयो! अब तपाईंले यसलाई पेस्ट गरेर पास्टरलाई पठाउन सक्नुहुन्छ।",
     btnRetake: "फेरि सुरु गर्नुहोस्",
     funnel1Title: "साप्ताहिक नेतृत्व र चेलापन",
@@ -916,6 +967,7 @@ const UI = {
     btnSms: "SMS / संदेश द्वारा भेजें",
     btnPrint: "प्रिंट / PDF सेव करें",
     btnCopy: "सारांश कॉपी करें",
+    pngTip: "अगर डाउनलोड शुरू नहीं हुआ, तो ऊपर दिए गए कार्ड को दबाकर रखें और \"Save Image\" चुनें।",
     copyAlert: "ब्लूप्रिंट सारांश कॉपी हो गया है! अब आप इसे पेस्ट करके अपने पास्टर को भेज सकते हैं।",
     btnRetake: "फिर से शुरू करें",
     funnel1Title: "साप्ताहिक नेतृत्व और शिष्यत्व",
@@ -1353,6 +1405,7 @@ function setLang(lang) {
   document.querySelector('#card-lang-select option[value="same"]').textContent = t.cardLangSame;
   document.getElementById('pocket-desc').textContent = t.pocketDesc;
   document.getElementById('btn-download-card').textContent = t.btnDownloadCard;
+  document.getElementById('png-preview-tip').textContent = t.pngTip;
 
   document.getElementById('funnel-1-title').textContent = t.funnel1Title;
   document.getElementById('funnel-1-desc').textContent = t.funnel1Desc;
@@ -1367,6 +1420,7 @@ function setLang(lang) {
 
   if (!document.getElementById('screen-quiz').classList.contains('hidden')) renderQuestion();
   if (!document.getElementById('screen-result').classList.contains('hidden')) renderResult();
+  notifyParentHeight();
 }
 
 function startQuiz() {
@@ -1374,6 +1428,7 @@ function startQuiz() {
   document.getElementById('screen-quiz').classList.remove('hidden');
   currentIdx = 0;
   renderQuestion();
+  scrollToAppTop();
 }
 
 function renderQuestion() {
@@ -1392,10 +1447,13 @@ function renderQuestion() {
     btn.className = 'option-btn' + (answers[currentIdx] === i ? ' selected' : '');
     btn.textContent = opt[currentLang];
     btn.onclick = () => {
-      answers[currentIdx] = i;
+      const answeredIdx = currentIdx;
+      answers[answeredIdx] = i;
       renderQuestion();
       setTimeout(() => {
-        if (currentIdx < QUESTIONS.length - 1) {
+        // Only advance if the user is still on the question they just answered
+        // (prevents a double-tap from skipping a question on phones).
+        if (currentIdx === answeredIdx && currentIdx < QUESTIONS.length - 1) {
           currentIdx++;
           renderQuestion();
         }
@@ -1406,6 +1464,7 @@ function renderQuestion() {
 
   document.getElementById('btn-prev').style.visibility = currentIdx === 0 ? 'hidden' : 'visible';
   document.getElementById('btn-next').textContent = currentIdx === QUESTIONS.length - 1 ? t.btnFinish : t.btnNext;
+  notifyParentHeight();
 }
 
 function prevQuestion() {
@@ -1417,7 +1476,7 @@ function prevQuestion() {
 
 function nextQuestion() {
   if (answers[currentIdx] === null) {
-    alert(UI[currentLang].selectAlert);
+    showToast(UI[currentLang].selectAlert);
     return;
   }
   if (currentIdx < QUESTIONS.length - 1) {
@@ -1426,8 +1485,8 @@ function nextQuestion() {
   } else {
     document.getElementById('screen-quiz').classList.add('hidden');
     document.getElementById('screen-result').classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
     renderResult();
+    scrollToAppTop();
     logCompletionToSheet();
   }
 }
@@ -1450,14 +1509,17 @@ function calculateScores() {
 }
 
 function logCompletionToSheet() {
-  if (submissionLogged || !TRACKING_WEBHOOK_URL) return;
+  // Fires once per completed assessment; reset by retakeQuiz().
+  if (submissionLogged) return;
+  if (!TRACKING_WEBHOOK_URL || TRACKING_WEBHOOK_URL.indexOf('https://script.google.com/') !== 0) return;
+  if (answers.some(a => a === null)) return;
   submissionLogged = true;
 
   const { scores, primary, secondary } = calculateScores();
   const userName = document.getElementById('user-name').value.trim() || 'Anonymous';
   const churchName = document.getElementById('church-name').value.trim();
   const goalSel = document.getElementById('user-goal');
-  const goalText = goalSel ? goalSel.options[goalSel.selectedIndex].text : '';
+  const goalText = (goalSel && goalSel.selectedIndex >= 0) ? goalSel.options[goalSel.selectedIndex].text : '';
   const scoreSummary = `Builder: ${scores.Builder}, Shepherd: ${scores.Shepherd}, Mobilizer: ${scores.Mobilizer}, Communicator: ${scores.Communicator}`;
 
   const payload = {
@@ -1470,12 +1532,17 @@ function logCompletionToSheet() {
     scores: scoreSummary
   };
 
-  fetch(TRACKING_WEBHOOK_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(payload)
-  }).catch(() => {});
+  try {
+    fetch(TRACKING_WEBHOOK_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  } catch (err) {
+    // Tracking must never interrupt the user's results.
+  }
 }
 
 function renderPocketCard() {
@@ -1526,7 +1593,7 @@ function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
   return currentY;
 }
 
-function downloadPocketCardPNG() {
+async function downloadPocketCardPNG() {
   const { primary, secondary } = calculateScores();
   const cLang = getCardLang();
   const ct = UI[cLang];
@@ -1535,8 +1602,20 @@ function downloadPocketCardPNG() {
   const userName = document.getElementById('user-name').value.trim() || ct.shareDefaultMember;
   const churchName = document.getElementById('church-name').value.trim();
 
+  // Make sure the Devanagari font is ready so Nepali/Hindi draw correctly on the card.
+  try {
+    if (document.fonts && document.fonts.load) {
+      await Promise.all([
+        document.fonts.load('800 54px "Noto Sans Devanagari"'),
+        document.fonts.load('400 26px "Noto Sans Devanagari"')
+      ]);
+    }
+  } catch (err) { /* fall back to system fonts */ }
+
   const canvas = document.getElementById('pocket-canvas');
   const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, 900, 1260);
+  ctx.textBaseline = 'alphabetic';
   const fontFamily = '"Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 
   const grad = ctx.createLinearGradient(0, 0, 900, 1260);
@@ -1598,11 +1677,30 @@ function downloadPocketCardPNG() {
   ctx.fillText('eternalwordministry.com/kingdom-fit', 68, 1110);
   ctx.fillText('SantoshSarah09@gmail.com  •  (605) 323-5933', 68, 1148);
 
-  const link = document.createElement('a');
-  const safeName = (userName || 'kingdom-fit').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  link.download = `kingdom-fit-pocket-card-${safeName}.png`;
-  link.href = canvas.toDataURL('image/png');
-  link.click();
+  const safeName = (userName || 'kingdom-fit').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'member';
+  const fileName = `kingdom-fit-pocket-card-${safeName}.png`;
+  const dataUrl = canvas.toDataURL('image/png');
+
+  // Always show the finished image so phone users (iPhone / in-app browsers / iframes)
+  // can press and hold to save it if the automatic download is blocked.
+  const previewWrap = document.getElementById('png-preview-wrap');
+  const previewImg = document.getElementById('png-preview-img');
+  previewImg.src = dataUrl;
+  previewImg.alt = `${p.name[cLang]} — Kingdom Fit Pocket Card`;
+  document.getElementById('png-preview-tip').textContent = UI[currentLang].pngTip;
+  previewWrap.classList.remove('hidden');
+
+  try {
+    const link = document.createElement('a');
+    link.download = fileName;
+    link.href = dataUrl;
+    link.rel = 'noopener';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  } catch (err) { /* preview image above is the fallback */ }
+
+  setTimeout(notifyParentHeight, 60);
 }
 
 function renderResult() {
@@ -1656,6 +1754,7 @@ function renderResult() {
   document.getElementById('btn-retake').textContent = t.btnRetake;
 
   renderPocketCard();
+  notifyParentHeight();
 }
 
 function buildShareText() {
@@ -1673,51 +1772,137 @@ ${t.shareName}: ${userName}
 ${churchLine}${t.sharePrimary}: ${p.name[currentLang]}
 ${t.shareSecondary}: ${s.name[currentLang]}
 ${t.shareLanes}:
-- ${p.lanes[currentLang].join('
-- ')}
+- ${p.lanes[currentLang].join('\n- ')}
 
 ${t.shareFocus}: ${p.weeks[currentLang][0]}
 ${t.shareFooter}`;
 }
 
+function isIOS() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+// Opens share links safely from inside the GoDaddy iframe.
+// App links (viber:, sms:) are sent to the top window so the phone can hand off to the app.
+function openExternal(url, newTab) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = newTab ? '_blank' : '_top';
+  link.rel = 'noopener';
+  document.body.appendChild(link);
+  try {
+    link.click();
+  } catch (err) {
+    window.location.href = url;
+  }
+  document.body.removeChild(link);
+}
+
 function shareWhatsApp() {
   const text = encodeURIComponent(buildShareText());
-  window.open(`https://wa.me/?text=${text}`, '_blank');
+  openExternal(`https://wa.me/?text=${text}`, true);
 }
 
 function shareViber() {
   const text = encodeURIComponent(buildShareText());
-  window.location.href = `viber://forward?text=${text}`;
+  openExternal(`viber://forward?text=${text}`, false);
 }
 
 function shareSMS() {
   const text = encodeURIComponent(buildShareText());
-  window.location.href = `sms:?&body=${text}`;
+  const url = isIOS() ? `sms:&body=${text}` : `sms:?body=${text}`;
+  openExternal(url, false);
 }
 
 function printBlueprint() {
   window.print();
 }
 
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
 function copySummary() {
-  navigator.clipboard.writeText(buildShareText()).then(() => {
-    alert(UI[currentLang].copyAlert);
-  });
+  const text = buildShareText();
+  const done = () => showToast(UI[currentLang].copyAlert);
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done).catch(() => {
+      if (fallbackCopy(text)) done();
+    });
+  } else if (fallbackCopy(text)) {
+    done();
+  }
 }
 
 function retakeQuiz() {
   answers = new Array(12).fill(null);
   currentIdx = 0;
   submissionLogged = false;
+  document.getElementById('png-preview-wrap').classList.add('hidden');
+  document.getElementById('png-preview-img').removeAttribute('src');
   document.getElementById('screen-result').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.add('hidden');
   document.getElementById('screen-intro').classList.remove('hidden');
+  scrollToAppTop();
+  notifyParentHeight();
+}
+
+// Small on-page message (works even where the iframe blocks alert pop-ups).
+let toastTimer = null;
+function showToast(message) {
+  const el = document.getElementById('kf-toast');
+  if (!el) return;
+  el.textContent = message;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+// ---- iframe helpers (GoDaddy embed) ----
+function isInIframe() {
+  try { return window.self !== window.top; } catch (err) { return true; }
+}
+
+function notifyParentHeight() {
+  if (!isInIframe()) return;
+  const h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+  try { window.parent.postMessage({ type: 'kingdomFitHeight', height: h }, '*'); } catch (err) {}
+}
+
+function scrollToAppTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (isInIframe()) {
+    try { window.parent.postMessage({ type: 'kingdomFitScrollTop' }, '*'); } catch (err) {}
+  }
+}
+
+window.addEventListener('load', notifyParentHeight);
+window.addEventListener('resize', notifyParentHeight);
+if (window.ResizeObserver) {
+  new ResizeObserver(() => notifyParentHeight()).observe(document.body);
 }
 
 function googleTranslateElementInit() {
-  new google.translate.TranslateElement({ pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
+  try {
+    if (window.google && google.translate && google.translate.TranslateElement) {
+      new google.translate.TranslateElement({ pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
+    }
+  } catch (err) { /* language menu is optional */ }
 }
 </script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </body>
 </html>

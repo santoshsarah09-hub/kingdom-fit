@@ -1027,6 +1027,24 @@ function retakeQuiz() {
   document.getElementById('screen-intro').classList.remove('hidden');
 }
 
+// When embedded on another site (e.g. eternalwordministry.com), tell the host page
+// how tall the current screen is, so the frame can fit the content with no empty gap.
+(function () {
+  if (window.parent === window) return;
+  var last = 0;
+  function sendHeight() {
+    var h = Math.ceil(document.body.getBoundingClientRect().height) + 8;
+    if (Math.abs(h - last) < 2) return;
+    last = h;
+    window.parent.postMessage({ type: 'kingdomfit-height', height: h }, '*');
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  setInterval(sendHeight, 1000);
+  sendHeight();
+})();
+
 function googleTranslateElementInit() {
   new google.translate.TranslateElement({ pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
 }

@@ -245,6 +245,12 @@
     }
     @page { margin: 0.4in; }
     .input-group { margin-bottom: 16px; }
+    .goal-choices { display: grid; gap: 8px; }
+    .goal-chip { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 11px 14px; border: 2px solid #e2e8f0; border-radius: 10px; background: #fff; color: var(--text); font: inherit; font-size: 0.92rem; line-height: 1.35; cursor: pointer; transition: border-color .15s, background .15s; }
+    .goal-chip:hover { border-color: var(--primary); }
+    .goal-chip .goal-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #94a3b8; flex-shrink: 0; box-sizing: border-box; }
+    .goal-chip[aria-pressed="true"] { border-color: var(--primary); background: #eff6ff; font-weight: 600; }
+    .goal-chip[aria-pressed="true"] .goal-dot { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px #fff; }
     .input-group label {
       display: block;
       font-size: 0.88rem;
@@ -723,12 +729,13 @@
       <input type="text" id="church-name" placeholder="e.g., Grace Nepali Church / Pastor David" />
     </div>
     <div class="input-group">
-      <label for="user-goal" id="lbl-goal">What brings you here today? (Optional)</label>
-      <select id="user-goal">
-        <option value="lane" id="opt-goal-lane">Finding where I can serve in my local church</option>
-        <option value="growth" id="opt-goal-growth">Growing my leadership & spotting blind spots</option>
-        <option value="pastor" id="opt-goal-pastor">Exploring this tool for my congregation / team</option>
-      </select>
+      <label id="lbl-goal">What brings you here today? Tap one (Optional)</label>
+      <div class="goal-choices" id="user-goal" role="group" aria-labelledby="lbl-goal">
+        <button type="button" class="goal-chip" data-goal="lane" aria-pressed="false" onclick="pickGoal(this)"><span class="goal-dot"></span><span id="opt-goal-lane">Finding where I can serve in my local church</span></button>
+        <button type="button" class="goal-chip" data-goal="growth" aria-pressed="false" onclick="pickGoal(this)"><span class="goal-dot"></span><span id="opt-goal-growth">Growing my leadership & spotting blind spots</span></button>
+        <button type="button" class="goal-chip" data-goal="pastor" aria-pressed="false" onclick="pickGoal(this)"><span class="goal-dot"></span><span id="opt-goal-pastor">Exploring this tool for my congregation / team</span></button>
+        <button type="button" class="goal-chip" data-goal="curious" aria-pressed="false" onclick="pickGoal(this)"><span class="goal-dot"></span><span id="opt-goal-curious">Just curious about my gifts</span></button>
+      </div>
     </div>
 
     <div class="contact-box" id="contact-box">
@@ -991,10 +998,11 @@ const UI = {
     phName: "e.g., Aarav Sharma",
     lblChurch: "Local Church / Pastor Name (Optional — for your summary card)",
     phChurch: "e.g., Grace Nepali Church / Pastor David",
-    lblGoal: "What brings you here today? (Optional)",
+    lblGoal: "What brings you here today? Tap one (Optional)",
     optGoalLane: "Finding where I can serve in my local church",
     optGoalGrowth: "Growing my leadership & spotting blind spots",
     optGoalPastor: "Exploring this tool for my congregation / team",
+    optGoalCurious: "Just curious about my gifts",
     btnStart: "Begin My Discovery →",
     privacyNote: "Your completion summary (and any contact details you choose to give) is shared only with Eternal Word Ministry to support local church leadership equipping. We never sell your information.",
     contactTitle: "Get your free 30-day growth guide (Optional)",
@@ -1109,10 +1117,11 @@ const UI = {
     phName: "उदाहरण: आरव शर्मा",
     lblChurch: "स्थानीय मण्डली / पास्टरको नाम (ऐच्छिक — सारांश कार्डको लागि)",
     phChurch: "उदाहरण: अनुग्रह नेपाली मण्डली / पास्टर दाऊद",
-    lblGoal: "आज तपाईं यहाँ के उद्देश्यले आउनुभएको हो? (ऐच्छिक)",
+    lblGoal: "आज तपाईं यहाँ के उद्देश्यले आउनुभएको हो? एउटा छान्नुहोस् (ऐच्छिक)",
     optGoalLane: "स्थानीय मण्डलीमा म कहाँ सेवा गर्न सक्छु भनी पत्ता लगाउन",
     optGoalGrowth: "आफ्नो नेतृत्व विकास गर्न र कमजोरीहरू चिन्न",
     optGoalPastor: "मण्डली वा टोलीको लागि यो उपकरण बुझ्न",
+    optGoalCurious: "आफ्ना वरदानहरूबारे जान्न मात्र",
     btnStart: "मेरो खोज सुरु गर्नुहोस् →",
     privacyNote: "स्थानीय मण्डलीको अगुवाइ विकासमा सहयोग पुर्‍याउन तपाईंको सारांश (र तपाईंले दिनुभएको सम्पर्क विवरण) Eternal Word Ministry सँग मात्र साझा गरिन्छ। हामी तपाईंको जानकारी कहिल्यै बेच्दैनौँ।",
     contactTitle: "निःशुल्क ३० दिने वृद्धि मार्गदर्शन पाउनुहोस् (ऐच्छिक)",
@@ -1227,10 +1236,11 @@ const UI = {
     phName: "उदाहरण: आरव शर्मा",
     lblChurch: "स्थानीय कलीसिया / पास्टर का नाम (वैकल्पिक — सारांश कार्ड के लिए)",
     phChurch: "उदाहरण: अनुग्रह कलीसिया / पास्टर दाऊद",
-    lblGoal: "आज आप यहाँ किस उद्देश्य से आए हैं? (वैकल्पिक)",
+    lblGoal: "आज आप यहाँ किस उद्देश्य से आए हैं? एक चुनें (वैकल्पिक)",
     optGoalLane: "अपनी स्थानीय कलीसिया में सेवा का सही क्षेत्र खोजना",
     optGoalGrowth: "अपना नेतृत्व बढ़ाना और कमज़ोरियों को पहचानना",
     optGoalPastor: "अपनी कलीसिया या टीम के लिए इस टूल को देखना",
+    optGoalCurious: "बस अपने वरदानों के बारे में जानने के लिए",
     btnStart: "अपनी खोज शुरू करें →",
     privacyNote: "स्थानीय कलीसिया के नेतृत्व विकास में सहायता के लिए आपका परिणाम सारांश (और आपके द्वारा दिया गया संपर्क विवरण) केवल Eternal Word Ministry के साथ साझा किया जाता है। हम आपकी जानकारी कभी नहीं बेचते।",
     contactTitle: "मुफ़्त 30-दिवसीय विकास मार्गदर्शिका पाएँ (वैकल्पिक)",
@@ -1720,6 +1730,13 @@ function getCardLang() {
   return sel.value;
 }
 
+/** One choice at a time; tap the same choice again to clear it. */
+function pickGoal(btn) {
+  const wasOn = btn.getAttribute('aria-pressed') === 'true';
+  document.querySelectorAll('#user-goal .goal-chip').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+  if (!wasOn) btn.setAttribute('aria-pressed', 'true');
+}
+
 function setLang(lang) {
   currentLang = lang;
   document.documentElement.lang = lang;
@@ -1741,6 +1758,7 @@ function setLang(lang) {
   document.getElementById('opt-goal-lane').textContent = t.optGoalLane;
   document.getElementById('opt-goal-growth').textContent = t.optGoalGrowth;
   document.getElementById('opt-goal-pastor').textContent = t.optGoalPastor;
+  document.getElementById('opt-goal-curious').textContent = t.optGoalCurious;
   document.getElementById('btn-start').textContent = t.btnStart;
   document.getElementById('privacy-note').textContent = t.privacyNote;
   document.getElementById('contact-title').textContent = t.contactTitle;
@@ -1897,8 +1915,8 @@ function logCompletionToSheet() {
   const { scores, primary, secondary } = calculateScores();
   const userName = document.getElementById('user-name').value.trim() || 'Anonymous';
   const churchName = document.getElementById('church-name').value.trim();
-  const goalSel = document.getElementById('user-goal');
-  const goalText = (goalSel && goalSel.selectedIndex >= 0) ? goalSel.options[goalSel.selectedIndex].text : '';
+  const goalPick = document.querySelector('#user-goal .goal-chip[aria-pressed="true"]');
+  const goalText = goalPick ? goalPick.textContent.trim() : 'Not answered';
   const contact = getContactDetails();
   const scoreSummary = `Builder: ${scores.Builder}, Shepherd: ${scores.Shepherd}, Mobilizer: ${scores.Mobilizer}, Communicator: ${scores.Communicator}`;
 

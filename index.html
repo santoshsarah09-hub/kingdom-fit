@@ -567,6 +567,14 @@
     .gd-check input { width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: var(--primary); }
     .gd-card textarea { width: 100%; min-height: 70px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.92rem; font-family: inherit; margin: 6px 0 10px; resize: vertical; }
     .gd-thanks { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 10px; padding: 12px; font-size: 0.92rem; font-weight: 600; }
+    /* MIDDLE PATH: full results unlock with an email */
+    .full-results.locked { position: relative; max-height: 260px; overflow: hidden; filter: blur(5px); pointer-events: none; user-select: none; -webkit-user-select: none; }
+    .full-results.locked::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(rgba(255,255,255,0), #fff); }
+    .unlock-list { margin: 0 0 12px 0; padding: 0; list-style: none; }
+    .unlock-list li { font-size: 0.88rem; padding: 3px 0 3px 22px; position: relative; color: var(--text, #1e293b); }
+    .unlock-list li::before { content: "\1F512"; position: absolute; left: 0; font-size: 0.8rem; }
+    .retake-solo { margin-top: 10px; }
+    @media print { .full-results.locked { display: none !important; } }
     .email-results { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 16px; margin: 4px 0 18px; }
     .email-results h3 { color: var(--primary); font-size: 1.05rem; margin-bottom: 4px; }
     .email-results p { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
@@ -799,6 +807,8 @@
     <!-- EMAIL MY RESULTS (built by renderEmailResults) -->
     <div class="email-results no-print" id="email-results"></div>
 
+    <!-- FULL RESULTS: blurred until the person gives an email (middle path) -->
+    <div class="full-results" id="full-results">
     <div class="section-box">
       <h3 id="lbl-burden">Core Burden (What Keeps You Awake)</h3>
       <p id="res-burden" style="font-size:0.93rem;"></p>
@@ -890,11 +900,13 @@
       <button class="btn btn-sms" id="btn-sms" onclick="shareSMS()">Share via Text / SMS</button>
       <button class="btn btn-outline" id="btn-print" onclick="printBlueprint()">Print / Save as PDF</button>
       <button class="btn btn-outline" id="btn-copy" onclick="copySummary()">Copy Summary Text</button>
-      <button class="btn btn-outline span-2" id="btn-retake" onclick="retakeQuiz()">Retake Assessment</button>
     </div>
 
     <!-- GO DEEPER: next steps based on the result (built by renderGoDeeper) -->
     <div class="go-deeper no-print" id="go-deeper"></div>
+    </div><!-- /full-results -->
+
+    <button class="btn btn-outline retake-solo no-print" id="btn-retake" onclick="retakeQuiz()">Retake Assessment</button>
 
     <!-- FUNNEL & NEXT STEPS -->
     <div class="funnel-section no-print">
@@ -1100,6 +1112,10 @@ const UI = {
     gdSubmit: "Send My Request",
     gdNeedContact: "Please add your email or WhatsApp number so we can reach you.",
     gdNeedOption: "Please choose at least one option.",
+    ulTitle: "Unlock your full results",
+    ulDesc: "Your main pillar is above. Enter your email to open the rest of your Blueprint. We'll also send you a copy to keep.",
+    ulBtn: "Unlock My Full Results",
+    ulDone: "Unlocked! A copy of your results is on its way to your inbox.",
     erTitle: "Email me my results",
     erDesc: "Get a copy of your results in your inbox, so you can come back to them anytime.",
     erBtn: "Send My Results",
@@ -1226,6 +1242,10 @@ const UI = {
     gdSubmit: "मेरो अनुरोध पठाउनुहोस्",
     gdNeedContact: "हामीले तपाईंलाई सम्पर्क गर्न सकौँ भनेर कृपया इमेल वा WhatsApp नम्बर लेख्नुहोस्।",
     gdNeedOption: "कृपया कम्तीमा एउटा विकल्प छान्नुहोस्।",
+    ulTitle: "आफ्नो पूरा नतिजा हेर्नुहोस्",
+    ulDesc: "तपाईंको मुख्य क्षेत्र माथि छ। बाँकी नतिजा खोल्न आफ्नो इमेल लेख्नुहोस्। हामी तपाईंलाई राख्नका लागि यसको एक प्रति इमेलमा पनि पठाउनेछौँ।",
+    ulBtn: "पूरा नतिजा खोल्नुहोस्",
+    ulDone: "खुल्यो! तपाईंको नतिजाको एक प्रति तपाईंको इमेलमा पठाइँदै छ।",
     erTitle: "मेरो नतिजा इमेलमा पठाउनुहोस्",
     erDesc: "आफ्नो नतिजाको एक प्रति इमेलमा पाउनुहोस्, ताकि जुनसुकै बेला फेरि हेर्न सक्नुहुन्छ।",
     erBtn: "नतिजा पठाउनुहोस्",
@@ -1352,6 +1372,10 @@ const UI = {
     gdSubmit: "मेरा अनुरोध भेजें",
     gdNeedContact: "कृपया अपना ईमेल या WhatsApp नंबर लिखें ताकि हम आपसे संपर्क कर सकें।",
     gdNeedOption: "कृपया कम से कम एक विकल्प चुनें।",
+    ulTitle: "अपने पूरे परिणाम देखें",
+    ulDesc: "आपका मुख्य स्तंभ ऊपर है। बाकी परिणाम खोलने के लिए अपना ईमेल लिखें। हम आपको रखने के लिए इसकी एक प्रति ईमेल पर भी भेजेंगे।",
+    ulBtn: "पूरे परिणाम खोलें",
+    ulDone: "खुल गया! आपके परिणाम की एक प्रति आपके ईमेल पर भेजी जा रही है।",
     erTitle: "मेरे परिणाम ईमेल पर भेजें",
     erDesc: "अपने परिणाम की एक प्रति अपने ईमेल में पाएँ, ताकि आप कभी भी उन्हें फिर से देख सकें।",
     erBtn: "परिणाम भेजें",
@@ -2386,10 +2410,40 @@ function submitGoDeeper() {
 }
 
 // "Email me my results" box near the top of the results page.
+function isUnlocked() {
+  // Unlocked once an email is on file: given at the start, or entered on the results page.
+  return !!resultsSentTo;
+}
+
+function applyLock() {
+  const full = document.getElementById('full-results');
+  if (!full) return;
+  const locked = !isUnlocked();
+  full.classList.toggle('locked', locked);
+  if (locked) { full.setAttribute('aria-hidden', 'true'); full.setAttribute('inert', ''); }
+  else { full.removeAttribute('aria-hidden'); full.removeAttribute('inert'); }
+}
+
 function renderEmailResults(showForm) {
   const box = document.getElementById('email-results');
   if (!box) return;
   const t = UI[currentLang];
+  applyLock();
+  if (!isUnlocked()) {
+    const pre = getContactDetails().email || (gdState && gdState.email) || '';
+    const items = [t.lblBurden, t.lblLanes, t.lblFear, t.lblMaturity, t.lbl30day, t.pocketHeading];
+    box.innerHTML = `<h3>${escHtml(t.ulTitle)}</h3>
+      <p>${escHtml(t.ulDesc)}</p>
+      <ul class="unlock-list">${items.map(i => `<li>${escHtml(i)}</li>`).join('')}</ul>
+      <label for="er-email" style="position:absolute;left:-9999px;">${escHtml(t.lblEmail)}</label>
+      <div class="er-row">
+        <input type="email" id="er-email" inputmode="email" autocomplete="email" placeholder="${escHtml(t.phEmail)}" value="${escHtml(pre)}" />
+        <button type="button" class="btn btn-accent" id="er-submit" onclick="emailMyResults()">${escHtml(t.ulBtn)}</button>
+      </div>
+      <p style="margin:8px 0 0;font-size:0.8rem;">${escHtml(t.erPrivacy)}</p>`;
+    notifyParentHeight();
+    return;
+  }
   if (resultsSentTo && !showForm) {
     box.innerHTML = `<h3>${escHtml(t.erTitle)}</h3>
       <div class="gd-thanks">${escHtml(t.erSent(resultsSentTo))}</div>
@@ -2439,9 +2493,10 @@ function emailMyResults() {
       body: JSON.stringify(payload)
     }).catch(() => {});
   } catch (err) {}
+  const wasLocked = !isUnlocked();
   resultsSentTo = email;
   renderEmailResults();
-  showToast(t.erSent(email));
+  showToast(wasLocked ? t.ulDone : t.erSent(email));
   saveProgress();
 }
 

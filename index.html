@@ -184,6 +184,66 @@
     }
     .png-preview-wrap p { font-size: 0.84rem; color: var(--muted); margin-top: 8px; }
     @media print { .kf-toast, .png-preview-wrap { display: none !important; } }
+
+    /* ===== Printable fold-over Pocket Card ===== */
+    #print-pocket { display: none; }
+    .pp-sheet { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; color: #1e293b; }
+    .pp-hint { font-size: 9pt; color: #475569; text-align: center; margin: 0 0 10px; }
+    .pp-fold {
+      display: flex;
+      width: 7in;
+      margin: 0 auto;
+      border: 1.5px dashed #94a3b8;
+    }
+    .pp-panel {
+      width: 3.5in;
+      height: 5in;
+      padding: 0.16in 0.18in;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .pp-panel + .pp-panel { border-left: 1px dashed #cbd5e1; }
+    .pp-front { background: linear-gradient(165deg, #1e3a5f 0%, #0f172a 100%); color: #fff; }
+    .pp-back { background: #ffffff; }
+    .pp-brand { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; }
+    .pp-brand img { width: 0.52in; height: 0.52in; border-radius: 7px; background: #fff; object-fit: contain; border: 1px solid rgba(251,191,36,0.7); }
+    .pp-brand-text { font-size: 9.5pt; font-weight: 800; letter-spacing: 0.04em; color: #fde68a; line-height: 1.2; }
+    .pp-brand-text span { display: block; font-size: 7pt; font-weight: 600; color: #cbd5e1; letter-spacing: 0.02em; }
+    .pp-person { font-size: 8.5pt; color: #e2e8f0; margin-bottom: 3px; line-height: 1.3; }
+    .pp-primary { font-size: 18pt; font-weight: 800; line-height: 1.15; }
+    .pp-anchor { font-size: 7.8pt; color: #fcd34d; margin: 2px 0 3px; line-height: 1.3; }
+    .pp-secondary { font-size: 9pt; color: #fde68a; font-weight: 600; margin-bottom: 6px; }
+    .pp-box { border-radius: 7px; padding: 6px 8px; margin-bottom: 6px; }
+    .pp-identity { font-size: 8pt; line-height: 1.35; color: #e2e8f0; margin-bottom: 6px; }
+    .pp-front .pp-box { background: rgba(255,255,255,0.1); }
+    .pp-back .pp-box { background: #f1f5f9; border-left: 3px solid #d97706; }
+    .pp-label { font-size: 7.6pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .pp-front .pp-label { color: #fde68a; }
+    .pp-back .pp-label { color: #1e3a5f; }
+    .pp-text { font-size: 8.2pt; line-height: 1.35; }
+    .pp-list { list-style: none; padding: 0; margin: 0; }
+    .pp-list li { font-size: 8.2pt; line-height: 1.35; padding-left: 8px; position: relative; }
+    .pp-list li::before { content: "•"; position: absolute; left: 0; }
+    .pp-week { font-size: 8pt; line-height: 1.32; margin-bottom: 3px; }
+    .pp-question { font-size: 8.2pt; font-style: italic; line-height: 1.35; }
+    .pp-foot { margin-top: auto; font-size: 7.2pt; line-height: 1.35; text-align: center; padding-top: 4px; }
+    .pp-front .pp-foot { color: #cbd5e1; border-top: 1px solid rgba(255,255,255,0.15); }
+    .pp-back .pp-foot { color: #334155; border-top: 1px solid #e2e8f0; }
+    .pp-foot strong { color: inherit; }
+
+    @media print {
+      body.print-pocket-mode header,
+      body.print-pocket-mode .container,
+      body.print-pocket-mode .translate-bar,
+      body.print-pocket-mode .goog-te-banner-frame,
+      body.print-pocket-mode .skiptranslate { display: none !important; }
+      body.print-pocket-mode { padding: 0 !important; background: #fff !important; }
+      body.print-pocket-mode #print-pocket { display: block !important; padding-top: 0.3in; }
+      .pp-panel, .pp-box, .pp-front { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    @page { margin: 0.4in; }
     .input-group { margin-bottom: 16px; }
     .input-group label {
       display: block;
@@ -738,6 +798,7 @@
       </div>
 
       <button class="btn btn-accent" id="btn-download-card" onclick="downloadPocketCardPNG()">Download Pocket Card (PNG)</button>
+      <button class="btn btn-outline" id="btn-print-pocket" onclick="printPocketCard()" style="margin-top:8px;">Print Pocket Card</button>
       <canvas id="pocket-canvas" width="900" height="1260" class="hidden"></canvas>
       <div class="png-preview-wrap hidden" id="png-preview-wrap">
         <img id="png-preview-img" alt="Kingdom Fit Pocket Card" />
@@ -791,6 +852,9 @@
 </div>
 
 <div class="kf-toast" id="kf-toast" role="status" aria-live="polite"></div>
+
+<!-- PRINTABLE FOLD-OVER POCKET CARD (filled in by buildPrintPocket) -->
+<div id="print-pocket" aria-hidden="true"></div>
 
 <script>
 // ===================================================================
@@ -870,7 +934,10 @@ const UI = {
     btnWhatsapp: "Share Blueprint with My Pastor (WhatsApp)",
     btnViber: "Share via Viber",
     btnSms: "Share via Text / SMS",
-    btnPrint: "Print / Save as PDF",
+    btnPrint: "Print Full Blueprint / Save as PDF",
+    btnPrintPocket: "Print Pocket Card",
+    pocketPrintHint: "Cut along the dashed line, then fold in the middle. It fits in a Bible, wallet or pocket.",
+    goDeeper: "Go deeper",
     btnCopy: "Copy Summary Text",
     pngTip: "If the download did not start, press and hold the card above and choose \"Save Image\".",
     copyAlert: "Blueprint summary copied! You can paste and send it to your pastor.",
@@ -940,7 +1007,10 @@ const UI = {
     btnWhatsapp: "मेरो पास्टरलाई पठाउनुहोस् (WhatsApp)",
     btnViber: "Viber मार्फत पठाउनुहोस्",
     btnSms: "SMS / सन्देशमार्फत पठाउनुहोस्",
-    btnPrint: "प्रिन्ट / PDF सेभ गर्नुहोस्",
+    btnPrint: "पूरा ब्लुप्रिन्ट प्रिन्ट / PDF सेभ गर्नुहोस्",
+    btnPrintPocket: "पकेट कार्ड प्रिन्ट गर्नुहोस्",
+    pocketPrintHint: "बिन्दु-रेखामा काट्नुहोस्, अनि बीचबाट पट्याउनुहोस्। बाइबल, पर्स वा खल्तीमा राख्न मिल्छ।",
+    goDeeper: "अझ गहिरो जानुहोस्",
     btnCopy: "सारांश कपी गर्नुहोस्",
     pngTip: "डाउनलोड सुरु भएन भने माथिको कार्डमा थिचिराख्नुहोस् र \"Save Image\" छान्नुहोस्।",
     copyAlert: "तपाईंको सारांश कपी भयो! अब तपाईंले यसलाई पेस्ट गरेर पास्टरलाई पठाउन सक्नुहुन्छ।",
@@ -1010,7 +1080,10 @@ const UI = {
     btnWhatsapp: "अपने पास्टर को भेजें (WhatsApp)",
     btnViber: "Viber पर भेजें",
     btnSms: "SMS / संदेश द्वारा भेजें",
-    btnPrint: "प्रिंट / PDF सेव करें",
+    btnPrint: "पूरा ब्लूप्रिंट प्रिंट / PDF सेव करें",
+    btnPrintPocket: "पॉकेट कार्ड प्रिंट करें",
+    pocketPrintHint: "बिंदु वाली रेखा पर काटें, फिर बीच से मोड़ें। यह बाइबल, बटुए या जेब में आ जाता है।",
+    goDeeper: "और गहराई में जाएँ",
     btnCopy: "सारांश कॉपी करें",
     pngTip: "अगर डाउनलोड शुरू नहीं हुआ, तो ऊपर दिए गए कार्ड को दबाकर रखें और \"Save Image\" चुनें।",
     copyAlert: "ब्लूप्रिंट सारांश कॉपी हो गया है! अब आप इसे पेस्ट करके अपने पास्टर को भेज सकते हैं।",
@@ -1450,6 +1523,7 @@ function setLang(lang) {
   document.querySelector('#card-lang-select option[value="same"]').textContent = t.cardLangSame;
   document.getElementById('pocket-desc').textContent = t.pocketDesc;
   document.getElementById('btn-download-card').textContent = t.btnDownloadCard;
+  document.getElementById('btn-print-pocket').textContent = t.btnPrintPocket;
   document.getElementById('png-preview-tip').textContent = t.pngTip;
 
   document.getElementById('funnel-1-title').textContent = t.funnel1Title;
@@ -1906,7 +1980,97 @@ function shareSMS() {
 }
 
 function printBlueprint() {
+  document.body.classList.remove('print-pocket-mode');
   window.print();
+}
+
+function escHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// Builds the small fold-over card: front = who you are, back = your 30-day path.
+function buildPrintPocket() {
+  const { primary, secondary } = calculateScores();
+  const cLang = getCardLang();
+  const ct = UI[cLang];
+  const p = PROFILES[primary];
+  const s = PROFILES[secondary];
+  const userName = document.getElementById('user-name').value.trim() || ct.shareDefaultMember;
+  const churchName = document.getElementById('church-name').value.trim();
+  const personLine = churchName ? `${userName} • ${churchName}` : userName;
+
+  const qMatch = /<em>([\s\S]*?)<\/em>/.exec(ct.guardrailHtml);
+  const pastorQuestion = qMatch ? qMatch[1] : '';
+  const guardTitleMatch = /<strong>([\s\S]*?)<\/strong>/.exec(ct.guardrailHtml);
+  const guardTitle = guardTitleMatch ? guardTitleMatch[1].replace(/:\s*$/, '') : '';
+
+  const lanes = p.lanes[cLang].map(l => `<li>${escHtml(l)}</li>`).join('');
+  const weeks = p.weeks[cLang].map(w => `<div class="pp-week">${escHtml(w)}</div>`).join('');
+
+  document.getElementById('print-pocket').innerHTML = `
+    <div class="pp-sheet">
+      <p class="pp-hint">${escHtml(UI[currentLang].pocketPrintHint)}</p>
+      <div class="pp-fold">
+        <div class="pp-panel pp-front">
+          <div class="pp-brand">
+            <img src="${EWM_LOGO_SRC}" alt="Eternal Word Ministry" />
+            <div class="pp-brand-text">ETERNAL WORD MINISTRY<span>${escHtml(ct.pcBadge)}</span></div>
+          </div>
+          <div class="pp-person">${escHtml(personLine)}</div>
+          <div class="pp-primary">${escHtml(p.name[cLang])}</div>
+          <div class="pp-anchor">${escHtml(p.anchor[cLang])}</div>
+          <div class="pp-secondary">${escHtml(ct.pcSecondaryPrefix)}: ${escHtml(s.name[cLang])}</div>
+          <div class="pp-identity">${escHtml(p.identity[cLang])}</div>
+          <div class="pp-box">
+            <div class="pp-label">${escHtml(ct.lblLanes)}</div>
+            <ul class="pp-list">${lanes}</ul>
+          </div>
+          <div class="pp-box">
+            <div class="pp-label">${escHtml(ct.lblFear)}</div>
+            <div class="pp-text">${escHtml(p.fear[cLang])}</div>
+          </div>
+          <div class="pp-foot">eternalwordministry.com/kingdom-fit</div>
+        </div>
+        <div class="pp-panel pp-back">
+          <div class="pp-box">
+            <div class="pp-label">${escHtml(ct.lbl30day)}</div>
+            ${weeks}
+          </div>
+          <div class="pp-box">
+            <div class="pp-label">${escHtml(ct.lblMaturity)}</div>
+            <div class="pp-text">${escHtml(p.maturity[cLang])}</div>
+          </div>
+          <div class="pp-box">
+            <div class="pp-label">${escHtml(guardTitle)}</div>
+            <div class="pp-question">${escHtml(pastorQuestion)}</div>
+          </div>
+          <div class="pp-foot">
+            <strong>${escHtml(ct.goDeeper)}:</strong> eternalwordministry.com<br />
+            SantoshSarah09@gmail.com • (605) 323-5933
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function printPocketCard() {
+  buildPrintPocket();
+  document.body.classList.add('print-pocket-mode');
+  const done = () => {
+    document.body.classList.remove('print-pocket-mode');
+    window.removeEventListener('afterprint', done);
+  };
+  window.addEventListener('afterprint', done);
+  const logo = document.querySelector('#print-pocket img');
+  const go = () => setTimeout(() => window.print(), 50);
+  if (logo && !logo.complete) {
+    logo.onload = go;
+    logo.onerror = go;
+  } else {
+    go();
+  }
 }
 
 function fallbackCopy(text) {

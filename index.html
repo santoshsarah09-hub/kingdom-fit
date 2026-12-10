@@ -265,6 +265,19 @@
       outline: none;
       border-color: var(--primary);
     }
+    .contact-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 14px 14px 6px;
+      margin-bottom: 18px;
+    }
+    .contact-box .contact-title { font-weight: 700; color: var(--primary); font-size: 0.92rem; margin-bottom: 4px; }
+    .contact-box .contact-intro { font-size: 0.83rem; color: var(--muted); margin: 0 0 10px; line-height: 1.45; }
+    .contact-box .input-group { margin-bottom: 10px; }
+    .consent-row { display: flex; gap: 10px; align-items: flex-start; font-size: 0.85rem; line-height: 1.45; color: var(--text); margin: 4px 0 10px; cursor: pointer; }
+    .consent-row input { width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: var(--primary); }
+    .input-group input.input-error { border-color: #dc2626; }
     .lang-helper-box {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -688,6 +701,23 @@
       </select>
     </div>
 
+    <div class="contact-box" id="contact-box">
+      <div class="contact-title" id="contact-title">Get your free 30-day growth guide (Optional)</div>
+      <p class="contact-intro" id="contact-intro">Leave your email and we will send your detailed pillar guide, then one short step of encouragement each week for 30 days.</p>
+      <div class="input-group">
+        <label for="user-email" id="lbl-email">Email</label>
+        <input type="email" id="user-email" inputmode="email" autocomplete="email" placeholder="you@example.com" />
+      </div>
+      <div class="input-group">
+        <label for="user-phone" id="lbl-phone">WhatsApp number (Optional)</label>
+        <input type="tel" id="user-phone" inputmode="tel" autocomplete="tel" placeholder="Include country code, e.g., +977 98XXXXXXXX" />
+      </div>
+      <label class="consent-row" for="user-consent">
+        <input type="checkbox" id="user-consent" />
+        <span id="consent-text">Yes, send me my 30-day guide and weekly encouragement. I can unsubscribe anytime.</span>
+      </label>
+    </div>
+
     <button class="btn btn-accent" id="btn-start" onclick="startQuiz()">Begin My Discovery →</button>
     <p class="privacy-note" id="privacy-note">Your completion summary is shared with Eternal Word Ministry to support local church leadership equipping.</p>
   </div>
@@ -833,7 +863,7 @@
     <div class="workshop-card no-print">
       <h3 id="ws-title">Want to Align Your Entire Church Team?</h3>
       <p id="ws-desc">
-        Seeing how individuals are wired is Step 1. Aligning your whole congregation is Step 2. Dr. Santosh Sharma partners with local churches for half-day <strong>"Right People, Right Places" Ministry Alignment Workshops</strong> (available in English, Nepali, and Hindi), plus weekly discipleship via <em>Monday Mindset</em>.
+        Seeing how individuals are wired is Step 1. Aligning your whole congregation is Step 2. Dr. Santosh Sharma partners with local churches for half-day <strong>"Right People, Right Places" Ministry Alignment Workshops</strong> (available in English, Nepali, and Hindi), plus weekly leadership training through <em>Monday Night Leadership</em>, live on Facebook, YouTube, and TikTok.
       </p>
       <a href="mailto:SantoshSarah09@gmail.com?subject=Right%20People%2C%20Right%20Places%20Workshop%20Request" class="btn btn-accent" id="ws-cta">Request a Church Workshop →</a>
     </div>
@@ -904,7 +934,16 @@ const UI = {
     optGoalGrowth: "Growing my leadership & spotting blind spots",
     optGoalPastor: "Exploring this tool for my congregation / team",
     btnStart: "Begin My Discovery →",
-    privacyNote: "Your completion summary is shared with Eternal Word Ministry to support local church leadership equipping.",
+    privacyNote: "Your completion summary (and any contact details you choose to give) is shared only with Eternal Word Ministry to support local church leadership equipping. We never sell your information.",
+    contactTitle: "Get your free 30-day growth guide (Optional)",
+    contactIntro: "Leave your email and we will send your detailed pillar guide, then one short step of encouragement each week for 30 days.",
+    lblEmail: "Email",
+    phEmail: "you@example.com",
+    lblPhone: "WhatsApp number (Optional)",
+    phPhone: "Include country code, e.g., +977 98XXXXXXXX",
+    consentText: "Yes, send me my 30-day guide and weekly encouragement. I can unsubscribe anytime.",
+    emailInvalid: "Please check your email address, or leave it blank.",
+    consentNeeded: "Please tick the box if you want the 30-day guide by email.",
     progressText: (c, t) => `Question ${c} of ${t}`,
     selectAlert: "Please select an option before continuing.",
     btnPrev: "← Back",
@@ -949,7 +988,7 @@ const UI = {
     funnel2Desc: "Want to map your whole team or congregation using the 4 Pillars and eliminate volunteer burnout?",
     funnel2Cta: "Connect with Dr. Santosh Sharma →",
     wsTitle: "Want to Align Your Entire Church Team?",
-    wsDescHtml: 'Seeing how individuals are wired is Step 1. Aligning your whole congregation is Step 2. Dr. Santosh Sharma partners with local churches for half-day <strong>"Right People, Right Places" Ministry Alignment Workshops</strong> (available in English, Nepali, and Hindi), plus weekly discipleship via <em>Monday Mindset</em>.',
+    wsDescHtml: 'Seeing how individuals are wired is Step 1. Aligning your whole congregation is Step 2. Dr. Santosh Sharma partners with local churches for half-day <strong>"Right People, Right Places" Ministry Alignment Workshops</strong> (available in English, Nepali, and Hindi), plus weekly leadership training through <em>Monday Night Leadership</em>, live on Facebook, YouTube, and TikTok.',
     wsCta: "Request a Church Workshop →",
     shareHeader: "*Kingdom Fit — Ministry & Leadership Blueprint*",
     shareName: "Name",
@@ -977,7 +1016,16 @@ const UI = {
     optGoalGrowth: "आफ्नो नेतृत्व विकास गर्न र कमजोरीहरू चिन्न",
     optGoalPastor: "मण्डली वा टोलीको लागि यो उपकरण बुझ्न",
     btnStart: "मेरो खोज सुरु गर्नुहोस् →",
-    privacyNote: "स्थानीय मण्डलीको अगुवाइ विकासमा सहयोग पुर्‍याउन तपाईंको सारांश Eternal Word Ministry सँग साझा गरिन्छ।",
+    privacyNote: "स्थानीय मण्डलीको अगुवाइ विकासमा सहयोग पुर्‍याउन तपाईंको सारांश (र तपाईंले दिनुभएको सम्पर्क विवरण) Eternal Word Ministry सँग मात्र साझा गरिन्छ। हामी तपाईंको जानकारी कहिल्यै बेच्दैनौँ।",
+    contactTitle: "निःशुल्क ३० दिने वृद्धि मार्गदर्शन पाउनुहोस् (ऐच्छिक)",
+    contactIntro: "आफ्नो इमेल दिनुहोस्। हामी तपाईंलाई तपाईंको स्तम्भको विस्तृत मार्गदर्शन पठाउनेछौँ, अनि ३० दिनसम्म हरेक हप्ता प्रोत्साहनको एउटा छोटो कदम पठाउनेछौँ।",
+    lblEmail: "इमेल",
+    phEmail: "you@example.com",
+    lblPhone: "WhatsApp नम्बर (ऐच्छिक)",
+    phPhone: "देश कोडसहित लेख्नुहोस्, जस्तै +977 98XXXXXXXX",
+    consentText: "हो, मलाई ३० दिने मार्गदर्शन र साप्ताहिक प्रोत्साहन पठाउनुहोस्। म जुनसुकै बेला यो रोक्न सक्छु।",
+    emailInvalid: "कृपया आफ्नो इमेल ठेगाना जाँच गर्नुहोस्, वा खाली छोड्नुहोस्।",
+    consentNeeded: "इमेलबाट ३० दिने मार्गदर्शन चाहनुहुन्छ भने कृपया बाकसमा चिन्ह लगाउनुहोस्।",
     progressText: (c, t) => `प्रश्न ${c} / ${t}`,
     selectAlert: "कृपया अगाडि बढ्नुअघि एउटा विकल्प छान्नुहोस्।",
     btnPrev: "← पछाडि",
@@ -1022,7 +1070,7 @@ const UI = {
     funnel2Desc: "के तपाईं आफ्नो सम्पूर्ण मण्डली वा अगुवा टोलीलाई ४ स्तम्भ अनुसार व्यवस्थित गर्न चाहनुहुन्छ?",
     funnel2Cta: "डा. सन्तोष शर्मासँग सम्पर्क गर्नुहोस् →",
     wsTitle: "के तपाईं आफ्नो सम्पूर्ण मण्डली टोलीलाई एकताबद्ध गर्न चाहनुहुन्छ?",
-    wsDescHtml: 'व्यक्तिहरू कसरी बनाइएका छन् भनी देख्नु पहिलो चरण हो। सम्पूर्ण मण्डलीलाई एक दिशामा ल्याउनु दोस्रो चरण हो। डा. सन्तोष शर्माले स्थानीय मण्डलीहरूका लागि आधा-दिने <strong>"सही व्यक्ति, सही स्थान" नेतृत्व कार्यशाला</strong> (अङ्ग्रेजी, नेपाली र हिन्दीमा) सञ्चालन गर्नुहुन्छ।',
+    wsDescHtml: 'व्यक्तिहरू कसरी बनाइएका छन् भनी देख्नु पहिलो चरण हो। सम्पूर्ण मण्डलीलाई एक दिशामा ल्याउनु दोस्रो चरण हो। डा. सन्तोष शर्माले स्थानीय मण्डलीहरूका लागि आधा-दिने <strong>"सही व्यक्ति, सही स्थान" नेतृत्व कार्यशाला</strong> (अङ्ग्रेजी, नेपाली र हिन्दीमा) सञ्चालन गर्नुहुन्छ। साथै हरेक सोमबार राति Facebook, YouTube र TikTok मा प्रत्यक्ष <em>Monday Night Leadership</em> मार्फत अगुवाइ प्रशिक्षण पनि दिनुहुन्छ।',
     wsCta: "मण्डली कार्यशालाको लागि अनुरोध गर्नुहोस् →",
     shareHeader: "*किङ्गडम फिट (Kingdom Fit) — सेवकाइ र नेतृत्व सारांश*",
     shareName: "नाम",
@@ -1050,7 +1098,16 @@ const UI = {
     optGoalGrowth: "अपना नेतृत्व बढ़ाना और कमज़ोरियों को पहचानना",
     optGoalPastor: "अपनी कलीसिया या टीम के लिए इस टूल को देखना",
     btnStart: "अपनी खोज शुरू करें →",
-    privacyNote: "स्थानीय कलीसिया के नेतृत्व विकास में सहायता के लिए आपका परिणाम सारांश Eternal Word Ministry के साथ साझा किया जाता है।",
+    privacyNote: "स्थानीय कलीसिया के नेतृत्व विकास में सहायता के लिए आपका परिणाम सारांश (और आपके द्वारा दिया गया संपर्क विवरण) केवल Eternal Word Ministry के साथ साझा किया जाता है। हम आपकी जानकारी कभी नहीं बेचते।",
+    contactTitle: "मुफ़्त 30-दिवसीय विकास मार्गदर्शिका पाएँ (वैकल्पिक)",
+    contactIntro: "अपना ईमेल दें। हम आपको आपके स्तंभ की विस्तृत मार्गदर्शिका भेजेंगे, और फिर 30 दिनों तक हर सप्ताह प्रोत्साहन का एक छोटा कदम भेजेंगे।",
+    lblEmail: "ईमेल",
+    phEmail: "you@example.com",
+    lblPhone: "WhatsApp नंबर (वैकल्पिक)",
+    phPhone: "देश कोड के साथ लिखें, जैसे +91 98XXXXXXXX",
+    consentText: "हाँ, मुझे 30-दिवसीय मार्गदर्शिका और साप्ताहिक प्रोत्साहन भेजें। मैं इसे कभी भी बंद करवा सकता/सकती हूँ।",
+    emailInvalid: "कृपया अपना ईमेल पता जाँचें, या इसे खाली छोड़ दें।",
+    consentNeeded: "यदि आप ईमेल से 30-दिवसीय मार्गदर्शिका चाहते हैं तो कृपया बॉक्स पर निशान लगाएँ।",
     progressText: (c, t) => `प्रश्न ${c} / ${t}`,
     selectAlert: "कृपया आगे बढ़ने से पहले एक विकल्प चुनें।",
     btnPrev: "← पीछे",
@@ -1095,7 +1152,7 @@ const UI = {
     funnel2Desc: "क्या आप अपनी पूरी टीम या कलीसिया को 4 स्तंभों के अनुसार संरेखित करना चाहते हैं?",
     funnel2Cta: "डॉ. संतोष शर्मा से जुड़ें →",
     wsTitle: "क्या आप अपनी पूरी कलीसिया टीम को एक दिशा में लाना चाहते हैं?",
-    wsDescHtml: 'व्यक्तियों की बनावट को समझना पहला कदम है। पूरी कलीसिया को एक दिशा में लाना दूसरा कदम है। डॉ. संतोष शर्मा स्थानीय कलीसियाओं के लिए आधे दिन की <strong>"सही लोग, सही स्थान" नेतृत्व कार्यशालाएं</strong> (अंग्रेजी, नेपाली और हिंदी में) आयोजित करते हैं।',
+    wsDescHtml: 'व्यक्तियों की बनावट को समझना पहला कदम है। पूरी कलीसिया को एक दिशा में लाना दूसरा कदम है। डॉ. संतोष शर्मा स्थानीय कलीसियाओं के लिए आधे दिन की <strong>"सही लोग, सही स्थान" नेतृत्व कार्यशालाएं</strong> (अंग्रेजी, नेपाली और हिंदी में) आयोजित करते हैं। साथ ही हर सोमवार रात Facebook, YouTube और TikTok पर लाइव <em>Monday Night Leadership</em> के माध्यम से नेतृत्व प्रशिक्षण भी देते हैं।',
     wsCta: "कलीसिया कार्यशाला के लिए अनुरोध करें →",
     shareHeader: "*किंगडम फिट (Kingdom Fit) — सेवकाई और नेतृत्व सारांश*",
     shareName: "नाम",
@@ -1516,6 +1573,13 @@ function setLang(lang) {
   document.getElementById('opt-goal-pastor').textContent = t.optGoalPastor;
   document.getElementById('btn-start').textContent = t.btnStart;
   document.getElementById('privacy-note').textContent = t.privacyNote;
+  document.getElementById('contact-title').textContent = t.contactTitle;
+  document.getElementById('contact-intro').textContent = t.contactIntro;
+  document.getElementById('lbl-email').textContent = t.lblEmail;
+  document.getElementById('user-email').placeholder = t.phEmail;
+  document.getElementById('lbl-phone').textContent = t.lblPhone;
+  document.getElementById('user-phone').placeholder = t.phPhone;
+  document.getElementById('consent-text').textContent = t.consentText;
   document.getElementById('btn-prev').textContent = t.btnPrev;
 
   document.getElementById('pocket-heading').textContent = t.pocketHeading;
@@ -1542,7 +1606,33 @@ function setLang(lang) {
   notifyParentHeight();
 }
 
+function isValidEmail(v) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+}
+
+function getContactDetails() {
+  const email = (document.getElementById('user-email').value || '').trim().slice(0, 120);
+  const phone = (document.getElementById('user-phone').value || '').replace(/[^0-9+\-\s()]/g, '').trim().slice(0, 30);
+  const consent = document.getElementById('user-consent').checked;
+  return { email, phone, consent };
+}
+
 function startQuiz() {
+  const t = UI[currentLang];
+  const emailEl = document.getElementById('user-email');
+  const { email, consent } = getContactDetails();
+  emailEl.classList.remove('input-error');
+  if (email && !isValidEmail(email)) {
+    emailEl.classList.add('input-error');
+    emailEl.focus();
+    showToast(t.emailInvalid);
+    return;
+  }
+  if (email && !consent) {
+    document.getElementById('user-consent').focus();
+    showToast(t.consentNeeded);
+    return;
+  }
   document.getElementById('screen-intro').classList.add('hidden');
   document.getElementById('screen-quiz').classList.remove('hidden');
   currentIdx = 0;
@@ -1639,6 +1729,7 @@ function logCompletionToSheet() {
   const churchName = document.getElementById('church-name').value.trim();
   const goalSel = document.getElementById('user-goal');
   const goalText = (goalSel && goalSel.selectedIndex >= 0) ? goalSel.options[goalSel.selectedIndex].text : '';
+  const contact = getContactDetails();
   const scoreSummary = `Builder: ${scores.Builder}, Shepherd: ${scores.Shepherd}, Mobilizer: ${scores.Mobilizer}, Communicator: ${scores.Communicator}`;
 
   const payload = {
@@ -1648,7 +1739,10 @@ function logCompletionToSheet() {
     lang: currentLang,
     primary: primary,
     secondary: secondary,
-    scores: scoreSummary
+    scores: scoreSummary,
+    email: contact.email,
+    phone: contact.phone,
+    consent: contact.consent ? 'Yes' : 'No'
   };
 
   try {

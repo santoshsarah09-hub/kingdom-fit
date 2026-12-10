@@ -567,6 +567,13 @@
     .gd-check input { width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: var(--primary); }
     .gd-card textarea { width: 100%; min-height: 70px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.92rem; font-family: inherit; margin: 6px 0 10px; resize: vertical; }
     .gd-thanks { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 10px; padding: 12px; font-size: 0.92rem; font-weight: 600; }
+    .email-results { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 16px; margin: 4px 0 18px; }
+    .email-results h3 { color: var(--primary); font-size: 1.05rem; margin-bottom: 4px; }
+    .email-results p { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
+    .email-results .er-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .email-results input[type=email] { flex: 1 1 200px; min-width: 0; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.95rem; font-family: inherit; }
+    .email-results .er-row .btn { flex: 0 0 auto; width: auto; margin: 0; }
+    .email-results .er-again { background: none; border: none; color: var(--primary); font: inherit; font-size: 0.86rem; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 8px 0 0; }
     .gd-wa { display: block; text-align: center; margin-top: 10px; font-size: 0.88rem; color: #15803d; font-weight: 700; }
 
     /* FUNNEL & MINISTRY FOOTER */
@@ -789,6 +796,9 @@
 
     <div class="score-bars" id="score-bars"></div>
 
+    <!-- EMAIL MY RESULTS (built by renderEmailResults) -->
+    <div class="email-results no-print" id="email-results"></div>
+
     <div class="section-box">
       <h3 id="lbl-burden">Core Burden (What Keeps You Awake)</h3>
       <p id="res-burden" style="font-size:0.93rem;"></p>
@@ -945,6 +955,7 @@ let answers = new Array(12).fill(null);
 let submissionLogged = false;
 let submissionId = '';
 let gdSent = false;
+let resultsSentTo = '';
 let gdState = null;
 
 const GUIDE_PDF = {
@@ -1089,6 +1100,13 @@ const UI = {
     gdSubmit: "Send My Request",
     gdNeedContact: "Please add your email or WhatsApp number so we can reach you.",
     gdNeedOption: "Please choose at least one option.",
+    erTitle: "Email me my results",
+    erDesc: "Get a copy of your results in your inbox, so you can come back to them anytime.",
+    erBtn: "Send My Results",
+    erNeedEmail: "Please enter your email address.",
+    erSent: (e) => `Your results were sent to ${e}. If you don't see the email in a few minutes, please check your spam or promotions folder.`,
+    erAgain: "Send to a different email",
+    erPrivacy: "We use your email only to send your results.",
     gdThanks: "Thank you! Your request was sent. We will be in touch soon. God bless you.",
     gdWhatsApp: "Or message Dr. Sharma on WhatsApp →",
     gdWaText: (p) => `Hi Dr. Sharma, I just finished Kingdom Fit. My result is ${p}. I'd like to learn more about my next steps.`,
@@ -1208,6 +1226,13 @@ const UI = {
     gdSubmit: "मेरो अनुरोध पठाउनुहोस्",
     gdNeedContact: "हामीले तपाईंलाई सम्पर्क गर्न सकौँ भनेर कृपया इमेल वा WhatsApp नम्बर लेख्नुहोस्।",
     gdNeedOption: "कृपया कम्तीमा एउटा विकल्प छान्नुहोस्।",
+    erTitle: "मेरो नतिजा इमेलमा पठाउनुहोस्",
+    erDesc: "आफ्नो नतिजाको एक प्रति इमेलमा पाउनुहोस्, ताकि जुनसुकै बेला फेरि हेर्न सक्नुहुन्छ।",
+    erBtn: "नतिजा पठाउनुहोस्",
+    erNeedEmail: "कृपया आफ्नो इमेल ठेगाना लेख्नुहोस्।",
+    erSent: (e) => `तपाईंको नतिजा ${e} मा पठाइयो। केही मिनेटमा इमेल नदेखिए कृपया स्प्याम (spam) वा प्रमोसन (promotions) फोल्डर हेर्नुहोस्।`,
+    erAgain: "अर्को इमेलमा पठाउनुहोस्",
+    erPrivacy: "तपाईंको इमेल नतिजा पठाउन मात्र प्रयोग गरिन्छ।",
     gdThanks: "धन्यवाद! तपाईंको अनुरोध पठाइयो। हामी चाँडै सम्पर्क गर्नेछौँ। परमेश्वरले तपाईंलाई आशिष् दिनुहोस्।",
     gdWhatsApp: "वा डा. शर्मालाई WhatsApp मा सन्देश पठाउनुहोस् →",
     gdWaText: (p) => `नमस्ते डा. शर्मा, मैले भर्खरै Kingdom Fit पूरा गरेँ। मेरो नतिजा ${p} हो। म मेरा अबका कदमहरूबारे थप जान्न चाहन्छु।`,
@@ -1327,6 +1352,13 @@ const UI = {
     gdSubmit: "मेरा अनुरोध भेजें",
     gdNeedContact: "कृपया अपना ईमेल या WhatsApp नंबर लिखें ताकि हम आपसे संपर्क कर सकें।",
     gdNeedOption: "कृपया कम से कम एक विकल्प चुनें।",
+    erTitle: "मेरे परिणाम ईमेल पर भेजें",
+    erDesc: "अपने परिणाम की एक प्रति अपने ईमेल में पाएँ, ताकि आप कभी भी उन्हें फिर से देख सकें।",
+    erBtn: "परिणाम भेजें",
+    erNeedEmail: "कृपया अपना ईमेल पता लिखें।",
+    erSent: (e) => `आपके परिणाम ${e} पर भेज दिए गए। कुछ मिनट में ईमेल न दिखे तो कृपया स्पैम (spam) या प्रमोशन (promotions) फ़ोल्डर देखें।`,
+    erAgain: "किसी दूसरे ईमेल पर भेजें",
+    erPrivacy: "आपका ईमेल केवल परिणाम भेजने के लिए उपयोग होगा।",
     gdThanks: "धन्यवाद! आपका अनुरोध भेज दिया गया है। हम जल्द ही संपर्क करेंगे। परमेश्वर आपको आशीष दे।",
     gdWhatsApp: "या डॉ. शर्मा को WhatsApp पर संदेश भेजें →",
     gdWaText: (p) => `नमस्ते डॉ. शर्मा, मैंने अभी Kingdom Fit पूरा किया है। मेरा परिणाम ${p} है। मैं अपने अगले कदमों के बारे में और जानना चाहता/चाहती हूँ।`,
@@ -1826,6 +1858,7 @@ function startQuiz() {
   currentIdx = 0;
   renderQuestion();
   scrollToAppTop();
+  saveProgress();
 }
 
 function renderQuestion() {
@@ -1847,6 +1880,7 @@ function renderQuestion() {
       const answeredIdx = currentIdx;
       answers[answeredIdx] = i;
       renderQuestion();
+      saveProgress();
       setTimeout(() => {
         // Only advance if the user is still on the question they just answered
         // (prevents a double-tap from skipping a question on phones).
@@ -1868,6 +1902,7 @@ function prevQuestion() {
   if (currentIdx > 0) {
     currentIdx--;
     renderQuestion();
+    saveProgress();
   }
 }
 
@@ -1879,12 +1914,14 @@ function nextQuestion() {
   if (currentIdx < QUESTIONS.length - 1) {
     currentIdx++;
     renderQuestion();
+    saveProgress();
   } else {
     document.getElementById('screen-quiz').classList.add('hidden');
     document.getElementById('screen-result').classList.remove('hidden');
+    logCompletionToSheet();
     renderResult();
     scrollToAppTop();
-    logCompletionToSheet();
+    saveProgress();
   }
 }
 
@@ -1943,6 +1980,8 @@ function logCompletionToSheet() {
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     }).catch(() => {});
+    // The tracker emails the results (or the Day 0 welcome) to this address.
+    if (contact.email && isValidEmail(contact.email)) resultsSentTo = contact.email;
   } catch (err) {
     // Tracking must never interrupt the user's results.
   }
@@ -2202,6 +2241,7 @@ function renderResult() {
   document.getElementById('btn-retake').textContent = t.btnRetake;
 
   renderPocketCard();
+  renderEmailResults();
   renderGoDeeper();
   notifyParentHeight();
 }
@@ -2340,8 +2380,143 @@ function submitGoDeeper() {
   gdSent = true;
   gdState = null;
   renderGoDeeper();
+  saveProgress();
   showToast(t.gdThanks);
   notifyParentHeight();
+}
+
+// "Email me my results" box near the top of the results page.
+function renderEmailResults(showForm) {
+  const box = document.getElementById('email-results');
+  if (!box) return;
+  const t = UI[currentLang];
+  if (resultsSentTo && !showForm) {
+    box.innerHTML = `<h3>${escHtml(t.erTitle)}</h3>
+      <div class="gd-thanks">${escHtml(t.erSent(resultsSentTo))}</div>
+      <button type="button" class="er-again" onclick="renderEmailResults(true)">${escHtml(t.erAgain)}</button>`;
+  } else {
+    const pre = resultsSentTo || getContactDetails().email || (gdState && gdState.email) || '';
+    box.innerHTML = `<h3>${escHtml(t.erTitle)}</h3>
+      <p>${escHtml(t.erDesc)}</p>
+      <label for="er-email" class="visually-hidden" style="position:absolute;left:-9999px;">${escHtml(t.lblEmail)}</label>
+      <div class="er-row">
+        <input type="email" id="er-email" inputmode="email" autocomplete="email" placeholder="${escHtml(t.phEmail)}" value="${escHtml(showForm ? '' : pre)}" />
+        <button type="button" class="btn" id="er-submit" onclick="emailMyResults()">${escHtml(t.erBtn)}</button>
+      </div>
+      <p style="margin:8px 0 0;font-size:0.8rem;">${escHtml(t.erPrivacy)}</p>`;
+  }
+  notifyParentHeight();
+}
+
+function emailMyResults() {
+  const t = UI[currentLang];
+  const el = document.getElementById('er-email');
+  const email = (el.value || '').trim().slice(0, 120);
+  el.classList.remove('input-error');
+  if (!email) { el.classList.add('input-error'); el.focus(); showToast(t.erNeedEmail); return; }
+  if (!isValidEmail(email)) { el.classList.add('input-error'); el.focus(); showToast(t.emailInvalid); return; }
+  if (!TRACKING_WEBHOOK_URL || TRACKING_WEBHOOK_URL.indexOf('https://script.google.com/') !== 0) return;
+  const btn = document.getElementById('er-submit');
+  if (btn) btn.disabled = true;
+
+  const { scores, primary, secondary } = calculateScores();
+  if (!submissionId) submissionId = newSubmissionId();
+  const payload = {
+    type: 'results',
+    id: submissionId,
+    name: document.getElementById('user-name').value.trim() || 'Anonymous',
+    church: document.getElementById('church-name').value.trim(),
+    lang: currentLang,
+    primary: primary,
+    secondary: secondary,
+    scores: `Builder: ${scores.Builder}, Shepherd: ${scores.Shepherd}, Mobilizer: ${scores.Mobilizer}, Communicator: ${scores.Communicator}`,
+    email: email
+  };
+  try {
+    fetch(TRACKING_WEBHOOK_URL, {
+      method: 'POST', mode: 'no-cors', keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  } catch (err) {}
+  resultsSentTo = email;
+  renderEmailResults();
+  showToast(t.erSent(email));
+  saveProgress();
+}
+
+// ---- Keep the person's progress and results on this device ----
+// If the page reloads (for example inside the GoDaddy page, or when the phone
+// comes back to the browser), the results come back instead of the home page.
+const KF_STORE_KEY = 'kingdomFit.progress.v1';
+const KF_STORE_DAYS = 60;
+
+function saveProgress() {
+  try {
+    const goalPick = document.querySelector('#user-goal .goal-chip[aria-pressed="true"]');
+    const onResult = !document.getElementById('screen-result').classList.contains('hidden');
+    const c = getContactDetails();
+    const data = {
+      savedAt: Date.now(),
+      stage: onResult ? 'result' : 'quiz',
+      lang: currentLang,
+      idx: currentIdx,
+      answers: answers,
+      name: document.getElementById('user-name').value,
+      church: document.getElementById('church-name').value,
+      goal: goalPick ? goalPick.getAttribute('data-goal') : '',
+      email: c.email, phone: c.phone, consent: c.consent,
+      submissionId: submissionId,
+      submissionLogged: submissionLogged,
+      gdSent: gdSent,
+      resultsSentTo: resultsSentTo
+    };
+    window.localStorage.setItem(KF_STORE_KEY, JSON.stringify(data));
+  } catch (err) {}
+}
+
+function clearProgress() {
+  try { window.localStorage.removeItem(KF_STORE_KEY); } catch (err) {}
+}
+
+function restoreProgress() {
+  let data = null;
+  try { data = JSON.parse(window.localStorage.getItem(KF_STORE_KEY) || 'null'); } catch (err) { data = null; }
+  if (!data || !Array.isArray(data.answers) || data.answers.length !== QUESTIONS.length) return;
+  if (!data.savedAt || Date.now() - data.savedAt > KF_STORE_DAYS * 86400000) { clearProgress(); return; }
+  const done = data.answers.every(a => Number.isInteger(a) && a >= 0 && a < 4);
+  if (data.stage === 'result' && !done) return;
+  if (data.stage !== 'result' && !data.answers.some(a => a !== null)) return;
+  try {
+    answers = data.answers.map(a => (Number.isInteger(a) && a >= 0 && a < 4) ? a : null);
+    document.getElementById('user-name').value = String(data.name || '').slice(0, 80);
+    document.getElementById('church-name').value = String(data.church || '').slice(0, 120);
+    document.getElementById('user-email').value = String(data.email || '').slice(0, 120);
+    document.getElementById('user-phone').value = String(data.phone || '').slice(0, 30);
+    document.getElementById('user-consent').checked = !!data.consent;
+    document.querySelectorAll('#user-goal .goal-chip').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-goal') === data.goal ? 'true' : 'false');
+    });
+    submissionId = /^[A-Za-z0-9-]{8,60}$/.test(String(data.submissionId || '')) ? data.submissionId : '';
+    submissionLogged = !!data.submissionLogged;
+    gdSent = !!data.gdSent;
+    resultsSentTo = isValidEmail(String(data.resultsSentTo || '')) ? data.resultsSentTo : '';
+    currentIdx = Math.min(Math.max(parseInt(data.idx, 10) || 0, 0), QUESTIONS.length - 1);
+    document.getElementById('screen-intro').classList.add('hidden');
+    if (data.stage === 'result') {
+      document.getElementById('screen-quiz').classList.add('hidden');
+      document.getElementById('screen-result').classList.remove('hidden');
+    } else {
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-quiz').classList.remove('hidden');
+    }
+    // setLang redraws whichever screen is showing, in the saved language.
+    setLang(['en', 'ne', 'hi'].indexOf(data.lang) >= 0 ? data.lang : 'en');
+    if (data.stage === 'result') logCompletionToSheet();
+  } catch (err) {
+    // If anything goes wrong, start fresh rather than show a broken page.
+    clearProgress();
+  }
 }
 
 function buildShareText() {
@@ -2531,6 +2706,8 @@ function retakeQuiz() {
   submissionId = '';
   gdSent = false;
   gdState = null;
+  resultsSentTo = '';
+  clearProgress();
   document.getElementById('png-preview-wrap').classList.add('hidden');
   document.getElementById('png-preview-img').removeAttribute('src');
   document.getElementById('screen-result').classList.add('hidden');
@@ -2574,6 +2751,13 @@ window.addEventListener('resize', notifyParentHeight);
 if (window.ResizeObserver) {
   new ResizeObserver(() => notifyParentHeight()).observe(document.body);
 }
+
+// Bring back saved progress or results after a reload.
+restoreProgress();
+// Save again when the phone hides the page (switching apps, locking the screen).
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'hidden' && document.getElementById('screen-intro').classList.contains('hidden')) saveProgress();
+});
 
 function googleTranslateElementInit() {
   try {

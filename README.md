@@ -36,7 +36,7 @@ Planned home: **eternalwordministry.com/kingdom-fit** (hosted with GitHub Pages)
 
 ## Privacy
 
-Everything runs in the browser (HTML, CSS and plain JavaScript). There is no database and no user data is stored on a server. Results are shared only when the person chooses to (image card, WhatsApp, Viber or SMS).
+Everything runs in the browser (HTML, CSS and plain JavaScript). Progress and results are saved only on the person's own device (browser storage) so they come back after a reload; "Retake Assessment" clears them. Completions, and any email the person chooses to give, go to Dr. Sharma's Google Sheet through the tracker script. Results are shared only when the person chooses to (image card, WhatsApp, Viber or SMS).
 
 ## What's in this repository
 
@@ -47,6 +47,7 @@ Everything runs in the browser (HTML, CSS and plain JavaScript). There is no dat
 | `docs/four-pillars-30-day-path.md` | Full profiles of the four pillars and the 30-Day Path |
 | `survey/pastor-survey.md` | Pastor input and needs survey (English / Nepali / Hindi) |
 | `survey/create-pastor-survey.gs` | Google Apps Script that builds the survey as a Google Form |
+| `tracker/kingdom-fit-tracker.gs` | Google Apps Script bound to the "Kingdom Fit - Completed Assessments" sheet: logs completions, emails results, sends the 30-day follow-ups |
 
 ## Turning on the live site (GitHub Pages)
 

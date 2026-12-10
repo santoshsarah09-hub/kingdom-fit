@@ -8,6 +8,9 @@
   <meta property="og:title" content="Kingdom Fit — Your Ministry & Leadership Compass" />
   <meta property="og:description" content="A free 4-minute self-discovery and leadership formation tool by Dr. Santosh Sharma | Eternal Word Ministry." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://santoshsarah09-hub.github.io/kingdom-fit/ewm-logo.png" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="ewm-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -62,12 +65,37 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      font-size: 0.9rem;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      overflow: hidden;
+    }
+    .brand-emblem img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .hero-logo {
+      display: block;
+      width: 112px;
+      height: 112px;
+      margin: 14px auto 6px;
+      border-radius: 22px;
+      background: #ffffff;
+      padding: 4px;
+      object-fit: contain;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      border: 2px solid rgba(251, 191, 36, 0.55);
+    }
+    @media (max-width: 520px) {
+      .hero-logo { width: 92px; height: 92px; border-radius: 18px; }
+    }
+    .pocket-brand { display: inline-flex; align-items: center; gap: 8px; }
+    .pocket-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #ffffff;
+      object-fit: contain;
+      flex-shrink: 0;
     }
     .lang-controls {
       display: flex;
@@ -397,6 +425,7 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: #fde68a;
+      gap: 10px;
       border-bottom: 1px solid rgba(255,255,255,0.14);
       padding-bottom: 8px;
       margin-bottom: 12px;
@@ -552,7 +581,7 @@
 <header>
   <div class="top-bar">
     <span class="brand-mark">
-      <span class="brand-emblem" aria-hidden="true">✝</span>
+      <span class="brand-emblem" aria-hidden="true"><img src="ewm-logo.png" alt="" /></span>
       <span>Eternal Word Ministry</span>
     </span>
     <div class="lang-controls">
@@ -561,6 +590,7 @@
       <button class="lang-btn" id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
     </div>
   </div>
+  <img class="hero-logo" src="ewm-logo.png" alt="Eternal Word Ministry logo" width="112" height="112" />
   <h1 id="ui-title">Kingdom Fit</h1>
   <p id="ui-subtitle">Discover how God wired you, uncover your leadership blind spots, and find where your local church needs you most.</p>
   <div class="translate-bar no-print">
@@ -684,8 +714,8 @@
       <div class="pocket-preview-wrap">
         <div class="pocket-card-visual" id="pocket-card-visual">
           <div class="pocket-top">
-            <span>✝ Eternal Word Ministry</span>
-            <span id="pc-badge">Kingdom Fit Card</span>
+            <span class="pocket-brand"><img class="pocket-logo" src="ewm-logo.png" alt="" />Eternal Word Ministry</span>
+            <span id="pc-badge" style="text-align:right;">Kingdom Fit Card</span>
           </div>
           <div class="pocket-name" id="pc-person">Member • Church</div>
           <div class="pocket-pillar" id="pc-primary">The Builder</div>
@@ -777,6 +807,21 @@ let currentLang = 'en';
 let currentIdx = 0;
 let answers = new Array(12).fill(null);
 let submissionLogged = false;
+
+// Eternal Word Ministry logo (same folder as this page) for the PNG Pocket Card.
+const EWM_LOGO_SRC = 'ewm-logo.png';
+const ewmLogoImg = new Image();
+ewmLogoImg.src = EWM_LOGO_SRC;
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
 
 const UI = {
   en: {
@@ -1612,74 +1657,119 @@ async function downloadPocketCardPNG() {
     }
   } catch (err) { /* fall back to system fonts */ }
 
-  const canvas = document.getElementById('pocket-canvas');
-  const ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, 900, 1260);
-  ctx.textBaseline = 'alphabetic';
-  const fontFamily = '"Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  // Wait for the logo; if it cannot load, draw the card without it.
+  let logoReady = false;
+  try {
+    if (!ewmLogoImg.complete || !ewmLogoImg.naturalWidth) {
+      await new Promise((resolve) => {
+        ewmLogoImg.onload = resolve;
+        ewmLogoImg.onerror = resolve;
+        setTimeout(resolve, 4000);
+      });
+    }
+    logoReady = ewmLogoImg.naturalWidth > 0;
+  } catch (err) { logoReady = false; }
 
-  const grad = ctx.createLinearGradient(0, 0, 900, 1260);
-  grad.addColorStop(0, '#1e3a5f');
-  grad.addColorStop(1, '#0f172a');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 900, 1260);
+  const drawCard = (includeLogo) => {
+    const canvas = document.getElementById('pocket-canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, 900, 1260);
+    ctx.textBaseline = 'alphabetic';
+    const fontFamily = '"Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 
-  ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(28, 28, 844, 1204);
+    const grad = ctx.createLinearGradient(0, 0, 900, 1260);
+    grad.addColorStop(0, '#1e3a5f');
+    grad.addColorStop(1, '#0f172a');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 900, 1260);
 
-  ctx.fillStyle = '#fde68a';
-  ctx.font = `700 26px ${fontFamily}`;
-  ctx.fillText('✝  ETERNAL WORD MINISTRY  •  KINGDOM FIT', 68, 92);
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(28, 28, 844, 1204);
 
-  ctx.fillStyle = '#e2e8f0';
-  ctx.font = `500 28px ${fontFamily}`;
-  const personText = churchName ? `${userName}  |  ${churchName}` : userName;
-  let y = wrapCanvasText(ctx, personText, 68, 152, 764, 38, 2);
+    // Logo badge (white rounded square with gold border)
+    let textX = 68;
+    if (includeLogo) {
+      ctx.save();
+      roundRectPath(ctx, 68, 60, 132, 132, 24);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.8)';
+      ctx.stroke();
+      ctx.clip();
+      ctx.drawImage(ewmLogoImg, 72, 64, 124, 124);
+      ctx.restore();
+      textX = 226;
+    }
 
-  ctx.fillStyle = '#ffffff';
-  ctx.font = `800 54px ${fontFamily}`;
-  y = wrapCanvasText(ctx, p.name[cLang], 68, y + 36, 764, 66, 2);
+    ctx.fillStyle = '#fde68a';
+    ctx.font = `700 30px ${fontFamily}`;
+    ctx.fillText(includeLogo ? 'ETERNAL WORD MINISTRY' : '✝  ETERNAL WORD MINISTRY', textX, 116);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = `600 24px ${fontFamily}`;
+    ctx.fillText(ct.pcBadge, textX, 156);
 
-  ctx.fillStyle = '#fcd34d';
-  ctx.font = `600 28px ${fontFamily}`;
-  y = wrapCanvasText(ctx, `${ct.pcSecondaryPrefix}: ${s.name[cLang]}`, 68, y + 10, 764, 38, 2);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = `500 28px ${fontFamily}`;
+    const personText = churchName ? `${userName}  |  ${churchName}` : userName;
+    let y = wrapCanvasText(ctx, personText, 68, 250, 764, 38, 2);
 
-  y += 24;
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
-  ctx.fillRect(68, y, 764, 240);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `800 54px ${fontFamily}`;
+    y = wrapCanvasText(ctx, p.name[cLang], 68, y + 36, 764, 66, 2);
 
-  ctx.fillStyle = '#fde68a';
-  ctx.font = `700 24px ${fontFamily}`;
-  ctx.fillText(ct.pcTopLanes.toUpperCase(), 96, y + 46);
+    ctx.fillStyle = '#fcd34d';
+    ctx.font = `600 28px ${fontFamily}`;
+    y = wrapCanvasText(ctx, `${ct.pcSecondaryPrefix}: ${s.name[cLang]}`, 68, y + 10, 764, 38, 2);
 
-  ctx.fillStyle = '#f8fafc';
-  ctx.font = `400 26px ${fontFamily}`;
-  let laneY = y + 92;
-  p.lanes[cLang].slice(0, 2).forEach(lane => {
-    laneY = wrapCanvasText(ctx, `• ${lane}`, 96, laneY, 708, 36, 2) + 8;
-  });
+    y += 24;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
+    ctx.fillRect(68, y, 764, 240);
 
-  y += 270;
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
-  ctx.fillRect(68, y, 764, 220);
+    ctx.fillStyle = '#fde68a';
+    ctx.font = `700 24px ${fontFamily}`;
+    ctx.fillText(ct.pcTopLanes.toUpperCase(), 96, y + 46);
 
-  ctx.fillStyle = '#fde68a';
-  ctx.font = `700 24px ${fontFamily}`;
-  ctx.fillText(ct.pcWeek1.toUpperCase(), 96, y + 46);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = `400 26px ${fontFamily}`;
+    let laneY = y + 92;
+    p.lanes[cLang].slice(0, 2).forEach(lane => {
+      laneY = wrapCanvasText(ctx, `• ${lane}`, 96, laneY, 708, 36, 2) + 8;
+    });
 
-  ctx.fillStyle = '#f8fafc';
-  ctx.font = `400 26px ${fontFamily}`;
-  wrapCanvasText(ctx, p.weeks[cLang][0], 96, y + 92, 708, 38, 3);
+    y += 270;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
+    ctx.fillRect(68, y, 764, 220);
 
-  ctx.fillStyle = '#cbd5e1';
-  ctx.font = `500 23px ${fontFamily}`;
-  ctx.fillText('eternalwordministry.com/kingdom-fit', 68, 1110);
-  ctx.fillText('SantoshSarah09@gmail.com  •  (605) 323-5933', 68, 1148);
+    ctx.fillStyle = '#fde68a';
+    ctx.font = `700 24px ${fontFamily}`;
+    ctx.fillText(ct.pcWeek1.toUpperCase(), 96, y + 46);
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = `400 26px ${fontFamily}`;
+    wrapCanvasText(ctx, p.weeks[cLang][0], 96, y + 92, 708, 38, 3);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = `500 23px ${fontFamily}`;
+    ctx.fillText('eternalwordministry.com/kingdom-fit', 68, 1110);
+    ctx.fillText('SantoshSarah09@gmail.com  •  (605) 323-5933', 68, 1148);
+
+    return canvas;
+  };
+
+  let canvas = drawCard(logoReady);
+  let dataUrl;
+  try {
+    dataUrl = canvas.toDataURL('image/png');
+  } catch (err) {
+    // Logo blocked the export (e.g. opened from a local file) — redraw without it.
+    canvas = drawCard(false);
+    dataUrl = canvas.toDataURL('image/png');
+  }
 
   const safeName = (userName || 'kingdom-fit').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'member';
   const fileName = `kingdom-fit-pocket-card-${safeName}.png`;
-  const dataUrl = canvas.toDataURL('image/png');
 
   // Always show the finished image so phone users (iPhone / in-app browsers / iframes)
   // can press and hold to save it if the automatic download is blocked.

@@ -567,6 +567,50 @@
     .gd-check input { width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; accent-color: var(--primary); }
     .gd-card textarea { width: 100%; min-height: 70px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.92rem; font-family: inherit; margin: 6px 0 10px; resize: vertical; }
     .gd-thanks { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 10px; padding: 12px; font-size: 0.92rem; font-weight: 600; }
+    /* RESULTS REPORT LOOK (pillar colors, hero, ranked pillars, timeline) */
+    #screen-result { --pc: #1e3a5f; --pc-dark: #102a43; --pc-soft: #eff6ff; }
+    .result-hero { margin: -4px -4px 16px; padding: 18px 18px 16px; border-radius: 16px; border-bottom: none;
+      background: linear-gradient(135deg, var(--pc) 0%, var(--pc-dark) 100%); color: #fff; position: relative; overflow: hidden; }
+    .result-hero::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,0.08); }
+    .result-hero .badge { background: rgba(255,255,255,0.18); color: #fff; }
+    .hero-main { display: flex; align-items: center; gap: 14px; margin: 6px 0 8px; position: relative; z-index: 1; }
+    .hero-icon { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 18px; background: rgba(255,255,255,0.16); border: 2px solid rgba(255,255,255,0.45); display: flex; align-items: center; justify-content: center; }
+    .hero-icon svg { width: 36px; height: 36px; }
+    .hero-kicker { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+    .result-hero h2 { color: #fff !important; font-size: 1.6rem; line-height: 1.2; }
+    .result-hero .anchor-text { color: #fff; opacity: 0.92; font-weight: 600; position: relative; z-index: 1; }
+    .hero-secondary { margin-top: 8px; display: inline-block; background: rgba(255,255,255,0.16); border-radius: 999px; padding: 4px 12px; font-size: 0.84rem; position: relative; z-index: 1; }
+    .identity-quote { margin: 0 0 18px; padding: 12px 14px; font-size: 0.98rem; line-height: 1.6; background: var(--pc-soft); border-radius: 12px; border-left: 4px solid var(--pc); font-style: italic; }
+    html[lang="ne"] .identity-quote, html[lang="hi"] .identity-quote { font-style: normal; }
+    .rank-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+    .score-bars.rank-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .rank-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 14px; background: #fff; }
+    .rank-row.r1 { border-color: var(--rc); background: linear-gradient(90deg, var(--rc-soft), #fff 75%); box-shadow: 0 2px 10px rgba(15,23,42,0.06); }
+    .rank-num { flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--rc); color: #fff; font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; }
+    .rank-row:not(.r1):not(.r2) .rank-num { background: #fff; color: var(--rc); border: 2px solid var(--rc); }
+    .rank-icon { flex: 0 0 34px; height: 34px; border-radius: 10px; background: var(--rc-soft); display: flex; align-items: center; justify-content: center; }
+    .rank-icon svg { width: 20px; height: 20px; }
+    .rank-body { flex: 1 1 auto; min-width: 0; }
+    .rank-name { font-weight: 700; font-size: 0.92rem; color: var(--text); line-height: 1.3; }
+    .rank-tag { display: inline-block; margin-left: 6px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; background: var(--rc); border-radius: 999px; padding: 1px 8px; vertical-align: 2px; }
+    .rank-track { height: 8px; background: #e2e8f0; border-radius: 999px; margin-top: 6px; overflow: hidden; }
+    .rank-fill { height: 100%; background: var(--rc); border-radius: 999px; }
+    .rank-score { flex: 0 0 auto; font-weight: 800; font-size: 0.92rem; color: var(--rc); }
+    #screen-result .section-box { background: #fff; border: 1.5px solid var(--border); border-left: 5px solid var(--pc); border-radius: 14px; }
+    #screen-result .section-box.shadow-box { background: #f8fafc; border-left-color: #475569; }
+    #screen-result .section-box h3 { display: flex; align-items: center; gap: 8px; color: var(--pc-dark); font-size: 1rem; }
+    #screen-result .section-box.shadow-box h3 { color: #334155; }
+    .sec-icon { flex: 0 0 28px; height: 28px; border-radius: 8px; background: var(--pc-soft); display: inline-flex; align-items: center; justify-content: center; }
+    .shadow-box .sec-icon { background: #e2e8f0; }
+    .sec-icon svg { width: 17px; height: 17px; }
+    #res-lanes { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    #res-lanes li { margin: 0; background: var(--pc-soft); color: var(--pc-dark); border: 1px solid var(--pc); border-radius: 999px; padding: 5px 12px; font-size: 0.86rem; font-weight: 600; line-height: 1.35; }
+    #res-weeks { position: relative; padding-left: 4px; }
+    #res-weeks .week-item { display: flex; gap: 12px; padding: 0 0 14px; border-bottom: none; position: relative; }
+    #res-weeks .week-item:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: var(--pc-soft); }
+    .wk-num { flex: 0 0 32px; height: 32px; border-radius: 50%; background: var(--pc); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; position: relative; z-index: 1; }
+    .wk-body { flex: 1 1 auto; min-width: 0; font-size: 0.92rem; padding-top: 4px; }
+    .wk-body b { display: block; color: var(--pc-dark); margin-bottom: 2px; }
     /* MIDDLE PATH: full results unlock with an email */
     .full-results.locked { position: relative; max-height: 260px; overflow: hidden; filter: blur(5px); pointer-events: none; user-select: none; -webkit-user-select: none; }
     .full-results.locked::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(rgba(255,255,255,0), #fff); }
@@ -793,16 +837,23 @@
 
   <!-- RESULT CARD -->
   <div class="card hidden" id="screen-result">
-    <div class="pillar-header">
+    <div class="pillar-header result-hero" id="result-hero">
       <span class="badge" id="res-prepared-for">Your Kingdom Fit Blueprint</span>
-      <h2 id="res-pillar-title">The Builder</h2>
+      <div class="hero-main">
+        <div class="hero-icon" id="res-icon" aria-hidden="true"></div>
+        <div>
+          <div class="hero-kicker" id="res-kicker">Your main pillar</div>
+          <h2 id="res-pillar-title">The Builder</h2>
+        </div>
+      </div>
       <div class="anchor-text" id="res-anchor">Biblical Anchor: Nehemiah & Bezalel</div>
-      <div id="res-secondary" style="font-size:0.9rem; color:var(--muted); margin-top:4px;"></div>
+      <div id="res-secondary" class="hero-secondary"></div>
     </div>
 
-    <p id="res-identity" style="margin-bottom:16px; font-size:0.96rem;"></p>
+    <p id="res-identity" class="identity-quote"></p>
 
-    <div class="score-bars" id="score-bars"></div>
+    <h3 class="rank-title" id="rank-title">Your four pillars, in order</h3>
+    <div class="score-bars rank-list" id="score-bars"></div>
 
     <!-- EMAIL MY RESULTS (built by renderEmailResults) -->
     <div class="email-results no-print" id="email-results"></div>
@@ -1112,6 +1163,10 @@ const UI = {
     gdSubmit: "Send My Request",
     gdNeedContact: "Please add your email or WhatsApp number so we can reach you.",
     gdNeedOption: "Please choose at least one option.",
+    heroKicker: "Your main pillar",
+    rankTitle: "Your four pillars, in order",
+    tagMain: "Main",
+    tagSecond: "Second",
     ulTitle: "Unlock your full results",
     ulDesc: "Your main pillar is above. Enter your email to open the rest of your Blueprint. We'll also send you a copy to keep.",
     ulBtn: "Unlock My Full Results",
@@ -1242,6 +1297,10 @@ const UI = {
     gdSubmit: "मेरो अनुरोध पठाउनुहोस्",
     gdNeedContact: "हामीले तपाईंलाई सम्पर्क गर्न सकौँ भनेर कृपया इमेल वा WhatsApp नम्बर लेख्नुहोस्।",
     gdNeedOption: "कृपया कम्तीमा एउटा विकल्प छान्नुहोस्।",
+    heroKicker: "तपाईंको मुख्य क्षेत्र",
+    rankTitle: "तपाईंका चार क्षेत्र, क्रमअनुसार",
+    tagMain: "मुख्य",
+    tagSecond: "सहायक",
     ulTitle: "आफ्नो पूरा नतिजा हेर्नुहोस्",
     ulDesc: "तपाईंको मुख्य क्षेत्र माथि छ। बाँकी नतिजा खोल्न आफ्नो इमेल लेख्नुहोस्। हामी तपाईंलाई राख्नका लागि यसको एक प्रति इमेलमा पनि पठाउनेछौँ।",
     ulBtn: "पूरा नतिजा खोल्नुहोस्",
@@ -1372,6 +1431,10 @@ const UI = {
     gdSubmit: "मेरा अनुरोध भेजें",
     gdNeedContact: "कृपया अपना ईमेल या WhatsApp नंबर लिखें ताकि हम आपसे संपर्क कर सकें।",
     gdNeedOption: "कृपया कम से कम एक विकल्प चुनें।",
+    heroKicker: "आपका मुख्य स्तंभ",
+    rankTitle: "आपके चार स्तंभ, क्रम से",
+    tagMain: "मुख्य",
+    tagSecond: "सहायक",
     ulTitle: "अपने पूरे परिणाम देखें",
     ulDesc: "आपका मुख्य स्तंभ ऊपर है। बाकी परिणाम खोलने के लिए अपना ईमेल लिखें। हम आपको रखने के लिए इसकी एक प्रति ईमेल पर भी भेजेंगे।",
     ulBtn: "पूरे परिणाम खोलें",
@@ -1963,7 +2026,7 @@ function calculateScores() {
     if (b[1] !== a[1]) return b[1] - a[1];
     return lastIndex[b[0]] - lastIndex[a[0]];
   });
-  return { scores, primary: sorted[0][0], secondary: sorted[1][0] };
+  return { scores, primary: sorted[0][0], secondary: sorted[1][0], order: sorted.map(e => e[0]) };
 }
 
 function logCompletionToSheet() {
@@ -2214,8 +2277,33 @@ async function downloadPocketCardPNG() {
   setTimeout(notifyParentHeight, 60);
 }
 
+// Colors and simple line icons for each pillar (results report look).
+const PILLAR_STYLE = {
+  Builder:      { c: '#b45309', dark: '#7c2d12', soft: '#fef3c7',
+    icon: '<rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/><rect x="8" y="4" width="8" height="7" rx="1.5"/>' },
+  Shepherd:     { c: '#0f766e', dark: '#134e4a', soft: '#ccfbf1',
+    icon: '<path d="M9 21V9.5a4 4 0 1 1 8 0V11"/><path d="M5 21h10"/>' },
+  Mobilizer:    { c: '#7c3aed', dark: '#4c1d95', soft: '#ede9fe',
+    icon: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4.5L17 13H5"/>' },
+  Communicator: { c: '#1d4ed8', dark: '#1e3a8a', soft: '#dbeafe',
+    icon: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/>' }
+};
+const SECTION_ICONS = {
+  burden: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+  lanes: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  fear: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  maturity: '<path d="M12 21v-9"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14.5c0-3-2-5-6-5 0 3 2 5 6 5z"/>',
+  weeks: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
+};
+function svgIcon(paths, color) {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+}
+function setSectionTitle(id, key, label, color) {
+  document.getElementById(id).innerHTML = `<span class="sec-icon">${svgIcon(SECTION_ICONS[key], color)}</span><span>${escHtml(label)}</span>`;
+}
+
 function renderResult() {
-  const { scores, primary, secondary } = calculateScores();
+  const { scores, primary, secondary, order } = calculateScores();
   const p = PROFILES[primary];
   const s = PROFILES[secondary];
   const t = UI[currentLang];
@@ -2233,28 +2321,50 @@ function renderResult() {
   document.getElementById('res-secondary').textContent = t.secondaryLabel(s.name[currentLang]);
   document.getElementById('res-identity').textContent = p.identity[currentLang];
 
-  const bars = document.getElementById('score-bars');
-  bars.innerHTML = '';
-  Object.entries(scores).forEach(([k, val]) => {
-    const pct = Math.round((val / QUESTIONS.length) * 100);
-    bars.innerHTML += `
-      <div class="score-row">
-        <div class="score-label"><span>${PROFILES[k].name[currentLang]}</span><span>${val}/${QUESTIONS.length} (${pct}%)</span></div>
-        <div class="score-track"><div class="score-fill" style="width:${pct}%"></div></div>
-      </div>`;
-  });
+  // Pillar color theme for the whole results page.
+  const ps = PILLAR_STYLE[primary];
+  const sr = document.getElementById('screen-result');
+  sr.style.setProperty('--pc', ps.c);
+  sr.style.setProperty('--pc-dark', ps.dark);
+  sr.style.setProperty('--pc-soft', ps.soft);
+  document.getElementById('res-icon').innerHTML = svgIcon(ps.icon, '#ffffff');
+  document.getElementById('res-kicker').textContent = t.heroKicker;
+  document.getElementById('rank-title').textContent = t.rankTitle;
 
-  document.getElementById('lbl-burden').textContent = t.lblBurden;
+  // The four pillars, ranked.
+  document.getElementById('score-bars').innerHTML = order.map((k, i) => {
+    const st = PILLAR_STYLE[k];
+    const val = scores[k];
+    const pct = Math.round((val / QUESTIONS.length) * 100);
+    const tag = i === 0 ? t.tagMain : (i === 1 ? t.tagSecond : '');
+    return `<div class="rank-row r${i + 1}" style="--rc:${st.c};--rc-soft:${st.soft};">
+        <div class="rank-num">${i + 1}</div>
+        <div class="rank-icon">${svgIcon(st.icon, st.c)}</div>
+        <div class="rank-body">
+          <div class="rank-name">${escHtml(PROFILES[k].name[currentLang])}${tag ? `<span class="rank-tag">${escHtml(tag)}</span>` : ''}</div>
+          <div class="rank-track"><div class="rank-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="rank-score">${val}/${QUESTIONS.length}</div>
+      </div>`;
+  }).join('');
+
+  setSectionTitle('lbl-burden', 'burden', t.lblBurden, ps.c);
   document.getElementById('res-burden').textContent = p.burden[currentLang];
-  document.getElementById('lbl-lanes').textContent = t.lblLanes;
+  setSectionTitle('lbl-lanes', 'lanes', t.lblLanes, ps.c);
   document.getElementById('res-lanes').innerHTML = p.lanes[currentLang].map(l => `<li>${l}</li>`).join('');
-  document.getElementById('lbl-fear').textContent = t.lblFear;
+  setSectionTitle('lbl-fear', 'fear', t.lblFear, '#475569');
   document.getElementById('res-fear').textContent = p.fear[currentLang];
   document.getElementById('res-shadow').textContent = p.shadow[currentLang];
-  document.getElementById('lbl-maturity').textContent = t.lblMaturity;
+  setSectionTitle('lbl-maturity', 'maturity', t.lblMaturity, ps.c);
   document.getElementById('res-maturity').textContent = p.maturity[currentLang];
-  document.getElementById('lbl-30day').textContent = t.lbl30day;
-  document.getElementById('res-weeks').innerHTML = p.weeks[currentLang].map(w => `<div class="week-item">${w}</div>`).join('');
+  setSectionTitle('lbl-30day', 'weeks', t.lbl30day, ps.c);
+  // 30-day path as a timeline: "Week 1 (Title): text" -> bold title + text.
+  document.getElementById('res-weeks').innerHTML = p.weeks[currentLang].map((w, i) => {
+    const cut = w.indexOf(':');
+    const head = cut > 0 && cut < 70 ? w.slice(0, cut) : '';
+    const body = head ? w.slice(cut + 1).trim() : w;
+    return `<div class="week-item"><div class="wk-num">${i + 1}</div><div class="wk-body">${head ? `<b>${head}</b>` : ''}${body}</div></div>`;
+  }).join('');
   document.getElementById('res-guardrail').innerHTML = t.guardrailHtml;
 
   document.getElementById('btn-whatsapp').textContent = t.btnWhatsapp;

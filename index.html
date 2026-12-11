@@ -662,6 +662,13 @@
       margin-top: 18px;
     }
     .workshop-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .kf-request:empty { display: none; }
+    .kf-request { background: #ffffff; color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-top: 12px; text-align: left; }
+    .kf-request h4 { color: var(--primary); font-size: 1rem; margin-bottom: 8px; }
+    .kf-request textarea { width: 100%; min-height: 70px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.92rem; font-family: inherit; margin: 6px 0 10px; resize: vertical; }
+    .kf-request .kf-req-contact { font-size: 0.82rem; color: var(--muted); margin-top: 10px; text-align: center; }
+    .kf-boxed-note { background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; border-radius: 12px; padding: 12px 14px; font-size: 0.88rem; line-height: 1.5; margin: 12px 0; }
+    .kf-boxed-note a { color: #9a3412; font-weight: 700; word-break: break-all; }
     .workshop-card p { font-size: 0.92rem; opacity: 0.92; margin-bottom: 14px; }
     .ministry-contact-bar {
       margin-top: 16px;
@@ -935,7 +942,7 @@
         </div>
       </div>
 
-      <button class="btn btn-accent" id="btn-download-card" onclick="downloadPocketCardPNG()">Download Pocket Card (PNG)</button>
+      <button class="btn btn-accent" id="btn-download-card" onclick="downloadPocketCardPNG()">Save Pocket Card (JPG)</button>
       <button class="btn btn-outline" id="btn-print-pocket" onclick="printPocketCard()" style="margin-top:8px;">Print Pocket Card</button>
       <canvas id="pocket-canvas" width="900" height="1260" class="hidden"></canvas>
       <div class="png-preview-wrap hidden" id="png-preview-wrap">
@@ -969,7 +976,8 @@
       <div class="funnel-box">
         <h4 id="funnel-2-title">Pastoral & Church Alignment</h4>
         <p id="funnel-2-desc">Want to map your whole team or congregation using the 4 Pillars and eliminate volunteer burnout?</p>
-        <a href="mailto:SantoshSarah09@gmail.com?subject=Kingdom%20Fit%20-%20Church%20Workshop%20%26%20Ministry%20Inquiry" class="btn" id="funnel-2-cta">Connect with Dr. Santosh Sharma →</a>
+        <button type="button" class="btn" id="funnel-2-cta" onclick="openRequest('coaching')">Connect with Dr. Santosh Sharma →</button>
+        <div class="kf-request" id="kf-request-coaching"></div>
       </div>
     </div>
 
@@ -978,7 +986,8 @@
       <p id="ws-desc">
         Seeing how individuals are wired is Step 1. Aligning your whole congregation is Step 2. Dr. Santosh Sharma partners with local churches for half-day <strong>"Right People, Right Places" Ministry Alignment Workshops</strong> (available in English, Nepali, and Hindi), plus weekly leadership training through <em>Monday Night Leadership</em>, live on Facebook, YouTube, and TikTok.
       </p>
-      <a href="mailto:SantoshSarah09@gmail.com?subject=Right%20People%2C%20Right%20Places%20Workshop%20Request" class="btn btn-accent" id="ws-cta">Request a Church Workshop →</a>
+      <button type="button" class="btn btn-accent" id="ws-cta" onclick="openRequest('workshop')">Request a Church Workshop →</button>
+      <div class="kf-request" id="kf-request-workshop"></div>
     </div>
 
     <div class="ministry-contact-bar no-print">
@@ -1113,7 +1122,7 @@ const UI = {
     pcTopLanes: "Top Ministry Lanes",
     pcWeek1: "Week 1 Action Step",
     pcFooter: "eternalwordministry.com/kingdom-fit • SantoshSarah09@gmail.com • (605) 323-5933",
-    btnDownloadCard: "Download Pocket Card (PNG)",
+    btnDownloadCard: "Save Pocket Card (JPG)",
     btnWhatsapp: "Share Blueprint with My Pastor (WhatsApp)",
     btnViber: "Share via Viber",
     btnSms: "Share via Text / SMS",
@@ -1185,6 +1194,10 @@ const UI = {
     wsTitle: "Want to Align Your Entire Church Team?",
     wsDescHtml: 'Seeing how individuals are wired is Step 1. Aligning your whole congregation is Step 2. Dr. Santosh Sharma partners with local churches for half-day <strong>"Right People, Right Places" Ministry Alignment Workshops</strong> (available in English, Nepali, and Hindi), plus weekly leadership training through <em>Monday Night Leadership</em>, live on Facebook, YouTube, and TikTok.',
     wsCta: "Request a Church Workshop →",
+    reqTitleWorkshop: "Request a church workshop",
+    reqTitleCoaching: "Connect with Dr. Santosh Sharma",
+    reqChurchPh: "Your church name, city, and best dates or times",
+    boxedNote: "This website limits downloads, printing and sharing inside the box. If nothing happens, open Kingdom Fit full screen and finish there:",
     shareHeader: "*Kingdom Fit — Ministry & Leadership Blueprint*",
     shareName: "Name",
     shareDefaultMember: "A Church Member",
@@ -1247,7 +1260,7 @@ const UI = {
     pcTopLanes: "प्रमुख सेवकाइ क्षेत्रहरू",
     pcWeek1: "हप्ता १ को कदम",
     pcFooter: "eternalwordministry.com/kingdom-fit • SantoshSarah09@gmail.com • (605) 323-5933",
-    btnDownloadCard: "पकेट कार्ड डाउनलोड गर्नुहोस् (PNG)",
+    btnDownloadCard: "पकेट कार्ड सेभ गर्नुहोस् (JPG)",
     btnWhatsapp: "मेरो पास्टरलाई पठाउनुहोस् (WhatsApp)",
     btnViber: "Viber मार्फत पठाउनुहोस्",
     btnSms: "SMS / सन्देशमार्फत पठाउनुहोस्",
@@ -1319,6 +1332,10 @@ const UI = {
     wsTitle: "के तपाईं आफ्नो सम्पूर्ण मण्डली टोलीलाई एकताबद्ध गर्न चाहनुहुन्छ?",
     wsDescHtml: 'व्यक्तिहरू कसरी बनाइएका छन् भनी देख्नु पहिलो चरण हो। सम्पूर्ण मण्डलीलाई एक दिशामा ल्याउनु दोस्रो चरण हो। डा. सन्तोष शर्माले स्थानीय मण्डलीहरूका लागि आधा-दिने <strong>"सही व्यक्ति, सही स्थान" नेतृत्व कार्यशाला</strong> (अङ्ग्रेजी, नेपाली र हिन्दीमा) सञ्चालन गर्नुहुन्छ। साथै हरेक सोमबार राति Facebook, YouTube र TikTok मा प्रत्यक्ष <em>Monday Night Leadership</em> मार्फत अगुवाइ प्रशिक्षण पनि दिनुहुन्छ।',
     wsCta: "मण्डली कार्यशालाको लागि अनुरोध गर्नुहोस् →",
+    reqTitleWorkshop: "मण्डली कार्यशालाको लागि अनुरोध",
+    reqTitleCoaching: "डा. सन्तोष शर्मासँग सम्पर्क",
+    reqChurchPh: "तपाईंको मण्डलीको नाम, सहर, र मिल्ने मिति वा समय",
+    boxedNote: "यो वेबसाइटले बाकसभित्र डाउनलोड, प्रिन्ट र सेयर गर्न दिँदैन। केही भएन भने Kingdom Fit पूरा स्क्रिनमा खोलेर त्यहीँ पूरा गर्नुहोस्:",
     shareHeader: "*किङ्गडम फिट (Kingdom Fit) — सेवकाइ र नेतृत्व सारांश*",
     shareName: "नाम",
     shareDefaultMember: "मण्डलीको सदस्य",
@@ -1381,7 +1398,7 @@ const UI = {
     pcTopLanes: "प्रमुख सेवकाई क्षेत्र",
     pcWeek1: "सप्ताह 1 का कदम",
     pcFooter: "eternalwordministry.com/kingdom-fit • SantoshSarah09@gmail.com • (605) 323-5933",
-    btnDownloadCard: "पॉकेट कार्ड डाउनलोड करें (PNG)",
+    btnDownloadCard: "पॉकेट कार्ड सेव करें (JPG)",
     btnWhatsapp: "अपने पास्टर को भेजें (WhatsApp)",
     btnViber: "Viber पर भेजें",
     btnSms: "SMS / संदेश द्वारा भेजें",
@@ -1453,6 +1470,10 @@ const UI = {
     wsTitle: "क्या आप अपनी पूरी कलीसिया टीम को एक दिशा में लाना चाहते हैं?",
     wsDescHtml: 'व्यक्तियों की बनावट को समझना पहला कदम है। पूरी कलीसिया को एक दिशा में लाना दूसरा कदम है। डॉ. संतोष शर्मा स्थानीय कलीसियाओं के लिए आधे दिन की <strong>"सही लोग, सही स्थान" नेतृत्व कार्यशालाएं</strong> (अंग्रेजी, नेपाली और हिंदी में) आयोजित करते हैं। साथ ही हर सोमवार रात Facebook, YouTube और TikTok पर लाइव <em>Monday Night Leadership</em> के माध्यम से नेतृत्व प्रशिक्षण भी देते हैं।',
     wsCta: "कलीसिया कार्यशाला के लिए अनुरोध करें →",
+    reqTitleWorkshop: "कलीसिया कार्यशाला के लिए अनुरोध",
+    reqTitleCoaching: "डॉ. संतोष शर्मा से जुड़ें",
+    reqChurchPh: "आपकी कलीसिया का नाम, शहर, और सुविधाजनक तारीख़ या समय",
+    boxedNote: "यह वेबसाइट बॉक्स के अंदर डाउनलोड, प्रिंट और शेयर करने नहीं देती। अगर कुछ नहीं होता है, तो Kingdom Fit को पूरी स्क्रीन में खोलें और वहीं पूरा करें:",
     shareHeader: "*किंगडम फिट (Kingdom Fit) — सेवकाई और नेतृत्व सारांश*",
     shareName: "नाम",
     shareDefaultMember: "कलीसिया का सदस्य",
@@ -1907,6 +1928,7 @@ function setLang(lang) {
   document.getElementById('ws-title').textContent = t.wsTitle;
   document.getElementById('ws-desc').innerHTML = t.wsDescHtml;
   document.getElementById('ws-cta').textContent = t.wsCta;
+  ['workshop', 'coaching'].forEach(k => { const b = document.getElementById('kf-request-' + k); if (b) b.innerHTML = ''; });
 
   if (!document.getElementById('screen-quiz').classList.contains('hidden')) renderQuestion();
   if (!document.getElementById('screen-result').classList.contains('hidden')) renderResult();
@@ -2245,15 +2267,15 @@ async function downloadPocketCardPNG() {
   let canvas = drawCard(logoReady);
   let dataUrl;
   try {
-    dataUrl = canvas.toDataURL('image/png');
+    dataUrl = canvas.toDataURL('image/jpeg', 0.92);
   } catch (err) {
     // Logo blocked the export (e.g. opened from a local file) — redraw without it.
     canvas = drawCard(false);
-    dataUrl = canvas.toDataURL('image/png');
+    dataUrl = canvas.toDataURL('image/jpeg', 0.92);
   }
 
   const safeName = (userName || 'kingdom-fit').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'member';
-  const fileName = `kingdom-fit-pocket-card-${safeName}.png`;
+  const fileName = `kingdom-fit-pocket-card-${safeName}.jpg`;
 
   // Always show the finished image so phone users (iPhone / in-app browsers / iframes)
   // can press and hold to save it if the automatic download is blocked.
@@ -2274,7 +2296,9 @@ async function downloadPocketCardPNG() {
     document.body.removeChild(link);
   } catch (err) { /* preview image above is the fallback */ }
 
+  if (isInIframe()) showBoxedNote('png-preview-wrap');
   setTimeout(notifyParentHeight, 60);
+  setTimeout(() => { try { previewWrap.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 120);
 }
 
 // Colors and simple line icons for each pillar (results report look).
@@ -2429,13 +2453,13 @@ function renderGoDeeper() {
     <div class="gd-card gd-pdf">
       <h4>${escHtml(t.gdPdfTitle)}</h4>
       <p>${escHtml(t.gdPdfDesc)}</p>
-      <a class="btn btn-accent" id="gd-pdf-btn" href="${GUIDE_PDF[primary]}" target="_blank" rel="noopener" download>${escHtml(t.gdPdfBtn(pName))}</a>
+      <a class="btn btn-accent" id="gd-pdf-btn" href="${GUIDE_PDF[primary]}" target="_blank" rel="noopener" onclick="if (isInIframe()) showBoxedNote('gd-pdf-btn')">${escHtml(t.gdPdfBtn(pName))}</a>
       <ul class="gd-links">
         <li><strong>${escHtml(t.gdMore)}:</strong></li>
-        <li><a href="${GUIDE_PDF[secondary]}" target="_blank" rel="noopener" download>${escHtml(t.gdSecondary(sName))}</a></li>
-        <li><a href="${GUIDE_PDF.journal}" target="_blank" rel="noopener" download>${escHtml(t.gdJournal)}</a></li>
-        <li><a href="${GUIDE_PDF.pastor}" target="_blank" rel="noopener" download>${escHtml(t.gdPastor)}</a></li>
-        <li><a href="${GUIDE_PDF.next}" target="_blank" rel="noopener" download>${escHtml(t.gdNext)}</a></li>
+        <li><a href="${GUIDE_PDF[secondary]}" target="_blank" rel="noopener">${escHtml(t.gdSecondary(sName))}</a></li>
+        <li><a href="${GUIDE_PDF.journal}" target="_blank" rel="noopener">${escHtml(t.gdJournal)}</a></li>
+        <li><a href="${GUIDE_PDF.pastor}" target="_blank" rel="noopener">${escHtml(t.gdPastor)}</a></li>
+        <li><a href="${GUIDE_PDF.next}" target="_blank" rel="noopener">${escHtml(t.gdNext)}</a></li>
       </ul>
     </div>
     <div class="gd-card">
@@ -2727,16 +2751,19 @@ function openExternal(url, newTab) {
 }
 
 function shareWhatsApp() {
+  if (isInIframe()) showBoxedNote('btn-whatsapp');
   const text = encodeURIComponent(buildShareText());
   openExternal(`https://wa.me/?text=${text}`, true);
 }
 
 function shareViber() {
+  if (isInIframe()) showBoxedNote('btn-whatsapp');
   const text = encodeURIComponent(buildShareText());
   openExternal(`viber://forward?text=${text}`, false);
 }
 
 function shareSMS() {
+  if (isInIframe()) showBoxedNote('btn-whatsapp');
   const text = encodeURIComponent(buildShareText());
   const url = isIOS() ? `sms:&body=${text}` : `sms:?body=${text}`;
   openExternal(url, false);
@@ -2744,6 +2771,7 @@ function shareSMS() {
 
 function printBlueprint() {
   document.body.classList.remove('print-pocket-mode');
+  if (isInIframe()) showBoxedNote('btn-print');
   window.print();
 }
 
@@ -2819,6 +2847,7 @@ function buildPrintPocket() {
 }
 
 function printPocketCard() {
+  if (isInIframe()) showBoxedNote('btn-print-pocket');
   buildPrintPocket();
   document.body.classList.add('print-pocket-mode');
   const done = () => {
@@ -2891,6 +2920,91 @@ function showToast(message) {
   el.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+// ---- Workshop / coaching request (in-page form; works inside the website box too) ----
+const REQ_KIND = {
+  workshop: { opt: 'gdOptWorkshop', title: 'reqTitleWorkshop', interest: 'Church workshop' },
+  coaching: { opt: 'gdOptCoaching', title: 'reqTitleCoaching', interest: 'Coaching call' }
+};
+function openRequest(kind) {
+  const box = document.getElementById('kf-request-' + kind);
+  if (!box) return;
+  if (box.innerHTML.trim()) { box.innerHTML = ''; notifyParentHeight(); return; }
+  const t = UI[currentLang];
+  const k = REQ_KIND[kind];
+  const start = getContactDetails();
+  const email = start.email || resultsSentTo || '';
+  box.innerHTML = `
+    <h4>${escHtml(t[k.title])}</h4>
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px;">${escHtml(t[k.opt])}</p>
+    <div class="input-group"><label for="req-email-${kind}">${escHtml(t.lblEmail)}</label><input type="email" id="req-email-${kind}" inputmode="email" autocomplete="email" placeholder="${escHtml(t.phEmail)}" value="${escHtml(email)}" /></div>
+    <div class="input-group"><label for="req-phone-${kind}">${escHtml(t.lblPhone)}</label><input type="tel" id="req-phone-${kind}" inputmode="tel" autocomplete="tel" placeholder="${escHtml(t.phPhone)}" value="${escHtml(start.phone)}" /></div>
+    <textarea id="req-msg-${kind}" maxlength="600" placeholder="${escHtml(kind === 'workshop' ? t.reqChurchPh : t.gdMsgPh)}"></textarea>
+    <button type="button" class="btn btn-accent" onclick="submitRequest('${kind}')">${escHtml(t.gdSubmit)}</button>
+    <div class="kf-req-contact">SantoshSarah09@gmail.com • WhatsApp (605) 323-5933</div>`;
+  notifyParentHeight();
+  setTimeout(() => {
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    const f = document.getElementById('req-email-' + kind);
+    if (f && !f.value) f.focus({ preventScroll: true });
+  }, 60);
+}
+function submitRequest(kind) {
+  const t = UI[currentLang];
+  const k = REQ_KIND[kind];
+  const emailEl = document.getElementById('req-email-' + kind);
+  const email = (emailEl.value || '').trim().slice(0, 120);
+  const phone = (document.getElementById('req-phone-' + kind).value || '').replace(/[^0-9+\-\s()]/g, '').trim().slice(0, 30);
+  const msg = (document.getElementById('req-msg-' + kind).value || '').trim().slice(0, 600);
+  emailEl.classList.remove('input-error');
+  if (!email && !phone) { showToast(t.gdNeedContact); emailEl.focus(); return; }
+  if (email && !isValidEmail(email)) { emailEl.classList.add('input-error'); emailEl.focus(); showToast(t.emailInvalid); return; }
+  const { primary, secondary } = calculateScores();
+  if (!submissionId) submissionId = newSubmissionId();
+  const payload = {
+    type: 'interest',
+    id: submissionId,
+    name: document.getElementById('user-name').value.trim() || 'Anonymous',
+    church: document.getElementById('church-name').value.trim(),
+    lang: currentLang,
+    primary: primary,
+    secondary: secondary,
+    email: email,
+    phone: phone,
+    consent: 'No',
+    interests: k.interest,
+    message: msg
+  };
+  if (TRACKING_WEBHOOK_URL && TRACKING_WEBHOOK_URL.indexOf('https://script.google.com/') === 0) {
+    try {
+      fetch(TRACKING_WEBHOOK_URL, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    } catch (err) {}
+  }
+  document.getElementById('kf-request-' + kind).innerHTML = `<div class="gd-thanks">${escHtml(t.gdThanks)}</div>`;
+  showToast(t.gdThanks);
+  notifyParentHeight();
+}
+
+// When the tool sits inside a website box (iframe), the site may block downloads,
+// printing and share pop-ups. Show a short note with the full-screen address.
+const KF_FULL_URL = 'https://santoshsarah09-hub.github.io/kingdom-fit/';
+function showBoxedNote(afterId) {
+  const anchor = document.getElementById(afterId);
+  if (!anchor) return;
+  const old = document.getElementById('kf-boxed-note');
+  if (old) old.remove();
+  const note = document.createElement('div');
+  note.id = 'kf-boxed-note';
+  note.className = 'kf-boxed-note no-print';
+  note.innerHTML = `${escHtml(UI[currentLang].boxedNote)} <a href="${KF_FULL_URL}" target="_blank" rel="noopener">${KF_FULL_URL.replace('https://', '')}</a>`;
+  const host = anchor.closest('.share-grid') || anchor;
+  host.parentNode.insertBefore(note, host.nextSibling);
+  notifyParentHeight();
 }
 
 // ---- iframe helpers (GoDaddy embed) ----

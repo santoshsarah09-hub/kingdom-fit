@@ -1039,12 +1039,23 @@ const GUIDE_PDF = {
   pastor: 'guides/Kingdom-Fit-Talking-With-Your-Pastor.pdf',
   next: 'guides/Kingdom-Fit-Next-Steps-and-Resources.pdf'
 };
-const BOOK_FOR = {
-  Builder: { title: 'Spiritual Fitness', url: 'https://a.co/d/0bbRFmQF' },
-  Shepherd: { title: 'Your New Address', url: 'https://a.co/d/00OJo70e' },
-  Mobilizer: { title: 'Spiritual Fitness', url: 'https://a.co/d/0bbRFmQF' },
-  Communicator: { title: 'Sermon Series Impact', url: 'https://a.co/d/07ToyWQL' }
+// Dr. Sharma's books. Mobilizers get Biblical Leadership (if its link is ever emptied, they get Spiritual Fitness).
+const BOOKS = {
+  spiritualFitness: { title: 'Spiritual Fitness', url: 'https://a.co/d/0bbRFmQF' },
+  yourNewAddress: { title: 'Your New Address', url: 'https://a.co/d/00OJo70e' },
+  sermonSeriesImpact: { title: 'Sermon Series Impact', url: 'https://a.co/d/07ToyWQL' },
+  biblicalLeadership: { title: 'Biblical Leadership', url: 'https://link.amazon/B0cIow9tG' }
 };
+const BOOK_FOR = {
+  Builder: BOOKS.spiritualFitness,
+  Shepherd: BOOKS.yourNewAddress,
+  Mobilizer: BOOKS.biblicalLeadership.url ? BOOKS.biblicalLeadership : BOOKS.spiritualFitness,
+  Communicator: BOOKS.sermonSeriesImpact
+};
+// Coaching call link. Leave empty to use WhatsApp with a ready-made message.
+// To use a booking page instead (for example a Google Calendar booking page), paste its link here.
+const COACH_BOOKING_URL = '';
+const MINISTRY_WA = '16053235933';
 const GD_OPTIONS = [
   ['emails', 'gdOptEmails', '30-day emails'],
   ['coaching', 'gdOptCoaching', 'Coaching call'],
@@ -1192,6 +1203,13 @@ const UI = {
     gdThanks: "Thank you! Your request was sent. We will be in touch soon. God bless you.",
     gdWhatsApp: "Or message Dr. Sharma on WhatsApp →",
     gdWaText: (p) => `Hi Dr. Sharma, I just finished Kingdom Fit. My result is ${p}. I'd like to learn more about my next steps.`,
+    gdMoreBooks: "More books by Dr. Santosh Sharma:",
+    gdCoachTitle: "Talk it through with Dr. Sharma",
+    gdCoachDesc: "Dr. Santosh Sharma is a Maxwell Certified Coach. Book a short one-on-one coaching call to talk through your results and your next step.",
+    gdCoachBtn: "Book a coaching call →",
+    gdCoachWa: (p) => `Hi Dr. Sharma, I took Kingdom Fit (my result: ${p}). I'd like to book a coaching call.`,
+    gdLeadTitle: "For pastors and team leaders",
+    gdLeadDesc: "You are exploring Kingdom Fit for your church or team. Dr. Sharma leads half-day \"Right People, Right Places\" workshops that help your whole team see where each person fits, in English, Nepali or Hindi.",
     gdBookWhy: { Builder: "to keep your soul healthy while your hands stay busy.", Shepherd: "to rest in who you are in Christ, not in how much you carry for others.", Mobilizer: "to build the inner strength a leader needs to bring others along.", Communicator: "to plan teaching that moves people from hearing to doing." },
     wsTitle: "Want to Align Your Entire Church Team?",
     wsDescHtml: 'Seeing how individuals are wired is Step 1. Aligning your whole congregation is Step 2. Dr. Santosh Sharma partners with local churches for half-day <strong>"Right People, Right Places" Ministry Alignment Workshops</strong> (available in English, Nepali, and Hindi), plus weekly leadership training through <em>Monday Night Leadership</em>, live on Facebook, YouTube, and TikTok.',
@@ -1332,6 +1350,13 @@ const UI = {
     gdThanks: "धन्यवाद! तपाईंको अनुरोध पठाइयो। हामी चाँडै सम्पर्क गर्नेछौँ। परमेश्वरले तपाईंलाई आशिष् दिनुहोस्।",
     gdWhatsApp: "वा डा. शर्मालाई WhatsApp मा सन्देश पठाउनुहोस् →",
     gdWaText: (p) => `नमस्ते डा. शर्मा, मैले भर्खरै Kingdom Fit पूरा गरेँ। मेरो नतिजा ${p} हो। म मेरा अबका कदमहरूबारे थप जान्न चाहन्छु।`,
+    gdMoreBooks: "डा. सन्तोष शर्माका अन्य पुस्तकहरू (अङ्ग्रेजीमा):",
+    gdCoachTitle: "डा. शर्मासँग कुराकानी गर्नुहोस्",
+    gdCoachDesc: "डा. सन्तोष शर्मा Maxwell Certified Coach हुनुहुन्छ। आफ्नो नतिजा र अर्को कदमबारे कुरा गर्न उहाँसँग छोटो व्यक्तिगत कोचिङ कल बुक गर्नुहोस्।",
+    gdCoachBtn: "कोचिङ कल बुक गर्नुहोस् →",
+    gdCoachWa: (p) => `नमस्ते डा. शर्मा, मैले Kingdom Fit पूरा गरेँ (मेरो नतिजा: ${p})। म एउटा कोचिङ कल बुक गर्न चाहन्छु।`,
+    gdLeadTitle: "पास्टर र टोली अगुवाहरूका लागि",
+    gdLeadDesc: "तपाईं आफ्नो मण्डली वा टोलीका लागि Kingdom Fit हेर्दै हुनुहुन्छ। डा. शर्माले आधा दिनको \"Right People, Right Places\" कार्यशाला चलाउनुहुन्छ, जसले तपाईंको पूरै टोलीलाई हरेक व्यक्ति कहाँ सुहाउँछ भनी देख्न मद्दत गर्छ। यो अङ्ग्रेजी, नेपाली वा हिन्दीमा उपलब्ध छ।",
     gdBookWhy: { Builder: "हात व्यस्त हुँदा पनि आफ्नो आत्मालाई स्वस्थ राख्न।", Shepherd: "अरूका लागि कति बोक्नुहुन्छ भन्नेमा होइन, ख्रीष्टमा तपाईं को हुनुहुन्छ भन्नेमा विश्राम पाउन।", Mobilizer: "अरूलाई साथमा लिएर अघि बढ्न अगुवालाई चाहिने भित्री बल निर्माण गर्न।", Communicator: "मानिसहरूलाई सुन्नेबाट गर्नेसम्म पुर्‍याउने शिक्षाको योजना बनाउन।" },
     wsTitle: "के तपाईं आफ्नो सम्पूर्ण मण्डली टोलीलाई एकताबद्ध गर्न चाहनुहुन्छ?",
     wsDescHtml: 'व्यक्तिहरू कसरी बनाइएका छन् भनी देख्नु पहिलो चरण हो। सम्पूर्ण मण्डलीलाई एक दिशामा ल्याउनु दोस्रो चरण हो। डा. सन्तोष शर्माले स्थानीय मण्डलीहरूका लागि आधा-दिने <strong>"सही व्यक्ति, सही स्थान" नेतृत्व कार्यशाला</strong> (अङ्ग्रेजी, नेपाली र हिन्दीमा) सञ्चालन गर्नुहुन्छ। साथै हरेक सोमबार राति Facebook, YouTube र TikTok मा प्रत्यक्ष <em>Monday Night Leadership</em> मार्फत अगुवाइ प्रशिक्षण पनि दिनुहुन्छ।',
@@ -1472,6 +1497,13 @@ const UI = {
     gdThanks: "धन्यवाद! आपका अनुरोध भेज दिया गया है। हम जल्द ही संपर्क करेंगे। परमेश्वर आपको आशीष दे।",
     gdWhatsApp: "या डॉ. शर्मा को WhatsApp पर संदेश भेजें →",
     gdWaText: (p) => `नमस्ते डॉ. शर्मा, मैंने अभी Kingdom Fit पूरा किया है। मेरा परिणाम ${p} है। मैं अपने अगले कदमों के बारे में और जानना चाहता/चाहती हूँ।`,
+    gdMoreBooks: "डॉ. संतोष शर्मा की अन्य पुस्तकें (अंग्रेज़ी में):",
+    gdCoachTitle: "डॉ. शर्मा से बात करें",
+    gdCoachDesc: "डॉ. संतोष शर्मा Maxwell Certified Coach हैं। अपने परिणाम और अगले कदम पर बात करने के लिए उनके साथ एक छोटी व्यक्तिगत कोचिंग कॉल बुक करें।",
+    gdCoachBtn: "कोचिंग कॉल बुक करें →",
+    gdCoachWa: (p) => `नमस्ते डॉ. शर्मा, मैंने Kingdom Fit पूरा किया (मेरा परिणाम: ${p})। मुझे एक कोचिंग कॉल बुक करनी है।`,
+    gdLeadTitle: "पास्टरों और टीम अगुवों के लिए",
+    gdLeadDesc: "आप अपनी कलीसिया या टीम के लिए Kingdom Fit देख रहे हैं। डॉ. शर्मा आधे दिन की \"Right People, Right Places\" कार्यशाला चलाते हैं, जो आपकी पूरी टीम को यह देखने में मदद करती है कि हर व्यक्ति कहाँ सही बैठता है। यह अंग्रेज़ी, नेपाली या हिंदी में उपलब्ध है।",
     gdBookWhy: { Builder: "ताकि आपके हाथ व्यस्त रहते हुए भी आपकी आत्मा स्वस्थ रहे।", Shepherd: "ताकि आप इस बात में विश्राम पाएँ कि मसीह में आप कौन हैं, न कि इसमें कि आप दूसरों के लिए कितना बोझ उठाते हैं।", Mobilizer: "ताकि आप वह भीतरी ताकत बना सकें जिसकी एक अगुवे को दूसरों को साथ लेकर चलने के लिए ज़रूरत होती है।", Communicator: "ताकि आप ऐसी शिक्षा की योजना बना सकें जो लोगों को सुनने से करने तक ले जाए।" },
     wsTitle: "क्या आप अपनी पूरी कलीसिया टीम को एक दिशा में लाना चाहते हैं?",
     wsDescHtml: 'व्यक्तियों की बनावट को समझना पहला कदम है। पूरी कलीसिया को एक दिशा में लाना दूसरा कदम है। डॉ. संतोष शर्मा स्थानीय कलीसियाओं के लिए आधे दिन की <strong>"सही लोग, सही स्थान" नेतृत्व कार्यशालाएं</strong> (अंग्रेजी, नेपाली और हिंदी में) आयोजित करते हैं। साथ ही हर सोमवार रात Facebook, YouTube और TikTok पर लाइव <em>Monday Night Leadership</em> के माध्यम से नेतृत्व प्रशिक्षण भी देते हैं।',
@@ -2087,6 +2119,7 @@ function logCompletionToSheet() {
     name: userName,
     church: churchName,
     goal: goalText,
+    goalKey: goalPick ? goalPick.getAttribute('data-goal') : '',
     lang: currentLang,
     primary: primary,
     secondary: secondary,
@@ -2448,6 +2481,21 @@ function renderGoDeeper() {
   const start = getContactDetails();
   const st = gdState || { email: start.email, phone: start.phone, msg: '', opts: start.consent && start.email ? ['emails'] : [] };
   const waUrl = 'https://wa.me/16053235933?text=' + encodeURIComponent(t.gdWaText(pName));
+  const coachUrl = COACH_BOOKING_URL || ('https://wa.me/' + MINISTRY_WA + '?text=' + encodeURIComponent(t.gdCoachWa(pName)));
+  const goalPickGd = document.querySelector('#user-goal .goal-chip[aria-pressed="true"]');
+  const isLeader = !!(goalPickGd && goalPickGd.getAttribute('data-goal') === 'pastor');
+  const otherBooks = Object.keys(BOOKS).map(k => BOOKS[k]).filter(b => b.url && b.title !== book.title);
+  const moreBooks = otherBooks.length ? `<p class="gd-more-books" style="margin-top:10px;font-size:0.88rem;"><strong>${escHtml(t.gdMoreBooks)}</strong> ${otherBooks.map(b => `<a href="${b.url}" target="_blank" rel="noopener"><em>${escHtml(b.title)}</em></a>`).join(' • ')}</p>` : '';
+  const leadCard = isLeader ? `<div class="gd-card" id="gd-lead-card" style="border:2px solid var(--accent, #d97706);">
+      <h4>${escHtml(t.gdLeadTitle)}</h4>
+      <p>${escHtml(t.gdLeadDesc)}</p>
+      <button type="button" class="btn btn-accent" id="gd-lead-btn" onclick="openRequest('workshop')">${escHtml(t.wsCta)}</button>
+    </div>` : '';
+  const coachCard = `<div class="gd-card" id="gd-coach-card">
+      <h4>${escHtml(t.gdCoachTitle)}</h4>
+      <p>${escHtml(t.gdCoachDesc)}</p>
+      <a class="btn btn-accent" id="gd-coach-btn" href="${coachUrl}" target="_blank" rel="noopener">${escHtml(t.gdCoachBtn)}</a>
+    </div>`;
   renderPrintNext(primary);
 
   const opts = GD_OPTIONS.map(o =>
@@ -2477,6 +2525,8 @@ function renderGoDeeper() {
         <li><a href="${GUIDE_PDF.next}" target="_blank" rel="noopener">${escHtml(t.gdNext)}</a></li>
       </ul>
     </div>
+    ${leadCard}
+    ${coachCard}
     <div class="gd-card">
       <h4>${escHtml(t.gdBookTitle)}</h4>
       <div class="gd-book">
@@ -2487,6 +2537,7 @@ function renderGoDeeper() {
         </div>
       </div>
       <a class="btn btn-outline" id="gd-book-btn" href="${book.url}" target="_blank" rel="noopener">${escHtml(t.gdBookBtn)}</a>
+      ${moreBooks}
     </div>
     <div class="gd-card" id="gd-form-card">
       <h4>${escHtml(t.gdFormTitle)}</h4>

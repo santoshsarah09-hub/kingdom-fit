@@ -65,6 +65,56 @@ const LINKS = {
   app: 'https://eternalwordministry.com/kingdom-fit'
 };
 
+// Dr. Sharma's books. Mobilizers get Biblical Leadership (if its link is ever emptied, they get Spiritual Fitness).
+const BOOKS = {
+  spiritualFitness: { title: 'Spiritual Fitness', url: 'https://a.co/d/0bbRFmQF' },
+  yourNewAddress: { title: 'Your New Address', url: 'https://a.co/d/00OJo70e' },
+  sermonSeriesImpact: { title: 'Sermon Series Impact', url: 'https://a.co/d/07ToyWQL' },
+  biblicalLeadership: { title: 'Biblical Leadership', url: 'https://link.amazon/B0cIow9tG' }
+};
+function bookFor(pillar) {
+  if (pillar === 'Shepherd') return BOOKS.yourNewAddress;
+  if (pillar === 'Communicator') return BOOKS.sermonSeriesImpact;
+  if (pillar === 'Mobilizer' && BOOKS.biblicalLeadership.url) return BOOKS.biblicalLeadership;
+  return BOOKS.spiritualFitness;
+}
+// Why each pillar's book fits (same words as the app).
+const BOOK_WHY = {
+  en: { Builder: 'to keep your soul healthy while your hands stay busy.', Shepherd: 'to rest in who you are in Christ, not in how much you carry for others.', Mobilizer: 'to build the inner strength a leader needs to bring others along.', Communicator: 'to plan teaching that moves people from hearing to doing.' },
+  ne: { Builder: 'हात व्यस्त हुँदा पनि आफ्नो आत्मालाई स्वस्थ राख्न।', Shepherd: 'अरूका लागि कति बोक्नुहुन्छ भन्नेमा होइन, ख्रीष्टमा तपाईं को हुनुहुन्छ भन्नेमा विश्राम पाउन।', Mobilizer: 'अरूलाई साथमा लिएर अघि बढ्न अगुवालाई चाहिने भित्री बल निर्माण गर्न।', Communicator: 'मानिसहरूलाई सुन्नेबाट गर्नेसम्म पुर्‍याउने शिक्षाको योजना बनाउन।' },
+  hi: { Builder: 'ताकि आपके हाथ व्यस्त रहते हुए भी आपकी आत्मा स्वस्थ रहे।', Shepherd: 'ताकि आप इस बात में विश्राम पाएँ कि मसीह में आप कौन हैं, न कि इसमें कि आप दूसरों के लिए कितना बोझ उठाते हैं।', Mobilizer: 'ताकि आप वह भीतरी ताकत बना सकें जिसकी एक अगुवे को दूसरों को साथ लेकर चलने के लिए ज़रूरत होती है।', Communicator: 'ताकि आप ऐसी शिक्षा की योजना बना सकें जो लोगों को सुनने से करने तक ले जाए।' }
+};
+
+// Coaching call link. Leave empty to use WhatsApp with a ready-made message.
+// To use a booking page instead (for example a Google Calendar booking page), paste its link here.
+const COACH_BOOKING_URL = '';
+const MINISTRY_WA = '16053235933';
+function coachLink(lang, pillarName) {
+  if (COACH_BOOKING_URL) return COACH_BOOKING_URL;
+  const msg = {
+    en: 'Hi Dr. Sharma, I took Kingdom Fit (my result: ' + pillarName + '). I\'d like to book a coaching call.',
+    ne: 'नमस्ते डा. शर्मा, मैले Kingdom Fit पूरा गरेँ (मेरो नतिजा: ' + pillarName + ')। म एउटा कोचिङ कल बुक गर्न चाहन्छु।',
+    hi: 'नमस्ते डॉ. शर्मा, मैंने Kingdom Fit पूरा किया (मेरा परिणाम: ' + pillarName + ')। मुझे एक कोचिंग कॉल बुक करनी है।'
+  }[lang] || '';
+  return 'https://wa.me/' + MINISTRY_WA + '?text=' + encodeURIComponent(msg);
+}
+function workshopLink(lang) {
+  const msg = {
+    en: 'Hi Dr. Sharma, I took Kingdom Fit and I\'d like to talk about a Right People, Right Places workshop for our church.',
+    ne: 'नमस्ते डा. शर्मा, मैले Kingdom Fit पूरा गरेँ। हाम्रो मण्डलीका लागि Right People, Right Places कार्यशालाबारे कुरा गर्न चाहन्छु।',
+    hi: 'नमस्ते डॉ. शर्मा, मैंने Kingdom Fit पूरा किया। मैं हमारी कलीसिया के लिए Right People, Right Places कार्यशाला के बारे में बात करना चाहता/चाहती हूँ।'
+  }[lang] || '';
+  return 'https://wa.me/' + MINISTRY_WA + '?text=' + encodeURIComponent(msg);
+}
+
+// The goal choice "Exploring this tool for my congregation / team" (any language) marks a pastor or team leader.
+const LEADER_GOALS = ['Exploring this tool for my congregation / team', 'मण्डली वा टोलीको लागि यो उपकरण बुझ्न', 'अपनी कलीसिया या टीम के लिए इस टूल को देखना'];
+function isLeaderGoal(goal, goalKey) {
+  if (goalKey === 'pastor') return true;
+  const g = String(goal || '').trim();
+  return LEADER_GOALS.indexOf(g) >= 0;
+}
+
 // Pillar names, 30-day steps and growth shift, copied from the Kingdom Fit app.
 const KF = {
  "Builder": {
@@ -213,31 +263,38 @@ const T = {
     stepLabel: 'Your step this week:',
     unsub: 'Don’t want these emails? <a href="{url}">Unsubscribe here</a>.',
     mnl: 'Join <b>Monday Night Leadership</b>, live every Monday night on <a href="' + LINKS.facebook + '">Facebook</a>, <a href="' + LINKS.youtube + '">YouTube</a> and TikTok Live.',
+    coach: '<b>Want help with your next step?</b> I am a Maxwell Certified Coach, and I would be glad to talk through your results with you on a short one-on-one call. <a href="{coachUrl}">Book a coaching call</a>, or just reply to this email.',
+    workshop: '<b>For your church or team:</b> You said you are exploring Kingdom Fit for your congregation or team. I lead half-day <b>Right People, Right Places</b> workshops that help a whole team see where each person fits, in English, Nepali or Hindi. <a href="{workshopUrl}">Message me on WhatsApp</a> or reply to this email to talk about dates.',
+    book: '<b>A book for your growth:</b> I wrote <i>{bookTitle}</i> {bookWhy} <a href="{bookUrl}">Get it on Amazon</a>',
     stages: [
       { subject: '{name}, your Kingdom Fit Blueprint: {pillar}',
         body: ['Thank you for taking Kingdom Fit. Your result shows you are <b>{pillar}</b>, with <b>{secondary}</b> as your second strength. God made you this way on purpose, and your church needs what He put in you.',
                'Here is your detailed guide: <a href="{guide}">{pillarEn} Guide</a><br>And your 30-day journal pages: <a href="' + LINKS.journal + '">30-Day Growth Journal</a>',
                '{STEP}',
                'Also this week, share your result with your pastor and ask: <i>{q}</i> This short guide can help: <a href="' + LINKS.pastor + '">Talking With Your Pastor</a>',
+               '{OFFER}',
                'I will send you one short email each week for the next 30 days.'] },
       { subject: 'Week 2: your next step, {name}',
         body: ['It has been one week since you took Kingdom Fit. How did your first step go? Take a moment to write down one thing you noticed about yourself.',
                '{STEP}',
                'Small steps, taken faithfully, grow a strong leader (Luke 16:10).',
+               '{BOOK}',
                'You can reply to this email anytime. I read every message.'] },
       { subject: 'Halfway there, {name}',
         body: ['You are halfway through your 30 days! Have you talked with your pastor yet? If not, this guide will help: <a href="' + LINKS.pastor + '">Talking With Your Pastor</a>',
                '{STEP}',
-               'Keep going. God finishes what He starts (Philippians 1:6).'] },
+               'Keep going. God finishes what He starts (Philippians 1:6).',
+               '{MNL}'] },
       { subject: 'Your last week: put it into action',
         body: ['This is the week your growth turns into service.',
                '{STEP}',
-               '{MNL}'] },
+               '{OFFER}'] },
       { subject: 'You finished your 30 days, {name}!',
         body: ['Congratulations on finishing your 30-day path! Take a few minutes to read back through what you wrote and thank God for what He showed you.',
                'The growth God is building in you: <i>{maturity}</i>',
-               '<b>Your next steps:</b><br>• Choose one place to serve for the next three months, with your pastor’s blessing.<br>• Read <i>Spiritual Fitness</i> to build daily habits that keep your faith strong: <a href="' + LINKS.spiritualFitness + '">' + LINKS.spiritualFitness + '</a><br>• {MNL}<br>• More resources: <a href="' + LINKS.nextSteps + '">Next Steps &amp; Resources</a>',
-               'If you lead a church or ministry team, reply to this email to ask about the <b>Right People, Right Places</b> workshop for your church.'] }
+               '<b>Your next steps:</b><br>• Choose one place to serve for the next three months, with your pastor’s blessing.<br>• Read <i>{bookTitle}</i> {bookWhy} <a href="{bookUrl}">Get it on Amazon</a><br>• {MNL}<br>• More resources: <a href="' + LINKS.nextSteps + '">Next Steps &amp; Resources</a>',
+               '{COACH}',
+               'If you lead a church or ministry team, I would love to bring the <b>Right People, Right Places</b> workshop to your church. <a href="{workshopUrl}">Message me on WhatsApp</a> or reply to this email.'] }
     ]
   },
   ne: {
@@ -246,31 +303,38 @@ const T = {
     stepLabel: 'यस हप्ताको तपाईंको कदम:',
     unsub: 'यी इमेलहरू चाहिँदैन? <a href="{url}">यहाँ थिचेर रोक्नुहोस्</a>।',
     mnl: 'हरेक सोमबार राति <a href="' + LINKS.facebook + '">Facebook</a>, <a href="' + LINKS.youtube + '">YouTube</a> र TikTok मा प्रत्यक्ष हुने <b>Monday Night Leadership</b> मा तपाईंलाई निम्तो छ।',
+    coach: '<b>अर्को कदमका लागि सहयोग चाहिन्छ?</b> म Maxwell Certified Coach हुँ, र छोटो व्यक्तिगत कलमा तपाईंको नतिजाबारे तपाईंसँग कुरा गर्न पाउँदा मलाई खुसी लाग्नेछ। <a href="{coachUrl}">कोचिङ कल बुक गर्नुहोस्</a>, वा यो इमेलको जवाफ दिनुहोस्।',
+    workshop: '<b>तपाईंको मण्डली वा टोलीका लागि:</b> तपाईंले आफ्नो मण्डली वा टोलीका लागि Kingdom Fit हेर्दै हुनुहुन्छ भन्नुभयो। म आधा दिनको <b>Right People, Right Places</b> कार्यशाला चलाउँछु, जसले पूरै टोलीलाई हरेक व्यक्ति कहाँ सुहाउँछ भनी देख्न मद्दत गर्छ। यो अङ्ग्रेजी, नेपाली वा हिन्दीमा उपलब्ध छ। मितिबारे कुरा गर्न <a href="{workshopUrl}">WhatsApp मा सन्देश पठाउनुहोस्</a> वा यो इमेलको जवाफ दिनुहोस्।',
+    book: '<b>तपाईंको वृद्धिका लागि एउटा पुस्तक:</b> मैले लेखेको <i>{bookTitle}</i> (अङ्ग्रेजीमा) पुस्तकले तपाईंलाई {bookWhyBare} मद्दत गर्छ। <a href="{bookUrl}">Amazon मा हेर्नुहोस्</a>',
     stages: [
       { subject: '{name}, तपाईंको Kingdom Fit नतिजा: {pillar}',
         body: ['Kingdom Fit पूरा गर्नुभएकोमा धन्यवाद। तपाईंको नतिजाअनुसार तपाईं <b>{pillar}</b> हुनुहुन्छ, र तपाईंको दोस्रो बल <b>{secondary}</b> हो। परमेश्वरले तपाईंलाई जानीजानी यसरी बनाउनुभएको हो, र उहाँले तपाईंभित्र राख्नुभएको कुराको तपाईंको मण्डलीलाई खाँचो छ।',
                'तपाईंको विस्तृत मार्गदर्शन (अङ्ग्रेजीमा): <a href="{guide}">{pillarEn} Guide</a><br>३० दिने डायरीका पानाहरू (अङ्ग्रेजीमा): <a href="' + LINKS.journal + '">30-Day Growth Journal</a>',
                '{STEP}',
                'यसै हप्ता आफ्नो नतिजा आफ्नो पास्टरलाई देखाउनुहोस् र सोध्नुहोस्: <i>{q}</i> यो छोटो मार्गदर्शन (अङ्ग्रेजीमा) ले मद्दत गर्न सक्छ: <a href="' + LINKS.pastor + '">Talking With Your Pastor</a>',
+               '{OFFER}',
                'आउँदो ३० दिनसम्म म तपाईंलाई हरेक हप्ता एउटा छोटो इमेल पठाउनेछु।'] },
       { subject: 'हप्ता २: तपाईंको अर्को कदम, {name}',
         body: ['Kingdom Fit पूरा गरेको एक हप्ता भयो। तपाईंको पहिलो कदम कस्तो रह्यो? आफ्नो बारेमा तपाईंले याद गरेको एउटा कुरा लेख्नुहोस्।',
                '{STEP}',
                'विश्वासयोग्य भएर चालिएका साना कदमहरूले बलियो अगुवा बनाउँछन् (लूका १६:१०)।',
+               '{BOOK}',
                'तपाईं जुनसुकै बेला यो इमेलको जवाफ दिन सक्नुहुन्छ। म हरेक सन्देश पढ्छु।'] },
       { subject: 'आधा बाटो पार भयो, {name}',
         body: ['तपाईंको ३० दिनको आधा बाटो पार भयो! के तपाईंले आफ्नो पास्टरसँग कुरा गर्नुभयो? गर्नुभएको छैन भने यो मार्गदर्शन (अङ्ग्रेजीमा) ले मद्दत गर्छ: <a href="' + LINKS.pastor + '">Talking With Your Pastor</a>',
                '{STEP}',
-               'अघि बढिरहनुहोस्। परमेश्वरले सुरु गर्नुभएको काम उहाँ नै पूरा गर्नुहुन्छ (फिलिप्पी १:६)।'] },
+               'अघि बढिरहनुहोस्। परमेश्वरले सुरु गर्नुभएको काम उहाँ नै पूरा गर्नुहुन्छ (फिलिप्पी १:६)।',
+               '{MNL}'] },
       { subject: 'अन्तिम हप्ता: अब यसलाई सेवामा लगाउनुहोस्',
         body: ['यो हप्ता तपाईंको वृद्धि सेवामा बदलिने हप्ता हो।',
                '{STEP}',
-               '{MNL}'] },
+               '{OFFER}'] },
       { subject: 'बधाई छ, {name}! तपाईंले ३० दिन पूरा गर्नुभयो',
         body: ['तपाईंले ३० दिने यात्रा पूरा गर्नुभयो। बधाई छ! केही समय निकालेर आफूले लेखेका कुराहरू फेरि पढ्नुहोस् र परमेश्वरले देखाउनुभएका कुराहरूका लागि उहाँलाई धन्यवाद दिनुहोस्।',
                'परमेश्वरले तपाईंमा ल्याउँदै हुनुभएको वृद्धि: <i>{maturity}</i>',
-               '<b>अबका कदमहरू:</b><br>• आफ्नो पास्टरको आशीर्वादसहित आउँदो तीन महिनाका लागि सेवा गर्ने एउटा ठाउँ रोज्नुहोस्।<br>• दैनिक आत्मिक बानी बसाल्न <i>Spiritual Fitness</i> पुस्तक पढ्नुहोस् (अङ्ग्रेजीमा): <a href="' + LINKS.spiritualFitness + '">' + LINKS.spiritualFitness + '</a><br>• {MNL}<br>• थप स्रोतहरू (अङ्ग्रेजीमा): <a href="' + LINKS.nextSteps + '">Next Steps &amp; Resources</a>',
-               'तपाईं मण्डली वा सेवकाई टोलीको अगुवा हुनुहुन्छ भने आफ्नो मण्डलीका लागि <b>Right People, Right Places</b> कार्यशालाबारे जान्न यो इमेलको जवाफ दिनुहोस्।'] }
+               '<b>अबका कदमहरू:</b><br>• आफ्नो पास्टरको आशीर्वादसहित आउँदो तीन महिनाका लागि सेवा गर्ने एउटा ठाउँ रोज्नुहोस्।<br>• <i>{bookTitle}</i> (अङ्ग्रेजीमा) पुस्तक पढ्नुहोस्; यसले तपाईंलाई {bookWhyBare} मद्दत गर्छ। <a href="{bookUrl}">Amazon मा हेर्नुहोस्</a><br>• {MNL}<br>• थप स्रोतहरू (अङ्ग्रेजीमा): <a href="' + LINKS.nextSteps + '">Next Steps &amp; Resources</a>',
+               '{COACH}',
+               'तपाईं मण्डली वा सेवकाई टोलीको अगुवा हुनुहुन्छ भने म तपाईंको मण्डलीमा <b>Right People, Right Places</b> कार्यशाला लिएर आउन चाहन्छु। <a href="{workshopUrl}">WhatsApp मा सन्देश पठाउनुहोस्</a> वा यो इमेलको जवाफ दिनुहोस्।'] }
     ]
   },
   hi: {
@@ -279,31 +343,38 @@ const T = {
     stepLabel: 'इस सप्ताह आपका कदम:',
     unsub: 'ये ईमेल नहीं चाहिए? <a href="{url}">यहाँ क्लिक करके बंद करें</a>।',
     mnl: 'हर सोमवार रात <a href="' + LINKS.facebook + '">Facebook</a>, <a href="' + LINKS.youtube + '">YouTube</a> और TikTok पर लाइव होने वाले <b>Monday Night Leadership</b> में आपको आमंत्रित किया जाता है।',
+    coach: '<b>अगले कदम के लिए मदद चाहिए?</b> मैं Maxwell Certified Coach हूँ, और एक छोटी व्यक्तिगत कॉल पर आपके परिणाम के बारे में आपसे बात करके मुझे खुशी होगी। <a href="{coachUrl}">कोचिंग कॉल बुक करें</a>, या इस ईमेल का जवाब दें।',
+    workshop: '<b>आपकी कलीसिया या टीम के लिए:</b> आपने बताया कि आप अपनी कलीसिया या टीम के लिए Kingdom Fit देख रहे हैं। मैं आधे दिन की <b>Right People, Right Places</b> कार्यशाला चलाता हूँ, जो पूरी टीम को यह देखने में मदद करती है कि हर व्यक्ति कहाँ सही बैठता है। यह अंग्रेज़ी, नेपाली या हिंदी में उपलब्ध है। तारीखों पर बात करने के लिए <a href="{workshopUrl}">WhatsApp पर संदेश भेजें</a> या इस ईमेल का जवाब दें।',
+    book: '<b>आपकी बढ़ोतरी के लिए एक पुस्तक:</b> मेरी लिखी पुस्तक <i>{bookTitle}</i> (अंग्रेज़ी में) पढ़ें, {bookWhy} <a href="{bookUrl}">Amazon पर देखें</a>',
     stages: [
       { subject: '{name}, आपका Kingdom Fit परिणाम: {pillar}',
         body: ['Kingdom Fit पूरा करने के लिए धन्यवाद। आपके परिणाम के अनुसार आप <b>{pillar}</b> हैं, और आपकी दूसरी ताकत <b>{secondary}</b> है। परमेश्वर ने आपको जानबूझकर ऐसा बनाया है, और आपकी कलीसिया को उस चीज़ की ज़रूरत है जो उसने आपमें रखी है।',
                'आपकी विस्तृत मार्गदर्शिका (अंग्रेज़ी में): <a href="{guide}">{pillarEn} Guide</a><br>30-दिवसीय डायरी के पन्ने (अंग्रेज़ी में): <a href="' + LINKS.journal + '">30-Day Growth Journal</a>',
                '{STEP}',
                'इसी सप्ताह अपना परिणाम अपने पास्टर को दिखाएँ और पूछें: <i>{q}</i> यह छोटी मार्गदर्शिका (अंग्रेज़ी में) मदद कर सकती है: <a href="' + LINKS.pastor + '">Talking With Your Pastor</a>',
+               '{OFFER}',
                'अगले 30 दिनों तक मैं आपको हर सप्ताह एक छोटा ईमेल भेजूँगा।'] },
       { subject: 'सप्ताह 2: आपका अगला कदम, {name}',
         body: ['Kingdom Fit पूरा किए एक सप्ताह हो गया है। आपका पहला कदम कैसा रहा? अपने बारे में आपने जो एक बात देखी, उसे लिख लें।',
                '{STEP}',
                'विश्वासयोग्यता से उठाए गए छोटे कदम एक मज़बूत अगुवा बनाते हैं (लूका 16:10)।',
+               '{BOOK}',
                'आप कभी भी इस ईमेल का जवाब दे सकते हैं। मैं हर संदेश पढ़ता हूँ।'] },
       { subject: 'आधा रास्ता पूरा, {name}',
         body: ['आपके 30 दिनों का आधा रास्ता पूरा हो गया! क्या आपने अपने पास्टर से बात की? यदि नहीं, तो यह मार्गदर्शिका (अंग्रेज़ी में) मदद करेगी: <a href="' + LINKS.pastor + '">Talking With Your Pastor</a>',
                '{STEP}',
-               'आगे बढ़ते रहें। जो काम परमेश्वर ने शुरू किया है, उसे वही पूरा करेगा (फिलिप्पियों 1:6)।'] },
+               'आगे बढ़ते रहें। जो काम परमेश्वर ने शुरू किया है, उसे वही पूरा करेगा (फिलिप्पियों 1:6)।',
+               '{MNL}'] },
       { subject: 'अंतिम सप्ताह: अब इसे सेवा में लगाएँ',
         body: ['यह वह सप्ताह है जब आपकी बढ़ोतरी सेवा में बदलती है।',
                '{STEP}',
-               '{MNL}'] },
+               '{OFFER}'] },
       { subject: 'बधाई हो, {name}! आपने 30 दिन पूरे किए',
         body: ['आपने 30-दिवसीय यात्रा पूरी कर ली है। बधाई हो! कुछ समय निकालकर जो आपने लिखा है उसे फिर से पढ़ें, और परमेश्वर ने जो दिखाया उसके लिए उसका धन्यवाद करें।',
                'परमेश्वर आपमें जो बढ़ोतरी ला रहा है: <i>{maturity}</i>',
-               '<b>आगे के कदम:</b><br>• अपने पास्टर के आशीर्वाद के साथ अगले तीन महीनों के लिए सेवा का एक स्थान चुनें।<br>• रोज़ की आत्मिक आदतें बनाने के लिए <i>Spiritual Fitness</i> पुस्तक पढ़ें (अंग्रेज़ी में): <a href="' + LINKS.spiritualFitness + '">' + LINKS.spiritualFitness + '</a><br>• {MNL}<br>• और संसाधन (अंग्रेज़ी में): <a href="' + LINKS.nextSteps + '">Next Steps &amp; Resources</a>',
-               'यदि आप किसी कलीसिया या सेवकाई टीम के अगुवे हैं, तो अपनी कलीसिया के लिए <b>Right People, Right Places</b> कार्यशाला के बारे में जानने के लिए इस ईमेल का जवाब दें।'] }
+               '<b>आगे के कदम:</b><br>• अपने पास्टर के आशीर्वाद के साथ अगले तीन महीनों के लिए सेवा का एक स्थान चुनें।<br>• <i>{bookTitle}</i> पुस्तक (अंग्रेज़ी में) पढ़ें, {bookWhy} <a href="{bookUrl}">Amazon पर देखें</a><br>• {MNL}<br>• और संसाधन (अंग्रेज़ी में): <a href="' + LINKS.nextSteps + '">Next Steps &amp; Resources</a>',
+               '{COACH}',
+               'यदि आप किसी कलीसिया या सेवकाई टीम के अगुवे हैं, तो मैं आपकी कलीसिया में <b>Right People, Right Places</b> कार्यशाला लाना चाहूँगा। <a href="{workshopUrl}">WhatsApp पर संदेश भेजें</a> या इस ईमेल का जवाब दें।'] }
     ]
   }
 };
@@ -326,6 +397,7 @@ function doPost(e) {
       name: cleanText(data.name) || 'Anonymous',
       church: cleanText(data.church),
       goal: cleanText(data.goal),
+      goalKey: cleanText(data.goalKey),
       lang: normLang(cleanText(data.lang)),
       primary: cleanText(data.primary),
       secondary: cleanText(data.secondary),
@@ -375,7 +447,9 @@ function doPost(e) {
       }
     }
 
-    sendAlertEmail(record, timestamp, sheet, welcome);
+    // Pastors / team leaders = instant alert (hot lead). Everyone else goes in the daily summary,
+    // which keeps the Gmail daily sending limit free for the people taking the assessment.
+    if (isLeaderGoal(record.goal, record.goalKey)) sendAlertEmail(record, timestamp, sheet, welcome);
     return jsonResponse({ ok: true });
   } catch (err) {
     console.error('Kingdom Fit doPost error: ' + err);
@@ -435,7 +509,7 @@ function handleInterest(data, lock) {
       else if (!stageEmpty) welcome = 'Already receiving the 30-day emails';
       else {
         try {
-          sendStageEmail({ name: rec.name, lang: rec.lang, primary: rec.primary, secondary: rec.secondary, email: finalEmail }, rec.id, 0);
+          sendStageEmail({ name: rec.name, lang: rec.lang, goal: String(cur[3] || ''), primary: rec.primary, secondary: rec.secondary, email: finalEmail }, rec.id, 0);
           sheet.getRange(row, COL.STAGE, 1, 2).setValues([[0, new Date()]]);
           welcome = 'Sent to ' + finalEmail;
         } catch (mailErr) { welcome = 'Failed: ' + mailErr; }
@@ -444,7 +518,9 @@ function handleInterest(data, lock) {
     lock.releaseLock();
     locked = false;
 
-    sendInterestAlert(rec, welcome, sheet);
+    // A request for only the 30-day emails shows up in the daily summary instead of a separate alert.
+    const onlyEmails = /^\s*30-day emails\s*$/i.test(String(rec.interests || '')) && !rec.message;
+    if (!onlyEmails) sendInterestAlert(rec, welcome, sheet);
     return jsonResponse({ ok: true });
   } catch (err) {
     console.error('Kingdom Fit interest error: ' + err);
@@ -549,6 +625,19 @@ const RT = {
   }
 };
 
+/** Fills the links in a coaching, workshop or book line for one person. */
+function offerLine(text, lang, record) {
+  const p = KF[record.primary];
+  const book = bookFor(record.primary);
+  return text
+    .replace(/\{coachUrl\}/g, coachLink(lang, p ? p.name[lang] : record.primary))
+    .replace(/\{workshopUrl\}/g, workshopLink(lang))
+    .replace(/\{bookTitle\}/g, escapeHtml(book.title))
+    .replace(/\{bookUrl\}/g, book.url)
+    .replace(/\{bookWhyBare\}/g, escapeHtml(String(BOOK_WHY[lang][record.primary] || '').replace(/[।.]\s*$/, '')))
+    .replace(/\{bookWhy\}/g, escapeHtml(BOOK_WHY[lang][record.primary] || ''));
+}
+
 /** Sends one copy of the person's results (not part of the 30-day series). */
 function sendResultsEmail(record) {
   const lang = RT[record.lang] ? record.lang : 'en';
@@ -591,6 +680,8 @@ function sendResultsEmail(record) {
     r.growth.replace('{maturity}', escapeHtml(p.maturity[lang])),
     step, guides,
     r.pastor.replace('{q}', escapeHtml(KF._pastorQ[lang])),
+    offerLine(t.book, lang, record),
+    offerLine(isLeaderGoal(record.goal, record.goalKey) ? t.workshop : t.coach, lang, record),
     t.mnl, r.again, r.reply
   ];
   const html =
@@ -689,6 +780,7 @@ function sendFollowUps() {
     const record = {
       name: String(r[COL.NAME - 1] || ''),
       lang: normLang(String(r[COL.LANG - 1] || 'en')),
+      goal: String(r[3] || ''),
       primary: String(r[COL.PRIMARY - 1] || ''),
       secondary: String(r[COL.SECONDARY - 1] || ''),
       email: email
@@ -702,6 +794,50 @@ function sendFollowUps() {
     }
   }
   console.log('Follow-up emails sent today: ' + sent);
+  sendDailySummary(sheet, sent);
+}
+
+/**
+ * One email a day to you: everyone who finished since the last summary, plus how many
+ * follow-up emails went out. Runs at the end of sendFollowUps (same daily trigger).
+ */
+function sendDailySummary(sheet, followUpsSent) {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const since = Number(props.getProperty('lastSummary') || 0) || (Date.now() - 86400000);
+    const now = Date.now();
+    const last = sheet.getLastRow();
+    const values = last >= 2 ? sheet.getRange(2, 1, last - 1, HEADERS.length).getValues() : [];
+    const fresh = values.filter(function (r) {
+      const ts = r[COL.TS - 1] instanceof Date ? r[COL.TS - 1].getTime() : new Date(r[COL.TS - 1]).getTime();
+      return ts > since && ts <= now && r[COL.ID - 1];
+    });
+    props.setProperty('lastSummary', String(now));
+    if (!fresh.length && !followUpsSent) return;
+    const tz = Session.getScriptTimeZone() || 'America/Chicago';
+    const rowsHtml = fresh.map(function (r) {
+      const digits = String(r[COL.PHONE - 1] || '').replace(/[^0-9]/g, '');
+      const wa = digits.length >= 8 ? ' <a href="https://wa.me/' + digits + '">WhatsApp</a>' : '';
+      const leader = isLeaderGoal(r[3], '') ? ' <b style="color:#d97706;">PASTOR / LEADER</b>' : '';
+      return '<tr>' +
+        '<td style="padding:6px 8px;border-top:1px solid #e2e8f0;"><b>' + escapeHtml(r[COL.NAME - 1]) + '</b>' + leader + '<br><span style="color:#64748b;">' + escapeHtml(r[2] || '') + '</span></td>' +
+        '<td style="padding:6px 8px;border-top:1px solid #e2e8f0;">' + escapeHtml(r[COL.PRIMARY - 1]) + ' / ' + escapeHtml(r[COL.SECONDARY - 1]) + '<br><span style="color:#64748b;">' + escapeHtml(r[3] || '') + ' • ' + escapeHtml(LANG_NAMES[r[COL.LANG - 1]] || r[COL.LANG - 1]) + '</span></td>' +
+        '<td style="padding:6px 8px;border-top:1px solid #e2e8f0;">' + escapeHtml(r[COL.EMAIL - 1] || '—') + wa + '<br><span style="color:#64748b;">30-day emails: ' + escapeHtml(r[COL.CONSENT - 1] || '') + (r[COL.INTERESTS - 1] ? ' • Asked for: ' + escapeHtml(r[COL.INTERESTS - 1]) : '') + '</span></td></tr>';
+    }).join('');
+    const sheetUrl = sheet.getParent().getUrl();
+    const subject = 'Kingdom Fit daily summary: ' + fresh.length + ' new' + (followUpsSent ? ', ' + followUpsSent + ' follow-up emails sent' : '');
+    const html = '<div style="font-family:Arial,sans-serif;font-size:14px;color:#1e293b;max-width:700px;">' +
+      '<h2 style="color:#1e3a5f;margin:0 0 6px;">Kingdom Fit daily summary</h2>' +
+      '<p style="margin:0 0 12px;color:#64748b;">' + Utilities.formatDate(new Date(), tz, 'EEEE, MMM d, yyyy') + ' • New people: <b>' + fresh.length + '</b> • Follow-up emails sent today: <b>' + followUpsSent + '</b> • Emails left today: ' + MailApp.getRemainingDailyQuota() + '</p>' +
+      (fresh.length ? '<table style="border-collapse:collapse;width:100%;">' + rowsHtml + '</table>' : '<p>No new people since the last summary.</p>') +
+      '<p style="margin-top:14px;">Requests (coaching, workshop, speaking) still come to you right away in separate emails.<br><a href="' + sheetUrl + '">Open the Completed Assessments sheet</a></p></div>';
+    const plain = subject + '\n\n' + fresh.map(function (r) {
+      return r[COL.NAME - 1] + ' | ' + (r[2] || '') + ' | ' + r[COL.PRIMARY - 1] + ' | ' + (r[3] || '') + ' | ' + (r[COL.EMAIL - 1] || '') + ' | ' + (r[COL.PHONE - 1] || '');
+    }).join('\n') + '\n\nSheet: ' + sheetUrl;
+    MailApp.sendEmail({ to: ALERT_EMAIL, subject: subject, body: plain, htmlBody: html, name: 'Kingdom Fit Tracker' });
+  } catch (err) {
+    console.error('Daily summary error: ' + err);
+  }
 }
 
 /** Builds and sends one email of the 30-day series. */
@@ -715,11 +851,22 @@ function sendStageEmail(record, contactId, stage) {
   const firstName = (record.name && record.name !== 'Anonymous') ? record.name.split(' ')[0] : (lang === 'en' ? 'friend' : '');
   const weekIdx = Math.min(stage, 3);
   const unsubUrl = WEB_APP_URL + '?unsubscribe=' + encodeURIComponent(contactId);
+  const leader = isLeaderGoal(record.goal, record.goalKey);
+  const book = bookFor(record.primary);
 
   const fill = function (s) {
     return s
       .replace('{STEP}', '<div style="background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;border-radius:6px;"><b>' + t.stepLabel + '</b><br>' + escapeHtml(p.weeks[lang][weekIdx]) + '</div>')
       .replace('{MNL}', t.mnl)
+      .replace('{OFFER}', leader ? t.workshop : t.coach)
+      .replace('{COACH}', t.coach)
+      .replace('{BOOK}', t.book)
+      .replace(/\{coachUrl\}/g, coachLink(lang, p.name[lang]))
+      .replace(/\{workshopUrl\}/g, workshopLink(lang))
+      .replace(/\{bookTitle\}/g, escapeHtml(book.title))
+      .replace(/\{bookUrl\}/g, book.url)
+      .replace(/\{bookWhyBare\}/g, escapeHtml(String(BOOK_WHY[lang][record.primary] || '').replace(/[।.]\s*$/, '')))
+      .replace(/\{bookWhy\}/g, escapeHtml(BOOK_WHY[lang][record.primary] || ''))
       .replace(/\{name\}/g, escapeHtml(firstName))
       .replace(/\{pillar\}/g, escapeHtml(p.name[lang]))
       .replace(/\{secondary\}/g, escapeHtml(sec ? sec.name[lang] : record.secondary))
@@ -824,7 +971,7 @@ function sendAlertEmail(record, timestamp, sheet, welcomeStatus) {
     }).join('');
     MailApp.sendEmail({
       to: ALERT_EMAIL,
-      subject: 'New Kingdom Fit Completion: ' + record.name + ' (' + record.primary + ')' + (record.phone ? ' • WhatsApp given' : ''),
+      subject: 'PASTOR / LEADER took Kingdom Fit: ' + record.name + (record.church ? ' (' + record.church + ')' : '') + (record.phone ? ' • WhatsApp given' : ''),
       body: rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') + (waLink ? '\nWhatsApp chat: ' + waLink : '') + '\n\nSheet: ' + sheetUrl,
       htmlBody: '<div style="font-family:Arial,sans-serif;font-size:14px;color:#1e293b;"><h2 style="color:#1e3a5f;margin:0 0 8px;">New Kingdom Fit Completion</h2>' +
         '<table style="border-collapse:collapse;border:1px solid #e2e8f0;">' + htmlRows + '</table>' +

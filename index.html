@@ -1021,6 +1021,32 @@
 // ===================================================================
 const TRACKING_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzpy2z9oLP1GQunSUWQJMoxOlpJRSCleO4Y5viUR50BDoL-wzawnNDZtQrhKg0eHr9q/exec";
 
+// Where did this person come from? Reads ?utm_source=...&utm_medium=... from the
+// link (e.g. facebook/profile, qr/print), else the site that sent them, else "direct".
+// Kept for the visit so a reload does not lose it. Sent with the completion.
+const TRAFFIC_SOURCE = (function () {
+  var KEY = 'kf_source';
+  function clean(v) { return String(v || '').replace(/[^A-Za-z0-9._\-\/ ]/g, '').slice(0, 60); }
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var src = clean(q.get('utm_source'));
+    var med = clean(q.get('utm_medium'));
+    if (src) {
+      var found = med ? src + '/' + med : src;
+      try { sessionStorage.setItem(KEY, found); } catch (e) {}
+      return found;
+    }
+    var saved = '';
+    try { saved = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+    if (saved) return saved;
+    var ref = '';
+    try { ref = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {}
+    var fallback = clean(ref) || 'direct';
+    try { sessionStorage.setItem(KEY, fallback); } catch (e) {}
+    return fallback;
+  } catch (e) { return 'direct'; }
+})();
+
 let currentLang = 'en';
 let currentIdx = 0;
 let answers = new Array(12).fill(null);
@@ -2126,7 +2152,8 @@ function logCompletionToSheet() {
     scores: scoreSummary,
     email: contact.email,
     phone: contact.phone,
-    consent: contact.consent ? 'Yes' : 'No'
+    consent: contact.consent ? 'Yes' : 'No',
+    source: TRAFFIC_SOURCE
   };
 
   try {

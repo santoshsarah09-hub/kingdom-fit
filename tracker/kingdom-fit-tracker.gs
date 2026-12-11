@@ -42,9 +42,9 @@ const HEADERS = [
   'Timestamp', 'Name', 'Church / Pastor', 'Goal', 'Language',
   'Primary Pillar', 'Secondary Pillar', 'Scores Breakdown',
   'Email', 'WhatsApp', 'Consent', 'Contact ID', 'Follow-up Stage', 'Last Follow-up Sent', 'Unsubscribed',
-  'Interests (requested)', 'Message'
+  'Interests (requested)', 'Message', 'Source'
 ];
-const COL = { TS: 1, NAME: 2, LANG: 5, PRIMARY: 6, SECONDARY: 7, EMAIL: 9, PHONE: 10, CONSENT: 11, ID: 12, STAGE: 13, LAST: 14, UNSUB: 15, INTERESTS: 16, MESSAGE: 17 };
+const COL = { TS: 1, NAME: 2, LANG: 5, PRIMARY: 6, SECONDARY: 7, EMAIL: 9, PHONE: 10, CONSENT: 11, ID: 12, STAGE: 13, LAST: 14, UNSUB: 15, INTERESTS: 16, MESSAGE: 17, SOURCE: 18 };
 
 // Days after the assessment for each follow-up. Stage 0 = welcome (sent at once).
 const SCHEDULE = [0, 7, 14, 21, 30];
@@ -404,7 +404,8 @@ function doPost(e) {
       scores: cleanText(data.scores),
       email: isValidEmail(email) ? email : '',
       phone: cleanText(data.phone).replace(/[^0-9+\-\s()]/g, '').slice(0, 30),
-      consent: String(data.consent) === 'Yes' ? 'Yes' : 'No'
+      consent: String(data.consent) === 'Yes' ? 'Yes' : 'No',
+      source: cleanText(data.source).slice(0, 60)
     };
     if (!record.primary) return jsonResponse({ ok: false, error: 'Missing primary pillar.' });
 
@@ -417,7 +418,7 @@ function doPost(e) {
     sheet.appendRow([
       timestamp, safeCell(record.name), safeCell(record.church), safeCell(record.goal), record.lang,
       safeCell(record.primary), safeCell(record.secondary), safeCell(record.scores),
-      safeCell(record.email), safeCell(record.phone), record.consent, contactId, '', '', '', '', ''
+      safeCell(record.email), safeCell(record.phone), record.consent, contactId, '', '', '', '', '', safeCell(record.source)
     ]);
     const row = sheet.getLastRow();
     lock.releaseLock();

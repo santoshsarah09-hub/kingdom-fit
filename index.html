@@ -787,8 +787,8 @@
     </div>
 
     <div class="input-group">
-      <label for="user-name" id="lbl-name">Your Name</label>
-      <input type="text" id="user-name" placeholder="e.g., Aarav Sharma" />
+      <label for="user-name" id="lbl-name">Your Name *</label>
+      <input type="text" id="user-name" placeholder="e.g., Aarav Sharma" required aria-required="true" autocomplete="name" />
     </div>
     <div class="input-group">
       <label for="church-name" id="lbl-church">Local Church / Pastor Name (Optional — for your summary card)</label>
@@ -805,18 +805,18 @@
     </div>
 
     <div class="contact-box" id="contact-box">
-      <div class="contact-title" id="contact-title">Get your free 30-day growth guide (Optional)</div>
-      <p class="contact-intro" id="contact-intro">Leave your email and we will send your detailed pillar guide, then one short step of encouragement each week for 30 days.</p>
+      <div class="contact-title" id="contact-title">Get your results and free 30-day growth guide</div>
+      <p class="contact-intro" id="contact-intro">Enter your email to see your full results. We will also send your detailed pillar guide, then one short step of encouragement each week for 30 days.</p>
       <div class="input-group">
-        <label for="user-email" id="lbl-email">Email</label>
-        <input type="email" id="user-email" inputmode="email" autocomplete="email" placeholder="you@example.com" />
+        <label for="user-email" id="lbl-email">Email *</label>
+        <input type="email" id="user-email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-required="true" />
       </div>
       <div class="input-group">
         <label for="user-phone" id="lbl-phone">WhatsApp number (Optional)</label>
         <input type="tel" id="user-phone" inputmode="tel" autocomplete="tel" placeholder="Include country code, e.g., +977 98XXXXXXXX" />
       </div>
       <label class="consent-row" for="user-consent">
-        <input type="checkbox" id="user-consent" />
+        <input type="checkbox" id="user-consent" required aria-required="true" />
         <span id="consent-text">Yes, send me my 30-day guide and weekly encouragement. I can unsubscribe anytime.</span>
       </label>
     </div>
@@ -1077,7 +1077,7 @@ const UI = {
     introHeading: "Right People. Right Places.",
     introDesc: "Every believer is gifted to strengthen the Body of Christ. Answer 12 real church-life scenarios to discover your primary ministry lane, your hidden stress reflex, and a 30-day leadership growth path.",
     langHelperHtml: '<strong>Other Languages?</strong> Select <strong>English</strong>, <strong>नेपाली</strong>, or <strong>हिन्दी</strong> above for full native wording, or use the language menu in the header for additional languages. You can also choose your Pocket Card language after finishing.',
-    lblName: "Your Name",
+    lblName: "Your Name *",
     phName: "e.g., Aarav Sharma",
     lblChurch: "Local Church / Pastor Name (Optional — for your summary card)",
     phChurch: "e.g., Grace Nepali Church / Pastor David",
@@ -1088,15 +1088,17 @@ const UI = {
     optGoalCurious: "Just curious about my gifts",
     btnStart: "Begin My Discovery →",
     privacyNote: "Your completion summary (and any contact details you choose to give) is shared only with Eternal Word Ministry to support local church leadership equipping. We never sell your information.",
-    contactTitle: "Get your free 30-day growth guide (Optional)",
-    contactIntro: "Leave your email and we will send your detailed pillar guide, then one short step of encouragement each week for 30 days.",
-    lblEmail: "Email",
+    contactTitle: "Get your results and free 30-day growth guide",
+    contactIntro: "Enter your email to see your full results. We will also send your detailed pillar guide, then one short step of encouragement each week for 30 days.",
+    lblEmail: "Email *",
     phEmail: "you@example.com",
     lblPhone: "WhatsApp number (Optional)",
     phPhone: "Include country code, e.g., +977 98XXXXXXXX",
     consentText: "Yes, send me my 30-day guide and weekly encouragement. I can unsubscribe anytime.",
     emailInvalid: "Please check your email address, or leave it blank.",
-    consentNeeded: "Please tick the box if you want the 30-day guide by email.",
+    consentNeeded: "Please tick the box to continue.",
+    nameNeeded: "Please enter your name to begin.",
+    emailNeeded: "Please enter a valid email address to begin. Your results will be sent there.",
     progressText: (c, t) => `Question ${c} of ${t}`,
     selectAlert: "Please select an option before continuing.",
     btnPrev: "← Back",
@@ -1215,7 +1217,7 @@ const UI = {
     introHeading: "सही व्यक्ति, सही स्थान।",
     introDesc: "ख्रीष्टको शरीरलाई बलियो बनाउन प्रत्येक विश्वासीलाई वरदान दिइएको छ। आफ्नो मुख्य सेवकाइ क्षेत्र, दबाबमा देखिने स्वभाव, र ३०-दिने नेतृत्व विकास योजना पत्ता लगाउन १२ व्यावहारिक प्रश्नहरूको उत्तर दिनुहोस्।",
     langHelperHtml: '<strong>अन्य भाषा?</strong> स्पष्ट शब्दहरूको लागि माथि <strong>English</strong>, <strong>नेपाली</strong>, वा <strong>हिन्दी</strong> छान्नुहोस्, वा अन्य भाषाको लागि हेडरको अनुवाद मेनु प्रयोग गर्नुहोस्। नतिजा आएपछि तपाईंले पकेट कार्डको भाषा पनि छान्न सक्नुहुन्छ।',
-    lblName: "तपाईंको नाम",
+    lblName: "तपाईंको नाम *",
     phName: "उदाहरण: आरव शर्मा",
     lblChurch: "स्थानीय मण्डली / पास्टरको नाम (ऐच्छिक — सारांश कार्डको लागि)",
     phChurch: "उदाहरण: अनुग्रह नेपाली मण्डली / पास्टर दाऊद",
@@ -1226,15 +1228,17 @@ const UI = {
     optGoalCurious: "आफ्ना वरदानहरूबारे जान्न मात्र",
     btnStart: "मेरो खोज सुरु गर्नुहोस् →",
     privacyNote: "स्थानीय मण्डलीको अगुवाइ विकासमा सहयोग पुर्‍याउन तपाईंको सारांश (र तपाईंले दिनुभएको सम्पर्क विवरण) Eternal Word Ministry सँग मात्र साझा गरिन्छ। हामी तपाईंको जानकारी कहिल्यै बेच्दैनौँ।",
-    contactTitle: "निःशुल्क ३० दिने वृद्धि मार्गदर्शन पाउनुहोस् (ऐच्छिक)",
-    contactIntro: "आफ्नो इमेल दिनुहोस्। हामी तपाईंलाई तपाईंको स्तम्भको विस्तृत मार्गदर्शन पठाउनेछौँ, अनि ३० दिनसम्म हरेक हप्ता प्रोत्साहनको एउटा छोटो कदम पठाउनेछौँ।",
-    lblEmail: "इमेल",
+    contactTitle: "आफ्नो नतिजा र निःशुल्क ३० दिने वृद्धि मार्गदर्शन पाउनुहोस्",
+    contactIntro: "आफ्नो पूरा नतिजा हेर्न इमेल लेख्नुहोस्। हामी तपाईंलाई तपाईंको स्तम्भको विस्तृत मार्गदर्शन पनि पठाउनेछौँ, अनि ३० दिनसम्म हरेक हप्ता प्रोत्साहनको एउटा छोटो कदम पठाउनेछौँ।",
+    lblEmail: "इमेल *",
     phEmail: "you@example.com",
     lblPhone: "WhatsApp नम्बर (ऐच्छिक)",
     phPhone: "देश कोडसहित लेख्नुहोस्, जस्तै +977 98XXXXXXXX",
     consentText: "हो, मलाई ३० दिने मार्गदर्शन र साप्ताहिक प्रोत्साहन पठाउनुहोस्। म जुनसुकै बेला यो रोक्न सक्छु।",
     emailInvalid: "कृपया आफ्नो इमेल ठेगाना जाँच गर्नुहोस्, वा खाली छोड्नुहोस्।",
-    consentNeeded: "इमेलबाट ३० दिने मार्गदर्शन चाहनुहुन्छ भने कृपया बाकसमा चिन्ह लगाउनुहोस्।",
+    consentNeeded: "अगाडि बढ्न कृपया बाकसमा चिन्ह लगाउनुहोस्।",
+    nameNeeded: "सुरु गर्न कृपया आफ्नो नाम लेख्नुहोस्।",
+    emailNeeded: "सुरु गर्न कृपया सही इमेल ठेगाना लेख्नुहोस्। तपाईंको नतिजा त्यही इमेलमा पठाइनेछ।",
     progressText: (c, t) => `प्रश्न ${c} / ${t}`,
     selectAlert: "कृपया अगाडि बढ्नुअघि एउटा विकल्प छान्नुहोस्।",
     btnPrev: "← पछाडि",
@@ -1353,7 +1357,7 @@ const UI = {
     introHeading: "सही लोग, सही स्थान।",
     introDesc: "मसीह की देह को मजबूत करने के लिए हर विश्वासी को वरदान दिया गया है। अपनी मुख्य सेवकाई, दबाव में आपकी प्रतिक्रिया, और 30-दिवसीय नेतृत्व विकास मार्ग जानने के लिए 12 प्रश्नों के उत्तर दें।",
     langHelperHtml: '<strong>अन्य भाषा?</strong> सटीक शब्दों के लिए ऊपर <strong>English</strong>, <strong>नेपाली</strong>, या <strong>हिन्दी</strong> चुनें, या अन्य भाषा के लिए हेडर के अनुवाद मेनू का उपयोग करें। परिणाम के बाद आप पॉकेट कार्ड की भाषा भी चुन सकते हैं।',
-    lblName: "आपका नाम",
+    lblName: "आपका नाम *",
     phName: "उदाहरण: आरव शर्मा",
     lblChurch: "स्थानीय कलीसिया / पास्टर का नाम (वैकल्पिक — सारांश कार्ड के लिए)",
     phChurch: "उदाहरण: अनुग्रह कलीसिया / पास्टर दाऊद",
@@ -1364,15 +1368,17 @@ const UI = {
     optGoalCurious: "बस अपने वरदानों के बारे में जानने के लिए",
     btnStart: "अपनी खोज शुरू करें →",
     privacyNote: "स्थानीय कलीसिया के नेतृत्व विकास में सहायता के लिए आपका परिणाम सारांश (और आपके द्वारा दिया गया संपर्क विवरण) केवल Eternal Word Ministry के साथ साझा किया जाता है। हम आपकी जानकारी कभी नहीं बेचते।",
-    contactTitle: "मुफ़्त 30-दिवसीय विकास मार्गदर्शिका पाएँ (वैकल्पिक)",
-    contactIntro: "अपना ईमेल दें। हम आपको आपके स्तंभ की विस्तृत मार्गदर्शिका भेजेंगे, और फिर 30 दिनों तक हर सप्ताह प्रोत्साहन का एक छोटा कदम भेजेंगे।",
-    lblEmail: "ईमेल",
+    contactTitle: "अपने परिणाम और मुफ़्त 30-दिवसीय विकास मार्गदर्शिका पाएँ",
+    contactIntro: "अपने पूरे परिणाम देखने के लिए अपना ईमेल लिखें। हम आपको आपके स्तंभ की विस्तृत मार्गदर्शिका भी भेजेंगे, और फिर 30 दिनों तक हर सप्ताह प्रोत्साहन का एक छोटा कदम भेजेंगे।",
+    lblEmail: "ईमेल *",
     phEmail: "you@example.com",
     lblPhone: "WhatsApp नंबर (वैकल्पिक)",
     phPhone: "देश कोड के साथ लिखें, जैसे +91 98XXXXXXXX",
     consentText: "हाँ, मुझे 30-दिवसीय मार्गदर्शिका और साप्ताहिक प्रोत्साहन भेजें। मैं इसे कभी भी बंद करवा सकता/सकती हूँ।",
     emailInvalid: "कृपया अपना ईमेल पता जाँचें, या इसे खाली छोड़ दें।",
-    consentNeeded: "यदि आप ईमेल से 30-दिवसीय मार्गदर्शिका चाहते हैं तो कृपया बॉक्स पर निशान लगाएँ।",
+    consentNeeded: "आगे बढ़ने के लिए कृपया बॉक्स पर निशान लगाएँ।",
+    nameNeeded: "शुरू करने के लिए कृपया अपना नाम लिखें।",
+    emailNeeded: "शुरू करने के लिए कृपया सही ईमेल पता लिखें। आपके परिणाम उसी ईमेल पर भेजे जाएँगे।",
     progressText: (c, t) => `प्रश्न ${c} / ${t}`,
     selectAlert: "कृपया आगे बढ़ने से पहले एक विकल्प चुनें।",
     btnPrev: "← पीछे",
@@ -1949,15 +1955,24 @@ function getContactDetails() {
 function startQuiz() {
   const t = UI[currentLang];
   const emailEl = document.getElementById('user-email');
+  const nameEl = document.getElementById('user-name');
   const { email, consent } = getContactDetails();
   emailEl.classList.remove('input-error');
-  if (email && !isValidEmail(email)) {
-    emailEl.classList.add('input-error');
-    emailEl.focus();
-    showToast(t.emailInvalid);
+  nameEl.classList.remove('input-error');
+  // All three are required before the questions start: name, email, consent.
+  if (!nameEl.value.trim()) {
+    nameEl.classList.add('input-error');
+    nameEl.focus();
+    showToast(t.nameNeeded);
     return;
   }
-  if (email && !consent) {
+  if (!email || !isValidEmail(email)) {
+    emailEl.classList.add('input-error');
+    emailEl.focus();
+    showToast(t.emailNeeded);
+    return;
+  }
+  if (!consent) {
     document.getElementById('user-consent').focus();
     showToast(t.consentNeeded);
     return;
@@ -2545,8 +2560,11 @@ function submitGoDeeper() {
 
 // "Email me my results" box near the top of the results page.
 function isUnlocked() {
-  // Unlocked once an email is on file: given at the start, or entered on the results page.
-  return !!resultsSentTo;
+  // Email is required at the start, so results are normally open right away.
+  // The unlock box only shows for old saved sessions that have no email.
+  if (resultsSentTo) return true;
+  const e = getContactDetails().email;
+  return !!(e && isValidEmail(e));
 }
 
 function applyLock() {

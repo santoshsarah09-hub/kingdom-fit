@@ -36,7 +36,7 @@ Planned home: **eternalwordministry.com/kingdom-fit** (hosted with GitHub Pages)
 
 ## Privacy
 
-Everything runs in the browser (HTML, CSS and plain JavaScript). Progress and results are saved only on the person's own device (browser storage) so they come back after a reload; "Retake Assessment" clears them. Results use a middle path: the main pillar, second strength and score bars show right away; the full Blueprint (burden, lanes, stress shadow, maturity shift, 30-day path, Pocket Card, sharing, PDF and next steps) unlocks when the person gives an email, either at the start or on the results page, and a copy is emailed to them. Completions, and any email the person chooses to give, go to Dr. Sharma's Google Sheet through the tracker script. Results are shared only when the person chooses to (image card, WhatsApp, Viber or SMS).
+Everything runs in the browser (HTML, CSS and plain JavaScript). Progress and results are saved only on the person's own device (browser storage) so they come back after a reload; "Retake Assessment" clears them. Name, email and the consent box are required before the questions start (phone stays optional), so the full results show right away and are emailed to the person. The unlock box only appears for older saved sessions that have no email.
 
 ## What's in this repository
 
